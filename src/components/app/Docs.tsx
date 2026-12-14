@@ -193,21 +193,15 @@ export function Docs() {
           [
             t("No points", "不计积分"),
             t(
-              "Creators trading their own coin, coins bought and sold back within 10 minutes, and the trades of AURIO's own contracts.",
-              "创建者交易自己的代币、10 分钟内买入又卖出，以及 AURIO 自有合约的交易。",
+              "Creators trading their own coin. Coins sold, bought back or sent away within 10 minutes. Selling coins the wallet didn't buy itself. Two wallets passing the same trade back and forth. Contracts, AURIO's own included.",
+              "创建者交易自己的代币；10 分钟内卖出、买回或转出的代币；卖出并非由该钱包买入的代币；两个钱包之间反复对倒；以及包括 AURIO 自有合约在内的所有合约。",
             ),
           ],
-          [
-            t("Limit", "上限"),
-            t(
-              "50,000 points per person and season. Wallets that belong together count as one person: they sell coins the other one sent, trade in the same transaction, or keep taking the other side of each other's trades.",
-              "每人每赛季 50,000 分。相互关联的钱包视为同一人，包括：卖出对方转来的代币、在同一笔交易中买卖，或反复互为对手方。",
-            ),
-          ],
+          [t("Limit", "上限"), t("50,000 points per wallet and season.", "每个钱包每赛季 50,000 分。")],
         ],
         t(
-          "When a coin doesn't graduate, AURIO's fee from it and its Maker's BNB buy $AURIO. Half is burned, the other half is shared by points. One point never converts to more $AURIO than 0.000005 BNB bought, so trading only to collect points loses BNB. What is left over goes to later seasons.",
-          "代币未能毕业时，AURIO 从中收取的手续费及其 Maker 中的 BNB 用于买入 $AURIO，一半销毁，另一半按积分分配。每个积分兑换的 $AURIO 不超过 0.000005 BNB 所能买入的数量，因此仅为赚取积分而交易只会亏损 BNB。剩余部分留待后续赛季。",
+          "When a coin doesn't graduate, AURIO's fee from it and its Maker's BNB buy $AURIO. Half is burned, the other half is shared by points. One point never converts to more $AURIO than 0.000005 BNB bought on the season's most expensive day, which is half of the fee behind it. What is left over goes to later seasons.",
+          "代币未能毕业时，AURIO 从中收取的手续费及其 Maker 中的 BNB 用于买入 $AURIO，一半销毁，另一半按积分分配。每个积分兑换的 $AURIO 不超过 0.000005 BNB 在该赛季价格最高的一天所能买入的数量，即其对应手续费的一半。剩余部分留待后续赛季。",
         ),
         t(
           "Until $AURIO exists, points build up and are kept. After that, each season's list is published in full, opens for claims a day later and stays open for 90 days. Anyone can rebuild the list from the chain and compare it.",

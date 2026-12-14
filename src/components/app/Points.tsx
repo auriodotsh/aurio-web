@@ -24,8 +24,8 @@ export function Points() {
     [
       t("What doesn't count", "不计积分的交易"),
       t(
-        "Creators trading their own coin, coins sold back within 10 minutes, and linked wallets trading with each other.",
-        "创建者交易自己的代币、10 分钟内买入又卖出，以及关联钱包之间的相互交易。",
+        "Creators trading their own coin, coins sold back within 10 minutes, and wallets passing coins to each other to sell.",
+        "创建者交易自己的代币、10 分钟内买入又卖出，以及钱包之间互转代币后卖出。",
       ),
     ],
     [
@@ -104,8 +104,8 @@ export function Earnings() {
       </dl>
       <p className="note">
         {t(
-          `At most ${SEASON_CAP.toLocaleString("en")} points per person each season. A creator gets at most half of the points other people earned on the coin.`,
-          `每人每赛季最多 ${SEASON_CAP.toLocaleString("en")} 积分。创建者最多获得其他人在该代币上所得积分的一半。`,
+          `At most ${SEASON_CAP.toLocaleString("en")} points per wallet each season. A creator gets at most half of the points other people earned on the coin.`,
+          `每个钱包每赛季最多 ${SEASON_CAP.toLocaleString("en")} 积分。创建者最多获得其他人在该代币上所得积分的一半。`,
         )}
       </p>
     </section>
