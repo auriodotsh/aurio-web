@@ -1,5 +1,5 @@
 "use client";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/components/ui";
 import { useLang } from "@/lib/i18n";
@@ -9,14 +9,12 @@ import {
   type Setup,
   copyFine,
   creatorsValid,
-  firstBuyCost,
   fit,
   isExtra,
   preset,
   withExtra,
 } from "@/lib/launch";
-import { addCoin, useCoins } from "@/lib/store";
-import { wipe } from "@/lib/wipe";
+import { useListed } from "@/lib/listed";
 import { CoinArt } from "../CoinArt";
 import { Picture } from "../Picture";
 import { AboutOption, EMPTY_ABOUT } from "./AboutOption";
@@ -36,8 +34,7 @@ type Errors = { image?: string; name?: string; ticker?: string; creators?: strin
 
 export function Launch() {
   const { t } = useLang();
-  const router = useRouter();
-  const { coins } = useCoins();
+  const coins = useListed();
   // the landing page links here with one feature already switched on
   const query = useSearchParams().get("with");
   const extra = isExtra(query) ? query : null;
@@ -49,6 +46,7 @@ export function Launch() {
   const [ticker, setTicker] = useState("");
   const [about, setAbout] = useState(EMPTY_ABOUT);
   const [errors, setErrors] = useState<Errors>({});
+  const [closed, setClosed] = useState(false);
 
   const clear = (key: keyof Errors) => setErrors((e) => ({ ...e, [key]: undefined }));
   const update = (change: Partial<Setup>) => {
@@ -64,26 +62,8 @@ export function Launch() {
   };
   const option = { setup, update, open, setOpen };
 
-  const original = coins.find((c) => !c.mine && c.ticker.toLowerCase() === ticker.trim().toLowerCase());
+  const original = coins.find((c) => c.ticker.toLowerCase() === ticker.trim().toLowerCase());
   const reuseFee = original ? copyFine(original.mins) : 0;
-
-  const launch = () => {
-    const id = addCoin({
-      ticker: ticker.trim(),
-      name: name.trim(),
-      look: 0,
-      image,
-      about: about.text.trim(),
-      links: { x: about.x, tg: about.tg, web: about.web },
-      mix: setup.mix,
-      fee: setup.fee,
-      maker: setup.maker.on ? setup.maker.bnb : 0,
-      dev: firstBuyCost(setup.first),
-      copyOf: original?.ticker,
-      setup,
-    });
-    router.push(`/app/coin/${encodeURIComponent(id)}`);
-  };
 
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -102,8 +82,7 @@ export function Launch() {
     const first = (["image", "name", "ticker"] as const).find((key) => found[key]);
     if (first) return document.getElementById(`f-${first}`)?.focus();
     if (found.creators) return setOpen("fee");
-    const button = e.currentTarget.querySelector(".launch-go")!.getBoundingClientRect();
-    wipe(button.left + button.width / 2, button.top + button.height / 2, launch, "#a30220");
+    setClosed(true);
   };
 
   const presets: Record<Preset, [string, string]> = {
@@ -219,7 +198,14 @@ export function Launch() {
           </p>
         </div>
 
-        <Review setup={setup} name={name.trim()} ticker={ticker} image={image} original={original} />
+        <Review
+          setup={setup}
+          name={name.trim()}
+          ticker={ticker}
+          image={image}
+          original={original}
+          closed={closed}
+        />
       </div>
     </form>
   );

@@ -5,7 +5,7 @@ import { bnb, marketCap } from "@/lib/curve";
 import { flapName, flapWhy } from "@/lib/flap";
 import { useLang } from "@/lib/i18n";
 import { type Setup, firstBuyCost, launchCost, pairName, percent } from "@/lib/launch";
-import type { Coin } from "@/lib/store";
+import type { Listed } from "@/lib/listed";
 import { CoinArt } from "../CoinArt";
 
 /** the coin as it will launch, and what it costs */
@@ -15,12 +15,15 @@ export function Review({
   ticker,
   image,
   original,
+  closed,
 }: {
   setup: Setup;
   name: string;
   ticker: string;
   image?: string;
-  original?: Coin;
+  original?: Listed;
+  /** launches are not open, and someone pressed the button */
+  closed: boolean;
 }) {
   const { t } = useLang();
   const usd = useBnb();
@@ -94,14 +97,18 @@ export function Review({
         </ul>
       </div>
       <Btn type="submit" size="l" className="launch-go">
-        {t("Launch in preview", "在预览中发射")}
+        {t("Launch", "发射")}
       </Btn>
-      <p className="sum-note">
-        {t(
-          "Preview only. No transaction is sent and no BNB is spent.",
-          "仅为预览，不会发送交易，也不会花费 BNB。",
-        )}
-      </p>
+      {closed && (
+        <p className="sum-note" role="status">
+          <b>
+            {t(
+              "Launches are not open yet. Nothing was sent and no BNB was spent.",
+              "发射尚未开放。未发送任何交易，也未花费 BNB。",
+            )}
+          </b>
+        </p>
+      )}
       <p className="sum-note">
         <b>
           {flapName(t)}

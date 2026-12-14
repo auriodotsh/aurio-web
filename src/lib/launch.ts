@@ -1,8 +1,9 @@
 import { DEFAULT_MIX, type Mix } from "@/components/FeeMixer";
 import { GRADUATE_BNB, H, K, R, SUPPLY, marketCap } from "./curve";
-import type { Level } from "./sim";
 
 /** Everything a creator can choose. The fair launch rules are left out because they cannot be changed. */
+/** one Floor order: a market cap and how much BNB waits there */
+export type Level = { cap: number; bnb: number };
 export type Pair = "BNB" | "USD1" | "USDT" | "stock";
 export type Setup = {
   /** share of the supply the creator buys in the first block */
@@ -114,8 +115,6 @@ export function withExtra(extra: Extra): Setup {
   else s[extra].on = true;
   return s;
 }
-/** a sample coin's setup: the defaults plus a few changes */
-export const setupWith = (v: Partial<Setup>): Setup => ({ ...base(), ...v });
 export const pairName = (s: Setup) =>
   s.pair === "stock" ? (STOCKS.find((x) => x[0] === s.stock)?.[1] ?? "") : s.pair;
 export const floorTotal = (s: Setup) => (s.floor.on ? s.floor.levels.reduce((a, l) => a + l.bnb, 0) : 0);

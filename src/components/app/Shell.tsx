@@ -8,7 +8,7 @@ import { Btn, Icon } from "@/components/ui";
 import { money, useBnb } from "@/lib/bnb-price";
 import { LangSwitch, useLang } from "@/lib/i18n";
 import { X_URL } from "@/lib/links";
-import { capOf, setExamples, hrefOf, progressOf, useCoins } from "@/lib/store";
+import { hrefOf, useListed } from "@/lib/listed";
 import { WalletProvider, short, useWallet } from "@/lib/wallet";
 import { lift } from "@/lib/wipe";
 import { CoinArt } from "./CoinArt";
@@ -35,13 +35,13 @@ function useNav() {
 
 function Frame({ children }: { children: React.ReactNode }) {
   const { t } = useLang();
-  const { coins, examples } = useCoins();
+  const coins = useListed();
   const usd = useBnb();
   const [slim, setSlim] = useState(false);
   const [find, setFind] = useState(false);
   const near = coins
     .filter((c) => c.stage === "climbing")
-    .sort((a, b) => progressOf(b) - progressOf(a))
+    .sort((a, b) => b.progress - a.progress)
     .slice(0, 4);
   const panel = useRef<HTMLDivElement>(null);
 
@@ -89,7 +89,7 @@ function Frame({ children }: { children: React.ReactNode }) {
               <Link key={c.id} href={hrefOf(c)}>
                 <CoinArt look={c.look} image={c.image} size={26} round />
                 <span>{c.ticker}</span>
-                <em className="num">{Math.round(progressOf(c) * 100)}%</em>
+                <em className="num">{Math.round(c.progress * 100)}%</em>
               </Link>
             ))}
           </div>
@@ -124,17 +124,6 @@ function Frame({ children }: { children: React.ReactNode }) {
             <Icon name="search" />
             <span>{t("Search coins", "搜索代币")}</span>
             <kbd>⌘K</kbd>
-          </button>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={examples}
-            className="examples"
-            onClick={() => setExamples(!examples)}
-            title={t("Shows sample coins for demonstration.", "显示用于演示的示例代币。")}
-          >
-            <i aria-hidden="true" />
-            <span>{t("Sample data", "示例数据")}</span>
           </button>
           <div className="bar-end">
             <LangSwitch />
@@ -331,8 +320,8 @@ function WalletSheet() {
           )}
           <p className="sheet-note">
             {t(
-              "The preview reads your address and BNB balance, and may ask your wallet to switch to BNB Chain. It never requests a signature.",
-              "预览版会读取你的地址和 BNB 余额，并可能请求切换到 BNB Chain，不会请求签名。",
+              "AURIO reads your address and BNB balance, and may ask your wallet to switch to BNB Chain. Connecting never needs a signature.",
+              "AURIO 会读取你的地址和 BNB 余额，并可能请求切换到 BNB Chain。连接钱包无需签名。",
             )}
           </p>
         </>
@@ -346,7 +335,7 @@ function Finder({ onClose }: { onClose: () => void }) {
   const nav = useNav();
   const router = useRouter();
   const usd = useBnb();
-  const { coins } = useCoins();
+  const coins = useListed();
   const [q, setQ] = useState("");
   const [at, setAt] = useState(0);
   const list = useMemo(() => {
@@ -361,7 +350,7 @@ function Finder({ onClose }: { onClose: () => void }) {
         art: <CoinArt look={x.look} image={x.image} size={36} />,
         name: x.name,
         sub: x.ticker,
-        end: money(capOf(x), usd),
+        end: money(x.cap, usd),
       })),
       ...p.map((x) => ({
         href: x.href,

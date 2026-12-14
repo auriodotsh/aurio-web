@@ -6,9 +6,7 @@ The fair, all-in-one token launchpad on BNB Chain. [aurio.sh](https://aurio.sh) 
 
 This is the website and app, in English and Chinese.
 
-**Status: preview.** It is not connected to contracts yet. Launching and market activity are simulated in the browser, sample coins are labelled, and no transaction is sent.
-
-The contracts are built on [Flap](https://flap.sh) and have not been audited. They are not part of this repository. Their addresses will be listed in the [docs](https://aurio.sh/app/docs) when they go live.
+Launches are not open yet. The contracts are built on [Flap](https://flap.sh) and have not been audited. They are not part of this repository. Their addresses will be listed in the [docs](https://aurio.sh/app/docs) when they go live.
 
 The project was developed privately until December 2026.
 
@@ -43,13 +41,13 @@ pnpm install
 pnpm dev
 ```
 
-| Command          |                                          |
-| ---------------- | ---------------------------------------- |
-| `pnpm test`      | Unit tests for the curve, fees and Maker |
-| `pnpm typecheck` | TypeScript                               |
-| `pnpm lint`      | ESLint                                   |
-| `pnpm format`    | Prettier                                 |
-| `pnpm build`     | Production build                         |
+| Command          |                                   |
+| ---------------- | --------------------------------- |
+| `pnpm test`      | Unit tests for the curve and fees |
+| `pnpm typecheck` | TypeScript                        |
+| `pnpm lint`      | ESLint                            |
+| `pnpm format`    | Prettier                          |
+| `pnpm build`     | Production build                  |
 
 ## Structure
 
@@ -59,7 +57,6 @@ src/components/landing   landing page
 src/components/app       app pages (launch form in app/launch, coin page in app/coin)
 src/lib/curve.ts         bonding curve
 src/lib/launch.ts        launch settings, limits and costs
-src/lib/sim.ts           the simulated market behind the preview
 src/scene                WebGL landscape and opening animation
 test                     unit tests
 ```

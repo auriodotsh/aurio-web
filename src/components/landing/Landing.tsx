@@ -265,9 +265,6 @@ export function Landing() {
               </Btn>
             </div>
           </div>
-          <p className="hero-note rise" style={{ "--i": 6 } as React.CSSProperties}>
-            {t("Preview release. Not live on BNB Chain yet.", "预览版，尚未在 BNB Chain 上线。")}
-          </p>
         </section>
 
         <Features />
@@ -290,8 +287,8 @@ export function Landing() {
             <p>
               {flapName(t)}
               {t(
-                ". Preview release. Contracts are not yet audited. Tokens can lose all of their value.",
-                "。预览版，合约尚未审计。代币价值可能归零。",
+                ". Contracts are not yet audited. Tokens can lose all of their value.",
+                "。合约尚未审计。代币价值可能归零。",
               )}
             </p>
             <div>

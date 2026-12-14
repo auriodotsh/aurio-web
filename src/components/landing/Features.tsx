@@ -1,14 +1,11 @@
 "use client";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { DEFAULT_MIX, FeeMixer } from "@/components/FeeMixer";
-import { MakerChart } from "@/components/MakerChart";
 import { CoinArt } from "@/components/app/CoinArt";
 import { FloorEditor } from "@/components/app/FloorEditor";
 import { Btn } from "@/components/ui";
 import { useLang } from "@/lib/i18n";
-import { AURIO_FEE, FEE_MIN, STOCKS, TAX_MAX, type Extra } from "@/lib/launch";
-import { type Level, Sim } from "@/lib/sim";
-import { useVisible } from "@/lib/useVisible";
+import { AURIO_FEE, FEE_MIN, type Extra, type Level, STOCKS, TAX_MAX } from "@/lib/launch";
 
 type Feature = {
   key: string;
@@ -86,10 +83,7 @@ export function Features() {
         "Maker buys through the launch, buys back about 30% of large sells and sells into rallies to recover BNB.",
         "Maker 在开盘阶段买入，在大额卖出时买回约 30%，并在上涨时卖出以回收 BNB。",
       ),
-      fine: t(
-        "Simulated market, sped up. Maker can slow a decline but cannot prevent one.",
-        "模拟行情，已加速播放。Maker 可以减缓下跌，但无法阻止下跌。",
-      ),
+      fine: t("Maker can slow a decline but cannot prevent one.", "Maker 可以减缓下跌，但无法阻止下跌。"),
       extra: "maker",
       view: <MakerView />,
     },
@@ -174,7 +168,7 @@ export function Features() {
               <p>{now.fine}</p>
               <Btn href={now.extra ? `/app/launch?with=${now.extra}` : "/app/launch"} kind="ghost" size="s">
                 {now.extra
-                  ? t("Try it on a launch", "在发射页试用")
+                  ? t("Add it to a launch", "添加到发射设置")
                   : t("Open the launch page", "打开发射页")}
               </Btn>
             </div>
@@ -254,26 +248,47 @@ function Orders() {
   return <FloorEditor levels={levels} onChange={setLevels} />;
 }
 
+/** Where Maker trades along a price line. Filled dots are buys, rings are sells. */
 function MakerView() {
   const { t } = useLang();
-  const [market] = useState(() => new Sim(2));
-  const sim = useRef(market);
-  const [box, on] = useVisible<HTMLDivElement>();
   return (
-    <div className="fv-maker" ref={box}>
-      <MakerChart
-        sim={sim}
-        running={on}
-        onTick={() => {}}
-        labels={{
-          with: t("With Maker", "有 Maker"),
-          without: t("Without", "无 Maker"),
-          sell: t("% BNB sold", "卖出 % BNB"),
-        }}
-      />
-      <button type="button" onClick={() => market.sell(1.2)}>
-        {t("Simulate a 1.2 BNB sell", "模拟卖出 1.2 BNB")}
-      </button>
+    <div className="fv-maker">
+      <svg viewBox="0 0 600 210" aria-hidden="true">
+        <path
+          className="fv-line"
+          d="M12 186C50 180 72 158 104 142S170 108 204 92c24-10 40-8 54 10 16 22 26 62 44 60 20-2 28-30 54-42 30-14 52-10 82-34s52-52 84-58 40 8 66 2"
+        />
+        {[
+          [40, 178],
+          [76, 157],
+          [112, 138],
+          [150, 119],
+          [302, 162],
+          [326, 144],
+        ].map(([x, y]) => (
+          <circle key={x} cx={x} cy={y} r="6" />
+        ))}
+        {[
+          [470, 58],
+          [522, 28],
+        ].map(([x, y]) => (
+          <circle key={x} className="fv-sell" cx={x} cy={y} r="6" />
+        ))}
+      </svg>
+      <dl>
+        <div>
+          <dt>{t("At launch", "开盘时")}</dt>
+          <dd>{t("Buys in small steps", "分批小额买入")}</dd>
+        </div>
+        <div>
+          <dt>{t("After a large sell", "大额卖出后")}</dt>
+          <dd>{t("Buys back about 30%", "买回约 30%")}</dd>
+        </div>
+        <div>
+          <dt>{t("In a rally", "上涨时")}</dt>
+          <dd>{t("Sells a little to recover BNB", "少量卖出以回收 BNB")}</dd>
+        </div>
+      </dl>
     </div>
   );
 }

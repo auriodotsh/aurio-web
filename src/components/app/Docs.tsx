@@ -188,11 +188,11 @@ export function Docs() {
     },
     {
       id: "risk",
-      title: t("Status and risk", "进度与风险"),
+      title: t("Risk", "风险"),
       body: [
         t(
-          "AURIO is in development. This app is a preview with sample coins and does not send transactions. The contracts have not been audited yet.",
-          "AURIO 仍在开发中。当前应用为预览版，使用示例代币，不会发送任何交易。合约尚未经过审计。",
+          "Launches are not open yet, and the contracts have not been audited.",
+          "发射尚未开放，合约尚未经过审计。",
         ),
         t(
           "Maker and Floor hold user funds and will open only after a separate review, which may be later than the first launches.",

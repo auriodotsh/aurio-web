@@ -4,4 +4,4 @@ Please report security problems by email to team@aurio.sh, not in a public issue
 
 AURIO will never ask for a private key or a seed phrase. A page that does is not ours. The only domain is aurio.sh.
 
-The current preview also never asks for a signature. Launching and trading will need one once the contracts are live.
+Connecting a wallet never needs a signature. Launching and trading will need one once launches are open.

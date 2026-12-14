@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import { useId } from "react";
 import { PETAL_PATHS } from "@/brand/petals";
 
 type BtnProps = {
@@ -92,39 +91,6 @@ export function Switch({
     >
       <i />
     </button>
-  );
-}
-
-/** Maker's tank: the logo filled with whatever BNB is left. */
-export function PetalTank({ level, className = "" }: { level: number; className?: string }) {
-  const id = useId().replace(/[^a-z0-9]/gi, "");
-  const y = 104 - Math.min(1, Math.max(0, level)) * 208;
-  return (
-    <svg
-      viewBox="-104 -104 208 208"
-      className={`tank ${className}`}
-      role="img"
-      aria-label={`${Math.round(level * 100)}%`}
-    >
-      <clipPath id={id}>
-        {PETAL_PATHS.map((d, i) => (
-          <path key={i} d={d} />
-        ))}
-      </clipPath>
-      <g clipPath={`url(#${id})`}>
-        <rect x="-104" y="-104" width="208" height="208" className="tank-empty" />
-        <g className="tank-level" style={{ transform: `translateY(${y}px)` }}>
-          <path
-            className="tank-wave tank-wave-b"
-            d="M-312 0q26-9 52 0t52 0 52 0 52 0 52 0 52 0 52 0 52 0 52 0 52 0 52 0 52 0V230H-312Z"
-          />
-          <path
-            className="tank-wave"
-            d="M-312 3q26 8 52 0t52 0 52 0 52 0 52 0 52 0 52 0 52 0 52 0 52 0 52 0 52 0V230H-312Z"
-          />
-        </g>
-      </g>
-    </svg>
   );
 }
 

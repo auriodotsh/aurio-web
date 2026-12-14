@@ -4,7 +4,6 @@ export const GRADUATE_BNB = 16;
 export const R = GRADUATE_BNB / 3;
 export const H = (8e8 * (R + GRADUATE_BNB)) / GRADUATE_BNB - SUPPLY;
 export const K = (SUPPLY + H) * R;
-export const FLAP_FEE = 0.01;
 
 export const marketCap = (y: number) => ((y + R) ** 2 / K) * SUPPLY;
 export const tokensLeft = (y: number) => K / (y + R) - H;

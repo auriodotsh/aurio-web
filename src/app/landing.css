@@ -181,15 +181,6 @@ html[data-flat] .close {
     opacity 0.9s var(--out) calc(0.15s + var(--i) * 0.09s),
     transform 1.1s var(--out) calc(0.15s + var(--i) * 0.09s);
 }
-.hero .hero-note {
-  position: absolute;
-  top: calc(100svh - 54px);
-  left: max(28px, 3.2vw);
-  margin: 0;
-  font-size: 14px;
-  font-weight: 600;
-  color: #f6d9d2;
-}
 .nav > * {
   transition:
     opacity 0.9s var(--out),
@@ -284,8 +275,7 @@ html[data-intro="play"] .nav > * {
   }
 }
 @media (max-aspect-ratio: 4/5) {
-  .hero-in,
-  .hero .hero-note {
+  .hero-in {
     left: 20px;
     right: 20px;
   }
@@ -528,34 +518,56 @@ html[data-intro="play"] .nav > * {
   text-wrap: balance;
 }
 .fv-maker {
-  position: relative;
   border-radius: 12px;
   overflow: hidden;
   background: #40021a;
   color: #fff1e8;
 }
-.fv-maker .mchart {
-  height: clamp(250px, 22vw, 330px);
-}
-.fv-maker button {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  height: 38px;
-  padding: 0 16px;
-  border-radius: 8px;
-  background: #fff4ec;
-  color: var(--wine);
-  font-weight: 600;
-  font-size: 14.5px;
-  transition: background 0.25s;
-}
-.fv-maker button:hover {
-  background: #fff;
-}
-.mchart {
-  width: 100%;
+.fv-maker svg {
   display: block;
+  width: 100%;
+  height: auto;
+  padding: 22px 24px 10px;
+}
+.fv-line {
+  fill: none;
+  stroke: #fff1e8;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fv-maker circle {
+  fill: #ff6b6f;
+  stroke: #40021a;
+  stroke-width: 2.5;
+}
+.fv-maker .fv-sell {
+  fill: #40021a;
+  stroke: #f3beba;
+}
+.fv-maker dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px 24px 22px;
+  border-top: 1px solid rgb(255 225 215 / 0.12);
+}
+.fv-maker dt {
+  font-size: 14px;
+  color: #e9bdb5;
+}
+.fv-maker dd {
+  font-weight: 600;
+}
+@media (max-width: 560px) {
+  .fv-maker dl {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 14px 18px 18px;
+  }
+  .fv-maker svg {
+    padding: 18px 12px 6px;
+  }
 }
 .fv-toll dl {
   display: grid;
@@ -1072,9 +1084,6 @@ input[type="range"]:active::-webkit-slider-thumb {
     padding-inline: 10px;
     white-space: nowrap;
     font-size: clamp(15px, 4.2vw, 17px);
-  }
-  .hero .hero-note {
-    top: calc(100svh - 46px);
   }
 }
 @container (max-width: 480px) {

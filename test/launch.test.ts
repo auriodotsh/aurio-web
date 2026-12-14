@@ -17,7 +17,6 @@ import {
   launchCost,
   preset,
   sellTax,
-  setupWith,
   withExtra,
   withMaker,
 } from "@/lib/launch";
@@ -114,8 +113,10 @@ describe("launch cost", () => {
 
 describe("fee recipients", () => {
   const wallet = `0x${"a1".repeat(20)}`;
-  const split = (...shares: [string, number][]) =>
-    setupWith({ creators: shares.map(([to, pct]) => ({ to, pct })) });
+  const split = (...shares: [string, number][]) => ({
+    ...preset("simple"),
+    creators: shares.map(([to, pct]) => ({ to, pct })),
+  });
 
   it("need no address when there is only the launching wallet", () => {
     expect(creatorsValid(split(["", 100]))).toBe(true);

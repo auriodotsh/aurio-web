@@ -4,27 +4,26 @@ import { useEffect, useState } from "react";
 import { Btn } from "@/components/ui";
 import { money, useBnb } from "@/lib/bnb-price";
 import { useLang } from "@/lib/i18n";
-import { type Coin, type Stage, capOf, changeOf, progressOf, hrefOf, useCoins } from "@/lib/store";
+import { type Listed, type Stage, hrefOf, useListed } from "@/lib/listed";
 import { Age, Change, Empty } from "./bits";
-import { Spark } from "./CandleChart";
 import { CoinArt } from "./CoinArt";
+import { Spark } from "./Spark";
 
 export function Explore() {
   const { t } = useLang();
-  const { coins, ready } = useCoins();
+  const coins = useListed();
   const usd = useBnb();
   const [tab, setTab] = useState<Stage>("new");
   const [pins, setPins] = useState<string[]>([]);
   // keep the three spotlight coins steady, so cards don't jump while you read
   useEffect(() => {
-    if (!ready) return;
     const id = setTimeout(
       () =>
         setPins((p) =>
           p.length && p.every((x) => coins.some((c) => c.id === x))
             ? p
             : [...coins]
-                .sort((a, b) => changeOf(b) - changeOf(a))
+                .sort((a, b) => b.change - a.change)
                 .slice(0, 3)
                 .map((c) => c.id),
         ),
@@ -32,7 +31,7 @@ export function Explore() {
     );
     return () => clearTimeout(id);
   });
-  const spot = pins.map((p) => coins.find((c) => c.id === p)).filter((c): c is Coin => !!c);
+  const spot = pins.map((p) => coins.find((c) => c.id === p)).filter((c): c is Listed => !!c);
   const cols: { key: Stage; title: string; text: string }[] = [
     { key: "new", title: t("New", "新币"), text: t("Recently launched", "最近发射") },
     {
@@ -46,15 +45,6 @@ export function Explore() {
       text: t("Trading on PancakeSwap", "已在 PancakeSwap 交易"),
     },
   ];
-  if (!ready)
-    return (
-      <div className="loading" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-        <i />
-      </div>
-    );
   return (
     <>
       <div className="title">
@@ -74,11 +64,7 @@ export function Explore() {
       {!coins.length ? (
         <Empty
           title={t("No coins yet", "还没有代币")}
-          text={t(
-            "AURIO is not live on BNB Chain yet. Try the launch page, or view the app with sample data.",
-            "AURIO 尚未在 BNB Chain 上线。你可以试用发射页面，或开启示例数据预览应用。",
-          )}
-          samples
+          text={t("New coins will appear here.", "新发射的代币会显示在这里。")}
           href="/app/launch"
           cta={t("Launch a coin", "发射代币")}
         />
@@ -86,7 +72,7 @@ export function Explore() {
         <>
           <div className="spot">
             {spot.map((c) => {
-              const ch = changeOf(c);
+              const ch = c.change;
               return (
                 <Link key={c.id} href={hrefOf(c)} className="spot-card">
                   <div className="spot-top">
@@ -96,18 +82,18 @@ export function Explore() {
                       <span>{c.ticker}</span>
                     </div>
                     <div className="spot-cap">
-                      <b className="num">{money(capOf(c), usd)}</b>
+                      <b className="num">{money(c.cap, usd)}</b>
                       <Change v={ch} />
                     </div>
                   </div>
-                  <Spark data={c.sim.withMaker} up={ch >= 0} w={300} h={64} />
+                  <Spark data={c.line} up={ch >= 0} w={300} h={64} />
                   <div className="spot-foot num">
                     <span>
                       {c.stage === "graduated"
                         ? t("Graduated", "已毕业")
                         : t(
-                            `${Math.round(progressOf(c) * 100)}% to graduation`,
-                            `毕业进度 ${Math.round(progressOf(c) * 100)}%`,
+                            `${Math.round(c.progress * 100)}% to graduation`,
+                            `毕业进度 ${Math.round(c.progress * 100)}%`,
                           )}
                     </span>
                     <em>
@@ -141,19 +127,19 @@ export function Explore() {
                     .map((c) => (
                       <li key={c.id}>
                         <Link href={hrefOf(c)} className="row">
-                          <span className="row-art" style={{ "--p": progressOf(c) } as React.CSSProperties}>
+                          <span className="row-art" style={{ "--p": c.progress } as React.CSSProperties}>
                             <CoinArt look={c.look} image={c.image} size={46} round name={c.name} />
                           </span>
                           <span className="row-name">
                             <b>{c.name}</b>
                             <span>
                               {c.ticker} · <Age coin={c} />
-                              {c.setup?.badge.on && <> · {t("Project", "项目")}</>}
+                              {c.badge && <> · {t("Project", "项目")}</>}
                             </span>
                           </span>
                           <span className="row-cap">
-                            <b className="num">{money(capOf(c), usd)}</b>
-                            <Change v={changeOf(c)} />
+                            <b className="num">{money(c.cap, usd)}</b>
+                            <Change v={c.change} />
                           </span>
                         </Link>
                       </li>

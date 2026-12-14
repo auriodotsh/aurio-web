@@ -3,8 +3,7 @@ import { useRef, useState } from "react";
 import { Icon } from "@/components/ui";
 import { money, useBnb } from "@/lib/bnb-price";
 import { useLang } from "@/lib/i18n";
-import { CAP_MAX, CAP_MIN, LEVELS_MAX } from "@/lib/launch";
-import type { Level } from "@/lib/sim";
+import { CAP_MAX, CAP_MIN, LEVELS_MAX, type Level } from "@/lib/launch";
 
 const LO = CAP_MIN * 1.06;
 const HI = CAP_MAX * 0.94;
