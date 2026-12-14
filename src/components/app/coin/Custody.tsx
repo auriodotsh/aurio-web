@@ -26,7 +26,7 @@ export function Custody({ graduated }: { graduated: boolean }) {
           <dd>
             {t(
               "Maker, Floor and the fee contract are operated by AURIO and hold their own BNB. They have not been audited yet.",
-              "Maker、托底和手续费合约由 AURIO 开发，各自持有 BNB，尚未经过审计。",
+              "Maker、托底和手续费合约由 AURIO 运营，各自持有 BNB，尚未经过审计。",
             )}
           </dd>
         </div>

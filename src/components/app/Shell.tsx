@@ -331,8 +331,8 @@ function WalletSheet() {
           )}
           <p className="sheet-note">
             {t(
-              "The preview only reads your address and BNB balance. It never requests a signature.",
-              "预览版仅读取你的地址和 BNB 余额，不会请求签名。",
+              "The preview reads your address and BNB balance, and may ask your wallet to switch to BNB Chain. It never requests a signature.",
+              "预览版会读取你的地址和 BNB 余额，并可能请求切换到 BNB Chain，不会请求签名。",
             )}
           </p>
         </>

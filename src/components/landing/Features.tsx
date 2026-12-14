@@ -36,8 +36,8 @@ export function Features() {
         "首个区块仅限创建者买入，最多为总量的 2%。下一个区块起向所有人开放，代币毕业前单个钱包持仓不超过 2%。",
       ),
       fine: t(
-        "Limits apply per wallet. One person can still use several.",
-        "限制按钱包计算，同一人仍可能使用多个钱包。",
+        "Limits apply per wallet, and one person can use several. AURIO's Maker, Floor and Burn Wallet contracts are exempt.",
+        "限制按钱包计算，同一人仍可能使用多个钱包。AURIO 的 Maker、托底和销毁钱包合约不受此限制。",
       ),
       view: <Blocks />,
     },
@@ -83,12 +83,12 @@ export function Features() {
       note: t("Optional", "可选"),
       title: t("A market maker for your coin", "为代币配备做市商"),
       text: t(
-        "Maker buys through the launch, buys back part of large sells and sells into rallies to recover BNB.",
-        "Maker 在开盘阶段买入，在大额卖出时买回一部分，并在上涨时卖出以回收 BNB。",
+        "Maker buys through the launch, buys back about 30% of large sells and sells into rallies to recover BNB.",
+        "Maker 在开盘阶段买入，在大额卖出时买回约 30%，并在上涨时卖出以回收 BNB。",
       ),
       fine: t(
-        "Simulated market. Maker can slow a decline but cannot prevent one.",
-        "模拟行情。Maker 可以减缓下跌，但无法阻止下跌。",
+        "Simulated market, sped up. Maker can slow a decline but cannot prevent one.",
+        "模拟行情，已加速播放。Maker 可以减缓下跌，但无法阻止下跌。",
       ),
       extra: "maker",
       view: <MakerView />,

@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
-/** Read-only connection to a browser wallet (EIP-6963). Nothing here can ask for a signature. */
+/** Connection to a browser wallet (EIP-6963). It reads the address and balance and can ask to switch to BNB Chain, never for a signature. */
 type Provider = { request: (a: { method: string; params?: unknown[] }) => Promise<unknown> };
 export type Found = { info: { uuid: string; name: string; icon: string }; provider: Provider };
 type State = {
