@@ -1,0 +1,71 @@
+# AURIO
+
+The fair, all-in-one token launchpad on BNB Chain. [aurio.sh](https://aurio.sh) · [@Auriodotsh](https://x.com/Auriodotsh)
+
+![The AURIO landing page](.github/landing.jpg)
+
+This is the website and app, in English and Chinese.
+
+**Status: preview.** It is not connected to contracts yet. Launching and trading are simulated in the browser, sample coins are labelled, and no transaction is sent. The contracts are built on [Flap](https://flap.sh), have not been audited, and are not part of this repository.
+
+## What a launch includes
+
+Every coin starts under the same rules:
+
+- The first block is for the creator only, up to 2% of the supply.
+- From the next block anyone can buy. No wallet can hold more than 2% until graduation.
+- Reusing a ticker in its first week costs 0.1 to 0.2 BNB.
+- At 16 BNB the coin moves to PancakeSwap.
+
+The creator can add:
+
+| Feature       | What it does                                                            |
+| ------------- | ----------------------------------------------------------------------- |
+| Fee split     | Shares the fee between the creator, holders, traders, callers and Maker |
+| Trading pairs | BNB first, then stablecoins and tokenized stocks as Flap supports them  |
+| Floor         | Up to five buy orders under the price                                   |
+| Market maker  | Trades only that coin, with its own BNB                                 |
+| Exit Toll     | No fee on buys and a higher fee on sells after graduation               |
+| Creator lock  | Locks the creator's first buy for 1 to 12 months                        |
+
+The full rules, fees and risks are in the [docs](https://aurio.sh/app/docs).
+
+## Development
+
+Needs Node 22 or newer and pnpm.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+| Command          |                                          |
+| ---------------- | ---------------------------------------- |
+| `pnpm test`      | Unit tests for the curve, fees and Maker |
+| `pnpm typecheck` | TypeScript                               |
+| `pnpm lint`      | ESLint                                   |
+| `pnpm format`    | Prettier                                 |
+| `pnpm build`     | Production build                         |
+
+## Structure
+
+```
+src/app                  routes, styles, metadata
+src/components/landing   landing page
+src/components/app       app pages (launch form in app/launch, coin page in app/coin)
+src/lib/curve.ts         bonding curve
+src/lib/launch.ts        launch settings, limits and costs
+src/lib/sim.ts           the simulated market behind the preview
+src/scene                WebGL landscape and opening animation
+test                     unit tests
+```
+
+Text is written inline in both languages with `t("English", "中文")`. A change to one needs a change to the other.
+
+## Security
+
+See [SECURITY.md](SECURITY.md).
+
+## License
+
+Copyright AURIO. All rights reserved. The code is public so it can be read and checked. The name, logo and artwork may not be reused.
