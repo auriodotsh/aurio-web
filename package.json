@@ -6,7 +6,7 @@
   "homepage": "https://aurio.sh",
   "repository": {
     "type": "git",
-    "url": "https://github.com/auriodotsh/aurio.git"
+    "url": "https://github.com/auriodotsh/aurio-web.git"
   },
   "engines": {
     "node": ">=22"
