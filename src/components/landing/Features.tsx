@@ -1,0 +1,349 @@
+"use client";
+import { useRef, useState } from "react";
+import { DEFAULT_MIX, FeeMixer } from "@/components/FeeMixer";
+import { MakerChart } from "@/components/MakerChart";
+import { CoinArt } from "@/components/app/CoinArt";
+import { FloorEditor } from "@/components/app/FloorEditor";
+import { Btn } from "@/components/ui";
+import { useLang } from "@/lib/i18n";
+import { AURIO_FEE, FEE_MIN, STOCKS, TAX_MAX, type Extra } from "@/lib/launch";
+import { type Level, Sim } from "@/lib/sim";
+import { useVisible } from "@/lib/useVisible";
+
+type Feature = {
+  key: string;
+  name: string;
+  note: string;
+  title: string;
+  text: string;
+  view: React.ReactNode;
+  fine?: string;
+  extra?: Extra;
+};
+
+/** Every launch option in one place: pick a name on the left, the real control shows on the right. */
+export function Features() {
+  const { t } = useLang();
+  const [at, setAt] = useState(0);
+  const list: Feature[] = [
+    {
+      key: "fair",
+      name: t("Fair launch", "公平发射"),
+      note: t("Every coin", "所有代币"),
+      title: t("The same start for everyone", "所有人起点相同"),
+      text: t(
+        "The first block is reserved for the creator, up to 2% of the supply. From the next block anyone can buy, and no wallet can hold more than 2% until the coin graduates.",
+        "首个区块仅限创建者买入，最多为总量的 2%。下一个区块起向所有人开放，代币毕业前单个钱包持仓不超过 2%。",
+      ),
+      fine: t(
+        "Limits apply per wallet. One person can still use several.",
+        "限制按钱包计算，同一人仍可能使用多个钱包。",
+      ),
+      view: <Blocks />,
+    },
+    {
+      key: "fees",
+      name: t("Fee split", "手续费分配"),
+      note: t("You decide", "由你设定"),
+      title: t("Choose who earns from every trade", "决定每笔交易的收益归谁"),
+      text: t(
+        "Set a fee from 1% to 9.75% and share it between yourself, holders, traders, callers and the coin's own market maker. Your share can go to up to ten wallets.",
+        "手续费可设为 1% 至 9.75%，在你自己、持币者、交易者、推广者和代币的 Maker 之间分配。你的份额最多可分给 10 个钱包。",
+      ),
+      view: <Split />,
+    },
+    {
+      key: "pairs",
+      name: t("Trading pairs", "交易对"),
+      note: t("BNB, USD1, stocks", "BNB、USD1、股票"),
+      title: t("Pair with more than BNB", "不止于 BNB 交易对"),
+      text: t(
+        "Launch against BNB, a stablecoin or a tokenized stock.",
+        "可与 BNB、稳定币或代币化股票配对发射。",
+      ),
+      extra: "pair",
+      view: <Pairs />,
+    },
+    {
+      key: "floor",
+      name: t("Floor", "托底"),
+      note: t("Optional", "可选"),
+      title: t("Buy orders under the price", "价格下方的买单"),
+      text: t(
+        "Place up to five orders at the market caps you choose. Holders can add BNB to them too.",
+        "在你选择的市值位置设置最多 5 个买单，持币者也可以为其添加 BNB。",
+      ),
+      fine: t("A large or very fast sell can pass an order.", "大额或急速卖出可能越过买单。"),
+      extra: "floor",
+      view: <Orders />,
+    },
+    {
+      key: "maker",
+      name: t("Market maker", "做市商"),
+      note: t("Optional", "可选"),
+      title: t("A market maker for your coin", "为代币配备做市商"),
+      text: t(
+        "Maker buys through the launch, buys back part of large sells and sells into rallies to recover BNB.",
+        "Maker 在开盘阶段买入，在大额卖出时买回一部分，并在上涨时卖出以回收 BNB。",
+      ),
+      fine: t(
+        "Simulated market. Maker can slow a decline but cannot prevent one.",
+        "模拟行情。Maker 可以减缓下跌，但无法阻止下跌。",
+      ),
+      extra: "maker",
+      view: <MakerView />,
+    },
+    {
+      key: "toll",
+      name: t("Exit Toll", "离场费"),
+      note: t("Optional", "可选"),
+      title: t("Free to buy, a fee to sell", "买入免费，卖出收费"),
+      text: t(
+        "After graduation, buys pay no coin fee and sells pay a higher one.",
+        "毕业后，买入免收代币手续费，卖出费率更高。",
+      ),
+      fine: t(
+        "10% is the highest sell fee allowed. It is fixed at launch.",
+        "卖出费率最高 10%，发射后不可更改。",
+      ),
+      extra: "toll",
+      view: <Toll />,
+    },
+    {
+      key: "lock",
+      name: t("Creator lock", "创建者锁仓"),
+      note: t("Optional", "可选"),
+      title: t("Show that you are staying", "证明你会留下来"),
+      text: t(
+        "Lock your first buy for up to a year. The coin page shows a project badge, and nobody can unlock it early.",
+        "将首笔买入最长锁定一年。代币页面会显示项目徽章，任何人都无法提前解锁。",
+      ),
+      extra: "badge",
+      view: <Lock />,
+    },
+    {
+      key: "burn",
+      name: t("Weekly burn", "每周销毁"),
+      note: t("Ten largest coins", "市值前十"),
+      title: t("The ten largest coins, every week", "每周回购市值前十的代币"),
+      text: t(
+        "A public contract buys the ten largest AURIO coins in equal amounts each week and burns them.",
+        "公开合约每周以等额 BNB 买入市值前十的 AURIO 代币并销毁。",
+      ),
+      fine: t("Funded by 5% of the BNB added to Makers.", "资金来自存入各 Maker 的 BNB 的 5%。"),
+      view: <Ten />,
+    },
+  ];
+  const now = list[at];
+  return (
+    <section className="fx tone" data-tone="dark" id="features">
+      <div className="wrap">
+        <div className="head">
+          <h2>{t("Everything a launch needs", "发射所需，一应俱全")}</h2>
+          <p>
+            {t(
+              "Every coin starts under the same fair rules. Add the rest if you want it, or launch without it.",
+              "所有代币遵循相同的公平规则起步，其余功能可按需开启，也可以全部不用。",
+            )}
+          </p>
+        </div>
+        <div className="fx-grid">
+          {list.map((f, i) => (
+            <button
+              key={f.key}
+              type="button"
+              className="fx-tab"
+              style={{ "--n": i } as React.CSSProperties}
+              aria-expanded={i === at}
+              aria-controls="fx-panel"
+              onClick={() => setAt(i)}
+            >
+              <b>{f.name}</b>
+              <span>{f.note}</span>
+            </button>
+          ))}
+          <div className="fx-panel" id="fx-panel" style={{ "--open": at * 2 + 1 } as React.CSSProperties}>
+            <div className="fx-words" key={now.key}>
+              <h3>{now.title}</h3>
+              <p>{now.text}</p>
+            </div>
+            <div className="fx-view" key={`${now.key}-view`}>
+              {now.view}
+            </div>
+            <div className="fx-foot">
+              <p>{now.fine}</p>
+              <Btn href={now.extra ? `/app/launch?with=${now.extra}` : "/app/launch"} kind="ghost" size="s">
+                {now.extra
+                  ? t("Try it on a launch", "在发射页试用")
+                  : t("Open the launch page", "打开发射页")}
+              </Btn>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Blocks() {
+  const { t } = useLang();
+  return (
+    <div className="fv-blocks">
+      <ol aria-hidden="true">
+        <li>2%</li>
+        <li>2%</li>
+        <li>2%</li>
+        <li>2%</li>
+        <li />
+      </ol>
+      <dl>
+        <div>
+          <dt>{t("First block", "首个区块")}</dt>
+          <dd>{t("Creator only", "仅限创建者")}</dd>
+        </div>
+        <div>
+          <dt>{t("Every block after", "之后的区块")}</dt>
+          <dd>{t("Anyone, up to 2% per wallet", "所有人，每个钱包最多 2%")}</dd>
+        </div>
+        <div>
+          <dt>16 BNB</dt>
+          <dd>{t("PancakeSwap, limit lifted", "进入 PancakeSwap，解除上限")}</dd>
+        </div>
+      </dl>
+    </div>
+  );
+}
+
+function Split() {
+  const [mix, setMix] = useState(DEFAULT_MIX);
+  return <FeeMixer mix={mix} onChange={setMix} />;
+}
+
+function Pairs() {
+  const { t } = useLang();
+  const soon = t("When Flap supports it", "待 Flap 支持后开放");
+  const rows = [
+    ["BNB", t("The default pair", "默认交易对"), t("First to open", "最先开放")],
+    ["USD1", t("Stablecoin", "稳定币"), soon],
+    ["USDT", t("Stablecoin", "稳定币"), soon],
+    [
+      t("Stocks", "股票"),
+      STOCKS.map((s) => s[1]).join(", "),
+      t("When Flap supports them. Not for people in the US.", "待 Flap 支持后开放，不面向美国用户。"),
+    ],
+  ];
+  return (
+    <ul className="fv-pairs">
+      {rows.map(([a, b, c]) => (
+        <li key={a}>
+          <b>{a}</b>
+          <span>{b}</span>
+          <em>{c}</em>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Orders() {
+  const [levels, setLevels] = useState<Level[]>([
+    { cap: 14, bnb: 0.4 },
+    { cap: 23, bnb: 0.8 },
+    { cap: 38, bnb: 0.5 },
+  ]);
+  return <FloorEditor levels={levels} onChange={setLevels} />;
+}
+
+function MakerView() {
+  const { t } = useLang();
+  const [market] = useState(() => new Sim(2));
+  const sim = useRef(market);
+  const [box, on] = useVisible<HTMLDivElement>();
+  return (
+    <div className="fv-maker" ref={box}>
+      <MakerChart
+        sim={sim}
+        running={on}
+        onTick={() => {}}
+        labels={{
+          with: t("With Maker", "有 Maker"),
+          without: t("Without", "无 Maker"),
+          sell: t("% BNB sold", "卖出 % BNB"),
+        }}
+      />
+      <button type="button" onClick={() => market.sell(1.2)}>
+        {t("Simulate a 1.2 BNB sell", "模拟卖出 1.2 BNB")}
+      </button>
+    </div>
+  );
+}
+
+function Toll() {
+  const { t } = useLang();
+  const fee = FEE_MIN + AURIO_FEE;
+  const [extra, setExtra] = useState(3);
+  return (
+    <div className="fv-toll">
+      <dl>
+        <div>
+          <dt>{t("Buy fee", "买入费率")}</dt>
+          <dd className="num">0%</dd>
+        </div>
+        <div>
+          <dt>{t("Sell fee", "卖出费率")}</dt>
+          <dd className="num">{+(fee + extra).toFixed(2)}%</dd>
+        </div>
+      </dl>
+      <i className="fv-bar" style={{ "--v": (fee + extra) / TAX_MAX } as React.CSSProperties} />
+      <label>
+        <span>{t("Added to the sell fee", "卖出附加费率")}</span>
+        <input
+          type="range"
+          min={0.5}
+          max={5}
+          step={0.25}
+          value={extra}
+          style={{ "--p": (extra - 0.5) / 4.5 } as React.CSSProperties}
+          onChange={(e) => setExtra(+e.target.value)}
+        />
+      </label>
+    </div>
+  );
+}
+
+function Lock() {
+  const { t } = useLang();
+  const [m, setM] = useState(6);
+  return (
+    <div className="fv-lock">
+      <p>
+        <b className="num">{m}</b> {t(m === 1 ? "month locked" : "months locked", "个月锁定期")}
+      </p>
+      <ol aria-hidden="true">
+        {Array.from({ length: 12 }, (_, i) => (
+          <li key={i} data-on={i < m} style={{ "--i": i } as React.CSSProperties} />
+        ))}
+      </ol>
+      <div className="chips" role="group" aria-label={t("Lock for", "锁定时长")}>
+        {[1, 3, 6, 12].map((v) => (
+          <button key={v} type="button" aria-pressed={v === m} onClick={() => setM(v)}>
+            {t(`${v} mo`, `${v} 个月`)}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Ten() {
+  return (
+    <ol className="fv-ten">
+      {[7, 9, 10, 5, 4, 6, 3, 2, 0, 1].map((look, i) => (
+        <li key={look}>
+          <CoinArt look={look} size={72} round />
+          <span className="num">{i + 1}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}

@@ -1,0 +1,107 @@
+"use client";
+import { Btn } from "@/components/ui";
+import { GRADUATE_BNB } from "@/lib/curve";
+import { useLang } from "@/lib/i18n";
+
+/** One coin from the first block to PancakeSwap, then the terms in numbers. */
+export function How() {
+  const { t } = useLang();
+  const steps = [
+    [
+      t("Create", "创建"),
+      t(
+        "Add an image, a name and a ticker. No launch fee, only network gas.",
+        "上传图片，填写名称和代币符号。无发射费，仅需支付网络 Gas。",
+      ),
+    ],
+    [
+      t("First block", "首个区块"),
+      t("You can make the first buy, up to 2% of the supply.", "你可以完成首笔买入，最多为总量的 2%。"),
+    ],
+    [
+      t("On the curve", "内盘交易"),
+      t("Anyone can trade. The price follows a bonding curve.", "所有人均可交易，价格由联合曲线决定。"),
+    ],
+    [
+      t("Graduation", "毕业"),
+      t(
+        `At ${GRADUATE_BNB} BNB the coin moves to PancakeSwap.`,
+        `募集满 ${GRADUATE_BNB} BNB 后进入 PancakeSwap。`,
+      ),
+    ],
+  ];
+  const terms = [
+    [
+      t("Supply", "总量"),
+      t(
+        "1 billion. 800 million are sold on the curve and 200 million go to the pool.",
+        "10 亿枚，其中 8 亿在内盘出售，2 亿注入流动性池。",
+      ),
+    ],
+    [
+      t("Wallet limit", "持仓上限"),
+      t("2% until graduation, creator included.", "毕业前为 2%，创建者同样受限。"),
+    ],
+    [
+      t("Creator fee", "创建者手续费"),
+      t("1% to 9.75%, set at launch and fixed.", "1% 至 9.75%，发射时设定，不可更改。"),
+    ],
+    [
+      t("Platform fees", "平台手续费"),
+      t("AURIO 0.25%. Flap about 1% on the curve.", "AURIO 0.25%，Flap 内盘约 1%。"),
+    ],
+    [
+      t("Ticker protection", "符号保护"),
+      t(
+        "Reusing a ticker in its first week costs up to 0.2 BNB.",
+        "代币符号首次使用后的一周内，重复使用最高需支付 0.2 BNB。",
+      ),
+    ],
+    [
+      t("Time limit", "时限"),
+      t(
+        "30 days to graduate. After that buying closes and holders can still sell.",
+        "30 天内毕业。逾期后停止买入，持币者仍可卖出。",
+      ),
+    ],
+  ];
+  return (
+    <section className="how tone" data-tone="light" id="how">
+      <div className="wrap">
+        <h2>{t("From the first block to PancakeSwap", "从首个区块到 PancakeSwap")}</h2>
+        <div className="how-path">
+          <svg viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 206C170 204 330 192 480 158S800 60 1000 14V220H0Z" className="how-fill" />
+            <path
+              d="M0 206C170 204 330 192 480 158S800 60 1000 14"
+              className="how-line"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+          <i className="how-sun" aria-hidden="true" />
+          <ol>
+            {steps.map(([a, b]) => (
+              <li key={a}>
+                <h3>{a}</h3>
+                <p>{b}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div className="how-terms">
+          <dl>
+            {terms.map(([a, b]) => (
+              <div key={a}>
+                <dt>{a}</dt>
+                <dd>{b}</dd>
+              </div>
+            ))}
+          </dl>
+          <Btn href="/app/docs" kind="ghost">
+            {t("Read the docs", "查看文档")}
+          </Btn>
+        </div>
+      </div>
+    </section>
+  );
+}

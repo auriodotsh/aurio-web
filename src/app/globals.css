@@ -1,0 +1,321 @@
+@import "tailwindcss";
+@import "./landing.css";
+@import "./app.css";
+@import "./launch.css";
+
+:root {
+  color-scheme: light;
+  --paper: #fcf6ef;
+  --paper-2: #f7ebe3;
+  --card: #fffcf8;
+  --line: #ecdcd2;
+  --ink: #2b0511;
+  --ink-2: #74505a;
+  --wine: #7b0224;
+  --wine-2: #5c0119;
+  --deep: #32000e;
+  --sun: #a30220;
+  --blush: #f3d2cc;
+  --up: #0d7350;
+  --down: #c01f38;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --sans: var(--f-sans), var(--f-sc), "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-wine: var(--wine);
+  --font-sans: var(--sans);
+}
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+  font-synthesis: none;
+}
+button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--wine);
+  color: var(--paper);
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.ic {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+/* buttons: the fill grows out of the cursor */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    color 0.35s var(--out),
+    transform 0.25s var(--out),
+    box-shadow 0.35s;
+  --x: 50%;
+  --y: 50%;
+  touch-action: manipulation;
+}
+.btn > i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 0;
+  height: 0;
+  z-index: -1;
+}
+.btn > i::before {
+  content: "";
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  left: -280px;
+  top: -280px;
+  border-radius: 50%;
+  background: var(--fill);
+  transform: scale(0);
+  transition: transform 0.55s var(--out);
+}
+@media (hover: hover) {
+  .btn:not(:disabled):hover > i::before {
+    transform: scale(1);
+  }
+}
+.btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+.btn > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.btn-s {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+.btn-m {
+  height: 48px;
+  padding: 0 24px;
+  font-size: 16px;
+}
+.btn-l {
+  height: 58px;
+  padding: 0 30px;
+  font-size: 18px;
+}
+.btn-wine {
+  background: var(--wine);
+  color: #fff7f0;
+  --fill: var(--sun);
+}
+.btn-light {
+  background: #fff4ec;
+  color: var(--wine);
+  --fill: #fff;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--wine);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--wine) 34%, transparent);
+  --fill: var(--wine);
+}
+@media (hover: hover) {
+  .btn-ghost:not(:disabled):hover {
+    color: #fff7f0;
+    box-shadow: inset 0 0 0 1.5px var(--wine);
+  }
+}
+.btn:disabled {
+  background: #eadad1;
+  color: #8d6b72;
+  box-shadow: none;
+}
+
+.lang {
+  display: inline-flex;
+  position: relative;
+  border-radius: 10px;
+  padding: 3px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.lang::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 7px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  transition: transform 0.45s var(--out);
+}
+.lang[data-lang="zh"]::before {
+  transform: translateX(100%);
+}
+.lang button {
+  position: relative;
+  width: 46px;
+  height: 32px;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 7px;
+  opacity: 0.62;
+  transition: opacity 0.3s;
+}
+.lang button[aria-pressed="true"] {
+  opacity: 1;
+}
+
+.tank {
+  display: block;
+  overflow: visible;
+}
+.tank-empty {
+  fill: color-mix(in srgb, currentColor 20%, transparent);
+}
+.tank-level {
+  transition: transform 0.9s var(--out);
+}
+.tank-wave {
+  fill: currentColor;
+  animation: wave 5s linear infinite;
+}
+.tank-wave-b {
+  opacity: 0.45;
+  animation-duration: 7.5s;
+  animation-direction: reverse;
+}
+@keyframes wave {
+  to {
+    transform: translateX(104px);
+  }
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 54px;
+  height: 32px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 24%, transparent);
+  transition: background 0.35s;
+}
+.switch i {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff6f0;
+  box-shadow: 0 2px 6px #32000e33;
+  transition:
+    transform 0.45s var(--out),
+    width 0.3s var(--out);
+}
+.switch:active i {
+  width: 28px;
+}
+.switch[aria-checked="true"] {
+  background: var(--on, var(--wine));
+}
+.switch[aria-checked="true"] i {
+  transform: translateX(22px);
+  background: var(--knob, #fff6f0);
+}
+.switch[aria-checked="true"]:active i {
+  transform: translateX(18px);
+}
+.switch:disabled {
+  opacity: 0.5;
+}
+
+.mark-spin {
+  transition: transform 0.9s var(--out);
+  transform-origin: 0 0;
+}
+:is(a, button):hover .mark-spin {
+  transform: rotate(120deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.lost {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  color: var(--wine);
+}
+.lost-mark {
+  width: 64px;
+  height: 64px;
+}
+.lost h1 {
+  font-weight: 400;
+  font-size: clamp(34px, 5vw, 64px);
+  letter-spacing: -0.012em;
+  line-height: 1.1;
+  margin: 28px 0 12px;
+}
+.lost p {
+  font-size: 18px;
+  margin-bottom: 28px;
+  color: #5d1a2a;
+}
