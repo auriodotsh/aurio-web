@@ -4,7 +4,8 @@ import { useState } from "react";
 import { Btn, PetalTank } from "@/components/ui";
 import { bnb } from "@/lib/curve";
 import { useLang } from "@/lib/i18n";
-import { hrefOf, useCoins } from "@/lib/store";
+import { isWallet } from "@/lib/launch";
+import { hrefOf, secondsAgo, useCoins } from "@/lib/store";
 import { Empty, useModes } from "./bits";
 import { CoinArt } from "./CoinArt";
 
@@ -21,7 +22,7 @@ export function Makers() {
       c.sim.marks
         .filter((m) => m.kind !== "dump" && m.kind !== "floor")
         .slice(-4)
-        .map((m) => ({ c, m, ago: (c.sim.step - m.i) * (c.mine ? 0.42 : 0.84) })),
+        .map((m) => ({ c, m, ago: secondsAgo(c, m) })),
     )
     .sort((a, b) => a.ago - b.ago)
     .slice(0, 9);
@@ -116,7 +117,7 @@ export function Makers() {
                     </span>
                     <b className="num">{bnb(m.bnb, 3)}</b>
                     <em className="num">
-                      {Math.max(1, Math.round(ago))}
+                      {ago}
                       {t("s", " 秒")}
                     </em>
                   </li>
@@ -128,7 +129,7 @@ export function Makers() {
               onSubmit={(e) => {
                 e.preventDefault();
                 setMsg(
-                  /^0x[0-9a-fA-F]{40}$/.test(plug.trim())
+                  isWallet(plug)
                     ? t(
                         "This feature is not available yet. It is planned for after launch.",
                         "该功能尚未开放，计划在上线后推出。",

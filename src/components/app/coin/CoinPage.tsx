@@ -83,7 +83,7 @@ export function CoinPage({ id }: { id: string }) {
               </em>
             </div>
           </div>
-          <Activity sim={sim} />
+          <Activity coin={coin} />
           {copies.length > 0 && (
             <section className="feed">
               <h2>{t("Coins reusing this ticker", "使用相同符号的代币")}</h2>

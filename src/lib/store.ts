@@ -1,9 +1,9 @@
 "use client";
 import { useSyncExternalStore } from "react";
 import { DEFAULT_MIX, type Mix } from "@/components/FeeMixer";
-import { marketCap } from "./curve";
+import { GRADUATE_BNB, marketCap } from "./curve";
 import { type Setup, setupWith } from "./launch";
-import { Sim } from "./sim";
+import { type Mark, Sim } from "./sim";
 
 /** Sample coins for the preview. They are labelled as samples and can be turned off in the header. */
 export type Stage = "new" | "climbing" | "graduated";
@@ -245,7 +245,12 @@ export const changeOf = (c: Coin) => {
   const b = a[Math.max(0, a.length - 160)];
   return (a[a.length - 1] / b - 1) * 100;
 };
-export const progressOf = (c: Coin) => (c.stage === "graduated" ? 1 : Math.min(1, c.sim.y / 16));
+export const progressOf = (c: Coin) => (c.stage === "graduated" ? 1 : Math.min(1, c.sim.y / GRADUATE_BNB));
+
+/** your own coin moves on every tick, sample coins on every second one */
+const TICK_MS = 420;
+export const secondsAgo = (c: Coin, m: Mark) =>
+  Math.max(1, Math.round(((c.sim.step - m.i) * TICK_MS * (c.mine ? 1 : 2)) / 1000));
 
 let version = 0;
 /** sample coins stay off until a visitor asks for them */
@@ -274,7 +279,7 @@ const subscribe = (cb: () => void) => {
       if (c.sim.step % 190 === 60 + i * 7 && !c.mine) c.sim.sell(0.25 + (i % 4) * 0.2);
     });
     emit();
-  }, 420);
+  }, TICK_MS);
   return () => {
     subs.delete(cb);
     if (!subs.size && timer) {

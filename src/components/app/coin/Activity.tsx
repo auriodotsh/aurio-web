@@ -1,12 +1,13 @@
 "use client";
 import { bnb } from "@/lib/curve";
 import { useLang } from "@/lib/i18n";
-import type { Mark, Sim } from "@/lib/sim";
+import type { Mark } from "@/lib/sim";
+import { type Coin, secondsAgo } from "@/lib/store";
 
 /** the latest trades by Maker and the Floor, and the large sells they reacted to */
-export function Activity({ sim }: { sim: Sim }) {
+export function Activity({ coin }: { coin: Coin }) {
   const { t } = useLang();
-  const trades = sim.marks.slice(-6).reverse();
+  const trades = coin.sim.marks.slice(-6).reverse();
   const names: Record<Mark["kind"], string> = {
     launch: t("Maker buy", "Maker 买入"),
     catch: t("Maker buyback", "Maker 承接买入"),
@@ -24,7 +25,7 @@ export function Activity({ sim }: { sim: Sim }) {
             <span>{names[m.kind]}</span>
             <b className="num">{bnb(m.bnb, 3)} BNB</b>
             <em className="num">
-              {Math.max(1, Math.round((sim.step - m.i) * 0.6))}
+              {secondsAgo(coin, m)}
               {t("s", " 秒")}
             </em>
           </li>

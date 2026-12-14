@@ -129,7 +129,6 @@ export function PetalTank({ level, className = "" }: { level: number; className?
 }
 
 const I: Record<string, React.ReactNode> = {
-  arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
   compass: (
     <>
       <circle cx="12" cy="12" r="8.5" />
@@ -166,23 +165,13 @@ const I: Record<string, React.ReactNode> = {
       <path d="m5 17 4.5-4 3 2.5L16 12l4 4" />
     </>
   ),
-  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
-  copy: (
-    <>
-      <rect x="9" y="9" width="11" height="11" rx="2.5" />
-      <path d="M5.5 15H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5h8.5A1.5 1.5 0 0 1 15 5v.5" />
-    </>
-  ),
-  link: (
-    <path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-.8.8M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l.8-.8" />
-  ),
-  menu: <path d="M4 8h16M4 16h16" />,
   lock: (
     <>
       <rect x="5.5" y="10.5" width="13" height="9" rx="2.5" />
       <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
     </>
   ),
+  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   floor: <path d="M4 5h16M6.5 10h11M9 15h6M10.5 20h3" />,
   gate: <path d="M14 4.5h4.5v15H14M4.5 12H14M10.5 8.5 14 12l-3.5 3.5" />,
   pair: (
@@ -210,11 +199,9 @@ const I: Record<string, React.ReactNode> = {
       <circle cx="16.5" cy="16.5" r="2.5" />
     </>
   ),
-  bolt: <path d="M13 3.5 6 13.5h5.5L11 20.5l7-10h-5.5Z" />,
   first: <path d="M5 19V11M12 19V5M19 19v-5" />,
   text: <path d="M5 7h14M5 12h14M5 17h8" />,
   trash: <path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7" />,
-  crop: <path d="M7 3.5V17h13.5M3.5 7H17v13.5" />,
   fold: <path d="M14 7l-5 5 5 5M19 7l-5 5 5 5" />,
 };
 export function Icon({ name, className = "" }: { name: string; className?: string }) {

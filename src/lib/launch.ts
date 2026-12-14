@@ -1,5 +1,5 @@
 import { DEFAULT_MIX, type Mix } from "@/components/FeeMixer";
-import { K, R, H, SUPPLY, marketCap } from "./curve";
+import { GRADUATE_BNB, H, K, R, SUPPLY, marketCap } from "./curve";
 import type { Level } from "./sim";
 
 /** Everything a creator can choose. The fair launch rules are left out because they cannot be changed. */
@@ -52,7 +52,7 @@ export const STOCKS = [
 export const PACES = [12, 6, 3] as const;
 /** market cap (BNB) of an untouched coin, and at graduation */
 export const CAP_MIN = marketCap(0);
-export const CAP_MAX = marketCap(16);
+export const CAP_MAX = marketCap(GRADUATE_BNB);
 
 /** BNB needed to buy a share of the supply as the very first trade */
 export const firstBuyCost = (pct: number) => K / (SUPPLY + H - pct * 1e7) - R;
