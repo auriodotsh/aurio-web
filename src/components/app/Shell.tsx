@@ -235,7 +235,7 @@ function WalletButton() {
   );
 }
 
-export function Sheet({
+function Sheet({
   onClose,
   children,
   label,

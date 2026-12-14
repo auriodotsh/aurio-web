@@ -879,14 +879,6 @@ input[type="range"]:active::-webkit-slider-thumb {
   height: 56px;
   margin-top: -28px;
 }
-.rate {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 18px;
-  margin: 26px 0 6px;
-  font-weight: 600;
-}
 .chips {
   display: inline-flex;
   background: var(--paper-2);

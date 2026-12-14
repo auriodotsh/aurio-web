@@ -14,7 +14,6 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
-  agentRules: false,
   devIndicators: false,
   poweredByHeader: false,
   async headers() {
@@ -33,7 +32,6 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
-  experimental: { agentUpgrade: false },
   turbopack: {
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },

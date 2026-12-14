@@ -1,7 +1,6 @@
 "use client";
 import { Mark } from "@/brand/Logo";
 import { Btn } from "@/components/ui";
-import { duration } from "@/lib/curve";
 import { useLang } from "@/lib/i18n";
 import { setExamples, type Coin } from "@/lib/store";
 import type { Mode } from "@/lib/sim";
@@ -68,4 +67,3 @@ export function Empty({
     </div>
   );
 }
-export { duration };
