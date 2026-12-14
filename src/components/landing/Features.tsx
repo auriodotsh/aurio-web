@@ -5,7 +5,8 @@ import { CoinArt } from "@/components/app/CoinArt";
 import { FloorEditor } from "@/components/app/FloorEditor";
 import { Btn } from "@/components/ui";
 import { useLang } from "@/lib/i18n";
-import { AURIO_FEE, FEE_MIN, type Extra, type Level, STOCKS, TAX_MAX } from "@/lib/launch";
+import { type Extra, type Level, STOCKS, TAX_MAX, TOLL_DAYS, TOLL_MIN } from "@/lib/launch";
+import { earnings } from "@/lib/points";
 
 type Feature = {
   key: string;
@@ -16,6 +17,8 @@ type Feature = {
   view: React.ReactNode;
   fine?: string;
   extra?: Extra;
+  /** where the button leads when it isn't the launch page */
+  more?: [href: string, label: string];
 };
 
 /** Every launch option in one place: pick a name on the left, the real control shows on the right. */
@@ -93,12 +96,12 @@ export function Features() {
       note: t("Optional", "可选"),
       title: t("Free to buy, a fee to sell", "买入免费，卖出收费"),
       text: t(
-        "After graduation, buys pay no coin fee and sells pay a higher one.",
-        "毕业后，买入免收代币手续费，卖出费率更高。",
+        "After graduation, buys pay no coin fee and sells pay 1% to 10%. You set the rate and how long it lasts, up to a year.",
+        "毕业后，买入免收代币手续费，卖出收取 1% 至 10%。费率和持续时间由你设定，最长一年。",
       ),
       fine: t(
-        "10% is the highest sell fee allowed. It is fixed at launch.",
-        "卖出费率最高 10%，发射后不可更改。",
+        "Fixed at launch. When it ends, trades on PancakeSwap pay no coin fee.",
+        "发射后不可更改。到期后，在 PancakeSwap 上交易不再收取代币手续费。",
       ),
       extra: "toll",
       view: <Toll />,
@@ -127,6 +130,22 @@ export function Features() {
       fine: t("Funded by 5% of the BNB added to Makers.", "资金来自存入各 Maker 的 BNB 的 5%。"),
       view: <Ten />,
     },
+    {
+      key: "points",
+      name: t("Points", "积分"),
+      note: t("Traders and creators", "交易者与创建者"),
+      title: t("Points that convert to $AURIO", "可兑换为 $AURIO 的积分"),
+      text: t(
+        "Traders earn points from the fees they pay. Creators earn them when a coin graduates, gains holders and keeps trading.",
+        "交易者按支付的手续费获得积分。创建者在代币毕业、持币人数增加并保持交易时获得积分。",
+      ),
+      fine: t(
+        "Seasons last four weeks. Trading with yourself earns nothing.",
+        "每个赛季为期四周，自我交易不获得积分。",
+      ),
+      more: ["/app/points", t("See how points work", "了解积分规则")],
+      view: <Earn />,
+    },
   ];
   const now = list[at];
   return (
@@ -136,8 +155,8 @@ export function Features() {
           <h2>{t("Everything a launch needs", "发射所需，一应俱全")}</h2>
           <p>
             {t(
-              "Every coin starts under the same fair rules. Add the rest if you want it, or launch without it.",
-              "所有代币遵循相同的公平规则起步，其余功能可按需开启，也可以全部不用。",
+              "Every coin starts under the same fair rules. Its own fees can pay for a market maker, and AURIO's 0.25% goes back into coins that graduate.",
+              "所有代币遵循相同的公平规则起步。代币自身的手续费可以供养做市商，AURIO 收取的 0.25% 会返还给毕业的代币。",
             )}
           </p>
         </div>
@@ -166,10 +185,15 @@ export function Features() {
             </div>
             <div className="fx-foot">
               <p>{now.fine}</p>
-              <Btn href={now.extra ? `/app/launch?with=${now.extra}` : "/app/launch"} kind="ghost" size="s">
-                {now.extra
-                  ? t("Add it to a launch", "添加到发射设置")
-                  : t("Open the launch page", "打开发射页")}
+              <Btn
+                href={now.more?.[0] ?? (now.extra ? `/app/launch?with=${now.extra}` : "/app/launch")}
+                kind="ghost"
+                size="s"
+              >
+                {now.more?.[1] ??
+                  (now.extra
+                    ? t("Add it to a launch", "添加到发射设置")
+                    : t("Open the launch page", "打开发射页"))}
               </Btn>
             </div>
           </div>
@@ -295,8 +319,8 @@ function MakerView() {
 
 function Toll() {
   const { t } = useLang();
-  const fee = FEE_MIN + AURIO_FEE;
-  const [extra, setExtra] = useState(3);
+  const [sell, setSell] = useState(5);
+  const [days, setDays] = useState(30);
   return (
     <div className="fv-toll">
       <dl>
@@ -306,22 +330,29 @@ function Toll() {
         </div>
         <div>
           <dt>{t("Sell fee", "卖出费率")}</dt>
-          <dd className="num">{+(fee + extra).toFixed(2)}%</dd>
+          <dd className="num">{sell}%</dd>
         </div>
       </dl>
-      <i className="fv-bar" style={{ "--v": (fee + extra) / TAX_MAX } as React.CSSProperties} />
+      <i className="fv-bar" style={{ "--v": sell / TAX_MAX } as React.CSSProperties} />
       <label>
-        <span>{t("Added to the sell fee", "卖出附加费率")}</span>
+        <span>{t("Sell fee", "卖出费率")}</span>
         <input
           type="range"
-          min={0.5}
-          max={5}
+          min={TOLL_MIN}
+          max={TAX_MAX}
           step={0.25}
-          value={extra}
-          style={{ "--p": (extra - 0.5) / 4.5 } as React.CSSProperties}
-          onChange={(e) => setExtra(+e.target.value)}
+          value={sell}
+          style={{ "--p": (sell - TOLL_MIN) / (TAX_MAX - TOLL_MIN) } as React.CSSProperties}
+          onChange={(e) => setSell(+e.target.value)}
         />
       </label>
+      <div className="chips" role="group" aria-label={t("How long it lasts", "持续时间")}>
+        {TOLL_DAYS.map((d) => (
+          <button key={d} type="button" aria-pressed={d === days} onClick={() => setDays(d)}>
+            {d === 365 ? t("1 year", "1 年") : t(`${d} days`, `${d} 天`)}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -360,5 +391,20 @@ function Ten() {
         </li>
       ))}
     </ol>
+  );
+}
+
+function Earn() {
+  const { t } = useLang();
+  return (
+    <ul className="fv-pairs">
+      {earnings(t).map((e) => (
+        <li key={e.what}>
+          <b className="num">{e.points}</b>
+          <span>{e.what}</span>
+          <em>{e.who}</em>
+        </li>
+      ))}
+    </ul>
   );
 }

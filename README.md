@@ -1,6 +1,6 @@
 # AURIO
 
-The fair, all-in-one token launchpad on BNB Chain. [aurio.sh](https://aurio.sh) · [@Auriodotsh](https://x.com/Auriodotsh)
+All-in-one launch infrastructure on BNB Chain. [aurio.sh](https://aurio.sh) · [@Auriodotsh](https://x.com/Auriodotsh)
 
 ![The AURIO landing page](.github/landing.jpg)
 
@@ -27,8 +27,12 @@ The creator can add:
 | Trading pairs | BNB first, then stablecoins and tokenized stocks as Flap supports them                                                   |
 | Floor         | Up to five buy orders under the price                                                                                    |
 | Market maker  | Trades only that coin, with BNB from the creator and its share of the fees. Not refundable, and 5% goes to a weekly burn |
-| Exit Toll     | No fee on buys and a higher fee on sells after graduation                                                                |
+| Exit Toll     | After graduation buys are free and sells pay 1% to 10%, for up to a year                                                 |
 | Creator lock  | Locks the creator's first buy for 1 to 12 months                                                                         |
+
+Traders and creators earn points that convert to $AURIO. They are counted from public trades, in seasons of four weeks.
+
+AURIO's contracts can't be upgraded. A coin keeps the rules it launched with.
 
 The full rules, fees and risks are in the [docs](https://aurio.sh/app/docs).
 
@@ -57,6 +61,7 @@ src/components/landing   landing page
 src/components/app       app pages (launch form in app/launch, coin page in app/coin)
 src/lib/curve.ts         bonding curve
 src/lib/launch.ts        launch settings, limits and costs
+src/lib/points.ts        what earns points
 src/scene                WebGL landscape and opening animation
 test                     unit tests
 ```

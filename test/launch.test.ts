@@ -3,14 +3,16 @@ import { ORDER } from "@/components/FeeMixer";
 import { SUPPLY, tokensFor } from "@/lib/curve";
 import {
   EXTRAS,
+  FEE_MAX,
   FEE_MIN,
   FIRST_MAX,
   PRESETS,
   TAX_MAX,
+  TOLL_DAYS,
+  TOLL_MIN,
   buyTax,
   copyFine,
   creatorsValid,
-  feeMax,
   firstBuyCost,
   fit,
   isWallet,
@@ -52,10 +54,11 @@ describe("fees", () => {
     for (const fee of [-5, 0, 0.4, 3, 9.75, 50])
       for (const on of [false, true]) {
         const base = preset("simple");
-        const s = fit({ ...base, fee, toll: { on, extra: 99 } });
+        const s = fit({ ...base, fee, toll: { on, sell: fee * 4, days: 30 } });
         expect(s.fee).toBeGreaterThanOrEqual(FEE_MIN);
-        expect(s.fee).toBeLessThanOrEqual(feeMax(s));
+        expect(s.fee).toBeLessThanOrEqual(FEE_MAX);
         expect(sellTax(s)).toBeLessThanOrEqual(TAX_MAX);
+        expect(sellTax(s)).toBeGreaterThanOrEqual(TOLL_MIN);
         expect(buyTax(s)).toBeLessThanOrEqual(TAX_MAX);
       }
   });
@@ -63,7 +66,13 @@ describe("fees", () => {
   it("only charge sells when the Exit Toll is on", () => {
     const s = withExtra("toll");
     expect(buyTax(s)).toBe(0);
-    expect(sellTax(s)).toBeGreaterThan(s.fee);
+    expect(sellTax(s)).toBe(s.toll.sell);
+    expect(sellTax({ ...s, toll: { ...s.toll, on: false } })).toBe(s.fee + 0.25);
+  });
+
+  it("let the Exit Toll last 30 days unless the creator picks something else, a year at most", () => {
+    expect(withExtra("toll").toll.days).toBe(30);
+    expect(Math.max(...TOLL_DAYS)).toBe(365);
   });
 });
 

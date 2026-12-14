@@ -27,6 +27,7 @@ function useNav() {
     { href: "/app", icon: "compass", label: t("Explore", "发现") },
     { href: "/app/launch", icon: "plus", label: t("Launch", "发币") },
     { href: "/app/portfolio", icon: "wallet", label: t("Portfolio", "资产") },
+    { href: "/app/points", icon: "points", label: t("Points", "积分") },
     { href: "/app/burn", icon: "flame", label: t("Burn Wallet", "销毁钱包") },
     { href: "/app/maker", icon: "maker", label: "Maker" },
     { href: "/app/docs", icon: "book", label: t("Docs", "文档") },
@@ -157,6 +158,7 @@ function ToTop({ path, panel }: { path: string; panel: React.RefObject<HTMLDivEl
   useEffect(() => {
     panel.current?.scrollTo(0, 0);
     scrollTo(0, 0);
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }, [path, panel]);
   return null;
 }

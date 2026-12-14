@@ -39,22 +39,21 @@ export function How() {
       ),
     ],
     [
-      t("Wallet limit", "持仓上限"),
-      t("2% until graduation, creator included.", "毕业前为 2%，创建者同样受限。"),
-    ],
-    [
       t("Creator fee", "创建者手续费"),
       t("1% to 9.75%, set at launch and fixed.", "1% 至 9.75%，发射时设定，不可更改。"),
     ],
     [
       t("Platform fees", "平台手续费"),
-      t("AURIO 0.25%. Flap about 1% on the curve.", "AURIO 0.25%，Flap 内盘约 1%。"),
+      t(
+        "AURIO 0.25%, returned to coins that graduate. Flap about 1% on the curve.",
+        "AURIO 0.25%，返还给毕业的代币。Flap 内盘约 1%。",
+      ),
     ],
     [
       t("Ticker protection", "符号保护"),
       t(
-        "Reusing a ticker in its first week costs up to 0.2 BNB.",
-        "代币符号首次使用后的一周内，重复使用最高需支付 0.2 BNB。",
+        "A copy in the first week pays up to 0.2 BNB to the Maker of the ticker's largest coin.",
+        "首周内的仿制币最高需支付 0.2 BNB，归入使用该符号的市值最大代币的 Maker。",
       ),
     ],
     [
@@ -62,6 +61,13 @@ export function How() {
       t(
         "30 days to graduate. After that buying closes and holders can still sell.",
         "30 天内毕业。逾期后停止买入，持币者仍可卖出。",
+      ),
+    ],
+    [
+      t("No upgrades", "不可升级"),
+      t(
+        "AURIO's contracts can't be changed. A coin keeps the rules it launched with.",
+        "AURIO 的合约无法更改，代币始终沿用发射时的规则。",
       ),
     ],
   ];

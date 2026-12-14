@@ -725,6 +725,43 @@
   color: var(--ink-2);
 }
 
+.earn {
+  margin-top: 40px;
+}
+.earn dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.earn dt {
+  font-size: 17px;
+  font-weight: 600;
+}
+.earn dt span {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.earn dd {
+  font-size: clamp(20px, 1.7vw, 24px);
+  white-space: nowrap;
+}
+.burn-list .earn .note {
+  border-top: 1px solid var(--line);
+  padding: 14px 0 0;
+  color: var(--ink-2);
+}
+.burn-how .more {
+  font-weight: 600;
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* docs */
 .docs {
   display: grid;

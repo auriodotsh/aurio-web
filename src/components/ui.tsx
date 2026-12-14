@@ -146,6 +146,7 @@ const I: Record<string, React.ReactNode> = {
       <circle cx="15" cy="12" r="5.5" />
     </>
   ),
+  points: <path d="m12 4 2.4 5.1 5.6.7-4.1 3.9 1.1 5.6-5-2.8-5 2.8 1.1-5.6L4 9.8l5.6-.7Z" />,
   badge: (
     <>
       <path d="M12 3.5 18.5 6v5.5c0 4-2.7 7-6.5 9-3.8-2-6.5-5-6.5-9V6Z" />

@@ -34,7 +34,11 @@ export function Review({
     setup.maker.on && t("Market maker", "做市商"),
     setup.floor.on &&
       t(`${setup.floor.levels.length} Floor orders`, `${setup.floor.levels.length} 个托底买单`),
-    setup.toll.on && t(`Exit Toll +${percent(setup.toll.extra)}`, `离场费 +${percent(setup.toll.extra)}`),
+    setup.toll.on &&
+      t(
+        `Exit Toll ${percent(setup.toll.sell)} for ${setup.toll.days} days`,
+        `离场费 ${percent(setup.toll.sell)}，为期 ${setup.toll.days} 天`,
+      ),
     setup.badge.on &&
       setup.first > 0 &&
       t(`Creator buy locked ${setup.badge.months} mo`, `创建者首笔买入锁定 ${setup.badge.months} 个月`),

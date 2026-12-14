@@ -10,7 +10,8 @@ export type Setup = {
   first: number;
   maker: { on: boolean; bnb: number; share: number; pace: number; boost: boolean };
   floor: { on: boolean; open: boolean; levels: Level[] };
-  toll: { on: boolean; extra: number };
+  /** `sell` is the whole sell fee after graduation in percent, AURIO's part included */
+  toll: { on: boolean; sell: number; days: number };
   fee: number;
   mix: Mix;
   creators: { to: string; pct: number }[];
@@ -26,19 +27,21 @@ export const copyFine = (mins: number) => (mins < 1440 ? 0.2 : mins < 10080 ? 0.
 export const FIRST_MAX = 2;
 export const LEVELS_MAX = 5;
 export const CREATORS_MAX = 10;
-/** Flap's limit for each side: the coin's fee, AURIO's 0.25% and the Exit Toll together */
+/** Flap's limit for each side, AURIO's 0.25% included */
 export const TAX_MAX = 10;
 export const FEE_MIN = 1;
 export const AURIO_FEE = 0.25;
-export const feeMax = (s: Setup) => TAX_MAX - AURIO_FEE - (s.toll.on ? 0.5 : 0);
-export const tollMax = (s: Setup) => Math.min(5, TAX_MAX - AURIO_FEE - s.fee);
-/** keeps the fee and the toll inside the limit whatever was typed */
+export const FEE_MAX = TAX_MAX - AURIO_FEE;
+export const TOLL_MIN = 1;
+/** how many days an Exit Toll can last */
+export const TOLL_DAYS = [7, 30, 90, 365] as const;
+/** keeps the fee and the toll inside the limits whatever was typed */
 export function fit(s: Setup): Setup {
-  const fee = Math.min(feeMax(s), Math.max(FEE_MIN, s.fee));
+  const between = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
   return {
     ...s,
-    fee,
-    toll: { ...s.toll, extra: Math.min(tollMax({ ...s, fee }), Math.max(0.5, s.toll.extra)) },
+    fee: between(s.fee, FEE_MIN, FEE_MAX),
+    toll: { ...s.toll, sell: between(s.toll.sell, TOLL_MIN, TAX_MAX) },
   };
 }
 /** tokenized US stocks that trade on BNB Chain as bStocks */
@@ -70,7 +73,7 @@ const base = (): Setup => ({
       { cap: 32, bnb: 0.4 },
     ],
   },
-  toll: { on: false, extra: 2 },
+  toll: { on: false, sell: 5, days: 30 },
   fee: 3,
   mix: DEFAULT_MIX,
   creators: [{ to: "", pct: 100 }],
@@ -118,8 +121,8 @@ export function withExtra(extra: Extra): Setup {
 export const pairName = (s: Setup) =>
   s.pair === "stock" ? (STOCKS.find((x) => x[0] === s.stock)?.[1] ?? "") : s.pair;
 export const floorTotal = (s: Setup) => (s.floor.on ? s.floor.levels.reduce((a, l) => a + l.bnb, 0) : 0);
-/** after graduation, AURIO's part included. With an Exit Toll only sells pay. */
-export const sellTax = (s: Setup) => s.fee + AURIO_FEE + (s.toll.on ? s.toll.extra : 0);
+/** after graduation, AURIO's part included. With an Exit Toll only sells pay, until it ends. */
+export const sellTax = (s: Setup) => (s.toll.on ? s.toll.sell : s.fee + AURIO_FEE);
 export const buyTax = (s: Setup) => (s.toll.on ? 0 : s.fee + AURIO_FEE);
 /** Maker's share comes out of the largest one, and goes back to the creator when Maker is switched off */
 export function withMaker(s: Setup, on: boolean): Setup {

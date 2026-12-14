@@ -10,8 +10,8 @@ export function Docs() {
       title: t("Overview", "概述"),
       body: [
         t(
-          "AURIO is an all-in-one token launchpad on BNB Chain. Every coin launches under the same fair rules. On top of that, the creator can choose a fee split, a trading pair, buy orders under the price, a market maker, a higher sell fee after graduation and a lock on their own first buy.",
-          "AURIO 是 BNB Chain 上的一站式代币发射平台。所有代币遵循相同的公平发射规则。在此基础上，创建者可以设置手续费分配、交易对、价格下方的买单、做市商、毕业后的卖出费率，并锁定自己的首笔买入。",
+          "AURIO is all-in-one launch infrastructure on BNB Chain. Every coin launches under the same fair rules. On top of that, the creator can choose a fee split, a trading pair, buy orders under the price, a market maker, a fee on sells only after graduation and a lock on their own first buy.",
+          "AURIO 是 BNB Chain 上的一站式代币发射平台。所有代币遵循相同的公平发射规则。在此基础上，创建者可以设置手续费分配、交易对、价格下方的买单、做市商、毕业后仅对卖出收费，并锁定自己的首笔买入。",
         ),
         t(
           "A coin trades on a bonding curve until it has raised 16 BNB, then graduates to PancakeSwap. If it has not graduated after 30 days, buying closes and holders can still sell back to the curve.",
@@ -73,8 +73,8 @@ export function Docs() {
           [
             t("Exit Toll", "离场费"),
             t(
-              "After graduation, buys are free and sells pay a higher fee, up to 10% in total. The difference goes to Maker.",
-              "毕业后买入免手续费，卖出费率更高，合计最高 10%，多出的部分归 Maker。",
+              "After graduation, buys pay no coin fee and sells pay a fixed fee of 1% to 10%, AURIO's 0.25% included. The creator sets the fee and how long it lasts, from 7 days to a year. The part above the coin's normal fee goes to Maker. When it ends, trades on PancakeSwap pay no coin fee, so the fee split earns nothing more.",
+              "毕业后买入免收代币手续费，卖出按 1% 至 10% 的固定费率收费，已包含 AURIO 的 0.25%。费率和持续时间由创建者设定，可为 7 天至一年。超出代币正常费率的部分归 Maker。到期后，在 PancakeSwap 上交易不再收取代币手续费，手续费分配也不再产生收益。",
             ),
           ],
           [
@@ -117,8 +117,8 @@ export function Docs() {
           [
             "AURIO",
             t(
-              "0.25% of each trade. If the coin graduates, it is returned to the coin's Maker. If not, it is used to buy and burn $AURIO. 5% of the BNB added to each Maker funds the weekly burn.",
-              "每笔交易收取 0.25%。代币毕业后返还至该代币的 Maker，未毕业则用于买入并销毁 $AURIO。存入各 Maker 的 BNB 有 5% 用于每周销毁。",
+              "0.25% of each trade that pays the coin's fee. If the coin graduates, it is returned to the coin's Maker. If not, it buys $AURIO: half is burned and half is shared by points. 5% of the BNB added to each Maker funds the weekly burn.",
+              "对收取代币手续费的每笔交易收取 0.25%。代币毕业后返还至该代币的 Maker；未毕业则用于买入 $AURIO，一半销毁，一半按积分分配。存入各 Maker 的 BNB 有 5% 用于每周销毁。",
             ),
           ],
           [
@@ -148,8 +148,8 @@ export function Docs() {
           "Maker 不会自我交易，买入后至少等待 10 分钟才会卖出。BNB 用完后即停止运行。它可以减缓下跌，但无法阻止下跌。开盘买入是公开的，提前买入的人可以借此卖出。",
         ),
         t(
-          "BNB cannot be withdrawn from a Maker by anyone, including AURIO. If a coin fails to graduate, its holders can still sell back to the curve, and its Maker's BNB is used to buy and burn $AURIO.",
-          "任何人都无法从 Maker 中提取 BNB，包括 AURIO。如果代币未能毕业，持币者仍可在内盘卖出，Maker 中的 BNB 则用于买入并销毁 $AURIO。",
+          "BNB cannot be withdrawn from a Maker by anyone, including AURIO. If a coin fails to graduate, its holders can still sell back to the curve, and its Maker's BNB buys $AURIO: half is burned and half is shared by points.",
+          "任何人都无法从 Maker 中提取 BNB，包括 AURIO。如果代币未能毕业，持币者仍可在内盘卖出，Maker 中的 BNB 则用于买入 $AURIO，一半销毁，一半按积分分配。",
         ),
         t(
           "With Boost enabled, anyone can add BNB to a coin's Maker. This BNB is spent on the coin and is not refundable.",
@@ -164,6 +164,72 @@ export function Docs() {
         t(
           "A public contract handles all buybacks and burns. Each week it selects the ten largest AURIO coins by their price across the full week and announces them a day ahead. It then buys and burns an equal amount of each in BNB terms. Fees from $AURIO are only used to buy and burn $AURIO.",
           "所有回购与销毁均由一个公开合约执行。每周按全周价格选出市值前十的 AURIO 代币，提前一天公布，再以等额 BNB 分别买入并销毁。$AURIO 产生的手续费仅用于买入并销毁 $AURIO。",
+        ),
+      ],
+    },
+    {
+      id: "points",
+      title: t("Points", "积分"),
+      body: [
+        t(
+          "Points are counted from public trades in seasons of four weeks. They convert to $AURIO. Points do nothing else, and they can't be bought or transferred.",
+          "积分根据公开交易计算，每个赛季为期四周，可兑换为 $AURIO。积分没有其他用途，不可购买或转让。",
+        ),
+        [
+          [
+            t("Traders", "交易者"),
+            t(
+              "One point for every 0.00001 BNB of AURIO's 0.25% fee, which is 250 points for 1 BNB of trades. Trades that pay no fee earn no points.",
+              "每支付 0.00001 BNB 的 AURIO 手续费（0.25%）得 1 分，即每交易 1 BNB 得 250 分。未支付手续费的交易不计积分。",
+            ),
+          ],
+          [
+            t("Creators", "创建者"),
+            t(
+              "2,000 points when a coin graduates. 500, 1,500 and 3,000 at 100, 500 and 1,000 holders. 1,000 for each week with at least 1 BNB of trades by 10 people on all seven days. At most half of the points other people earned on the coin in that season.",
+              "代币毕业得 2,000 分；持币人数达到 100、500 和 1,000 时分别得 500、1,500 和 3,000 分；一周内每天均有至少 10 人、合计不少于 1 BNB 的交易，得 1,000 分。最多不超过其他人当季在该代币上所得积分的一半。",
+            ),
+          ],
+          [
+            t("No points", "不计积分"),
+            t(
+              "Creators trading their own coin, coins bought and sold back within 10 minutes, and the trades of AURIO's own contracts.",
+              "创建者交易自己的代币、10 分钟内买入又卖出，以及 AURIO 自有合约的交易。",
+            ),
+          ],
+          [
+            t("Limit", "上限"),
+            t(
+              "50,000 points per person and season. Wallets that belong together count as one person: they sell coins the other one sent, trade in the same transaction, or keep taking the other side of each other's trades.",
+              "每人每赛季 50,000 分。相互关联的钱包视为同一人，包括：卖出对方转来的代币、在同一笔交易中买卖，或反复互为对手方。",
+            ),
+          ],
+        ],
+        t(
+          "When a coin doesn't graduate, AURIO's fee from it and its Maker's BNB buy $AURIO. Half is burned, the other half is shared by points. One point never converts to more $AURIO than 0.000005 BNB bought, so trading only to collect points loses BNB. What is left over goes to later seasons.",
+          "代币未能毕业时，AURIO 从中收取的手续费及其 Maker 中的 BNB 用于买入 $AURIO，一半销毁，另一半按积分分配。每个积分兑换的 $AURIO 不超过 0.000005 BNB 所能买入的数量，因此仅为赚取积分而交易只会亏损 BNB。剩余部分留待后续赛季。",
+        ),
+        t(
+          "Until $AURIO exists, points build up and are kept. After that, each season's list is published in full, opens for claims a day later and stays open for 90 days. Anyone can rebuild the list from the chain and compare it.",
+          "$AURIO 上线前，积分会持续累积并保留。此后，每个赛季的完整名单会先行公布，一天后开放领取，领取期为 90 天。任何人都可以根据链上数据重新计算并核对名单。",
+        ),
+      ],
+    },
+    {
+      id: "contracts",
+      title: t("Contracts", "合约"),
+      body: [
+        t(
+          "AURIO's contracts can't be upgraded. There is no switch to change them later, for AURIO or anyone else. A coin keeps the rules it launched with.",
+          "AURIO 的合约不可升级，也没有任何可供日后更改的开关，AURIO 和其他人均无法修改。代币始终沿用发射时的规则。",
+        ),
+        t(
+          "AURIO can pause the program that runs Maker, Floor and the burns, replace its key, set the address of $AURIO once, and stop a wrong payout list before it opens. It can't withdraw BNB from a Maker, the Floor or the Burn Wallet.",
+          "AURIO 可以暂停运行 Maker、托底和销毁的程序，更换其密钥，一次性设定 $AURIO 的地址，以及在开放领取前叫停有误的名单。AURIO 无法从 Maker、托底或销毁钱包中提取 BNB。",
+        ),
+        t(
+          "The curve's BNB, the PancakeSwap pool and the token contract come from Flap. Flap runs its own contracts and can update them.",
+          "内盘 BNB、PancakeSwap 流动性池和代币合约由 Flap 提供。Flap 运营自己的合约，并可对其进行更新。",
         ),
       ],
     },
