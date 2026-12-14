@@ -1,0 +1,155 @@
+import { DEFAULT_MIX, type Mix } from "@/components/FeeMixer";
+import { K, R, H, SUPPLY, marketCap } from "./curve";
+import type { Level } from "./sim";
+
+/** Everything a creator can choose. The fair launch rules are left out because they cannot be changed. */
+export type Pair = "BNB" | "USD1" | "USDT" | "stock";
+export type Setup = {
+  /** share of the supply the creator buys in the first block */
+  first: number;
+  maker: { on: boolean; bnb: number; share: number; pace: number; boost: boolean };
+  floor: { on: boolean; open: boolean; levels: Level[] };
+  toll: { on: boolean; extra: number };
+  fee: number;
+  mix: Mix;
+  creators: { to: string; pct: number }[];
+  pair: Pair;
+  stock: string;
+  /** months the creator's own buy stays locked */
+  badge: { on: boolean; months: number };
+  /** days of silence before holders can take over the fees */
+  takeover: { on: boolean; days: number };
+};
+/** what reusing a ticker costs, by the age of the coin that has it (minutes) */
+export const copyFine = (mins: number) => (mins < 1440 ? 0.2 : mins < 10080 ? 0.1 : 0);
+export const FIRST_MAX = 2;
+export const LEVELS_MAX = 5;
+export const CREATORS_MAX = 10;
+/** Flap's limit for each side: the coin's fee, AURIO's 0.25% and the Exit Toll together */
+export const TAX_MAX = 10;
+export const FEE_MIN = 1;
+export const AURIO_FEE = 0.25;
+export const feeMax = (s: Setup) => TAX_MAX - AURIO_FEE - (s.toll.on ? 0.5 : 0);
+export const tollMax = (s: Setup) => Math.min(5, TAX_MAX - AURIO_FEE - s.fee);
+/** keeps the fee and the toll inside the limit whatever was typed */
+export function fit(s: Setup): Setup {
+  const fee = Math.min(feeMax(s), Math.max(FEE_MIN, s.fee));
+  return {
+    ...s,
+    fee,
+    toll: { ...s.toll, extra: Math.min(tollMax({ ...s, fee }), Math.max(0.5, s.toll.extra)) },
+  };
+}
+/** tokenized US stocks that trade on BNB Chain as bStocks */
+export const STOCKS = [
+  ["NVDA", "Nvidia"],
+  ["TSLA", "Tesla"],
+  ["CRCL", "Circle"],
+  ["MU", "Micron"],
+  ["SNDK", "Sandisk"],
+] as const;
+/** seconds between Maker's launch buys */
+export const PACES = [12, 6, 3] as const;
+/** market cap (BNB) of an untouched coin, and at graduation */
+export const CAP_MIN = marketCap(0);
+export const CAP_MAX = marketCap(16);
+
+/** BNB needed to buy a share of the supply as the very first trade */
+export const firstBuyCost = (pct: number) => K / (SUPPLY + H - pct * 1e7) - R;
+
+const base = (): Setup => ({
+  first: 1,
+  maker: { on: true, bnb: 0, share: 0.4, pace: 1, boost: false },
+  floor: {
+    on: false,
+    open: true,
+    levels: [
+      { cap: 10, bnb: 0.3 },
+      { cap: 18, bnb: 0.3 },
+      { cap: 32, bnb: 0.4 },
+    ],
+  },
+  toll: { on: false, extra: 2 },
+  fee: 3,
+  mix: DEFAULT_MIX,
+  creators: [{ to: "", pct: 100 }],
+  pair: "BNB",
+  stock: "NVDA",
+  badge: { on: false, months: 3 },
+  takeover: { on: false, days: 30 },
+});
+export type Preset = "simple" | "meme" | "project" | "bare";
+export const PRESETS: Preset[] = ["simple", "meme", "project", "bare"];
+export function preset(p: Preset): Setup {
+  const s = base();
+  if (p === "meme")
+    return {
+      ...s,
+      maker: { on: true, bnb: 1, share: 0.5, pace: 2, boost: true },
+      mix: [30, 10, 15, 25, 20],
+      takeover: { on: true, days: 14 },
+    };
+  if (p === "project")
+    return {
+      ...s,
+      first: 2,
+      maker: { on: true, bnb: 1, share: 0.3, pace: 0, boost: true },
+      floor: { ...s.floor, on: true },
+      toll: { ...s.toll, on: true },
+      mix: [20, 20, 0, 60, 0],
+      badge: { on: true, months: 6 },
+    };
+  if (p === "bare")
+    return { ...s, first: 0, maker: { ...s.maker, on: false, boost: false }, fee: 1, mix: [0, 0, 0, 100, 0] };
+  return s;
+}
+/** features the landing page can switch on before someone arrives on the launch page */
+export const EXTRAS = ["maker", "floor", "toll", "pair", "badge"] as const;
+export type Extra = (typeof EXTRAS)[number];
+export const isExtra = (v: string | null): v is Extra => EXTRAS.includes(v as Extra);
+export function withExtra(extra: Extra): Setup {
+  const s = base();
+  if (extra === "maker") s.maker = { ...s.maker, bnb: 1, boost: true };
+  else if (extra === "pair") s.pair = "USD1";
+  else s[extra].on = true;
+  return s;
+}
+/** a sample coin's setup: the defaults plus a few changes */
+export const setupWith = (v: Partial<Setup>): Setup => ({ ...base(), ...v });
+export const pairName = (s: Setup) =>
+  s.pair === "stock" ? (STOCKS.find((x) => x[0] === s.stock)?.[1] ?? "") : s.pair;
+export const floorTotal = (s: Setup) => (s.floor.on ? s.floor.levels.reduce((a, l) => a + l.bnb, 0) : 0);
+/** after graduation, AURIO's part included. With an Exit Toll only sells pay. */
+export const sellTax = (s: Setup) => s.fee + AURIO_FEE + (s.toll.on ? s.toll.extra : 0);
+export const buyTax = (s: Setup) => (s.toll.on ? 0 : s.fee + AURIO_FEE);
+/** Maker's share comes out of the largest one, and goes back to the creator when Maker is switched off */
+export function withMaker(s: Setup, on: boolean): Setup {
+  const mix: Mix = [...s.mix];
+  if (on) {
+    const largest = mix.indexOf(Math.max(...mix));
+    const share = Math.min(20, mix[largest]);
+    mix[largest] -= share;
+    mix[0] += share;
+  } else {
+    mix[3] += mix[0];
+    mix[0] = 0;
+  }
+  return { ...s, mix, maker: { ...s.maker, on }, toll: { ...s.toll, on: on && s.toll.on } };
+}
+/** AURIO's 0.25% and Flap's 1% on the curve */
+export const PLATFORM_FEES = AURIO_FEE + 1;
+/** what the creator pays at launch, in BNB. `tickerAge` is the age in minutes of the coin that has the ticker. */
+export function launchCost(s: Setup, tickerAge?: number) {
+  const firstBuy = firstBuyCost(s.first) * (1 + (s.fee + PLATFORM_FEES) / 100); // fees are added on top
+  const maker = s.maker.on ? s.maker.bnb : 0;
+  const floor = floorTotal(s);
+  const ticker = tickerAge === undefined ? 0 : copyFine(tickerAge);
+  return { firstBuy, maker, floor, ticker, total: firstBuy + maker + floor + ticker };
+}
+export const isWallet = (address: string) => /^0x[0-9a-fA-F]{40}$/.test(address.trim());
+/** several recipients need valid addresses and shares that add up */
+export const creatorsValid = (s: Setup) =>
+  s.mix[3] === 0 ||
+  s.creators.length === 1 ||
+  (s.creators.every((c) => isWallet(c.to)) && s.creators.reduce((a, c) => a + c.pct, 0) === 100);
+export const percent = (v: number) => `${+v.toFixed(2)}%`;
