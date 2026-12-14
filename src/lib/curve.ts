@@ -14,7 +14,7 @@ export const tokensFor = (y: number, bnb: number) => tokensLeft(y) - tokensLeft(
 
 /**
  * What the create screen promises: time and size only, never volume. It has to match the contract:
- * 5% goes to the weekly burn, the start is bought in 150 pieces, and dumps get half of what's left per hour.
+ * 5% goes to the weekly burn, the start is bought in 150 pieces, and dumps get half of what's left at once.
  */
 export function estimate({
   budget,

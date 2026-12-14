@@ -56,10 +56,13 @@ export function MakerOption({ setup, update, ...panel }: OptionProps) {
               </p>
             </div>
             <div>
-              <dt>{t("Buyback limit per hour", "每小时买回上限")}</dt>
+              <dt>{t("Buyback limit", "买回上限")}</dt>
               <dd className="num">{bnb(plan.hour)} BNB</dd>
               <p className="hint">
-                {t("Larger sells are slowed, not stopped", "更大额的卖出只能减缓，无法阻止")}
+                {t(
+                  "Refills over an hour. Larger sells are slowed, not stopped",
+                  "一小时内逐步恢复。更大额的卖出只能减缓，无法阻止",
+                )}
               </p>
             </div>
           </dl>

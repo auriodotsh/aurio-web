@@ -140,16 +140,16 @@ export function Docs() {
           "创建者在代币创建后，通过第二笔交易为 Maker 注入 BNB。Maker 将其中一部分用于开盘阶段的小额买入，其余作为储备。价格上涨时，它会少量卖出以回收 BNB。",
         ),
         t(
-          "When others sell, Maker buys back about 30% of the amount sold. It spends at most half of its reserve in any hour, so the reserve cannot be drained at once.",
-          "当他人卖出时，Maker 会买回约 30% 的卖出量。每小时最多动用一半储备，避免储备被一次性耗尽。",
+          "When others sell, Maker buys back about 30% of the amount sold. It can spend at most half of its reserve at once, and this limit refills over an hour.",
+          "当他人卖出时，Maker 会买回约 30% 的卖出量。单次最多动用一半储备，该上限在一小时内逐步恢复。",
         ),
         t(
-          "Maker never trades with itself and waits at least 10 minutes after a buy before selling. It stops when its BNB runs out. It can slow a decline but cannot prevent one.",
-          "Maker 不会自我交易，买入后至少等待 10 分钟才会卖出。BNB 用完后即停止运行。它可以减缓下跌，但无法阻止下跌。",
+          "Maker never trades with itself and waits at least 10 minutes after a buy before selling. It stops when its BNB runs out. It can slow a decline but cannot prevent one. Its launch buys are public, so people who buy before them can sell into them.",
+          "Maker 不会自我交易，买入后至少等待 10 分钟才会卖出。BNB 用完后即停止运行。它可以减缓下跌，但无法阻止下跌。开盘买入是公开的，提前买入的人可以借此卖出。",
         ),
         t(
-          "BNB cannot be withdrawn from a Maker by anyone, including AURIO. If a coin fails to graduate, its Maker's BNB is distributed to the remaining holders. Any amount unclaimed after 30 days is used to buy and burn $AURIO.",
-          "任何人都无法从 Maker 中提取 BNB，包括 AURIO。如果代币未能毕业，Maker 中的 BNB 将分配给仍持有该代币的用户。30 天后仍未领取的部分用于买入并销毁 $AURIO。",
+          "BNB cannot be withdrawn from a Maker by anyone, including AURIO. If a coin fails to graduate, its holders can still sell back to the curve, and its Maker's BNB is used to buy and burn $AURIO.",
+          "任何人都无法从 Maker 中提取 BNB，包括 AURIO。如果代币未能毕业，持币者仍可在内盘卖出，Maker 中的 BNB 则用于买入并销毁 $AURIO。",
         ),
         t(
           "With Boost enabled, anyone can add BNB to a coin's Maker. This BNB is spent on the coin and is not refundable.",
@@ -162,8 +162,8 @@ export function Docs() {
       title: t("Burn Wallet", "销毁钱包"),
       body: [
         t(
-          "A public contract handles all buybacks and burns. Each week it selects the ten largest AURIO coins by their price across the full week, then buys and burns an equal amount of each in BNB terms. Fees from $AURIO are only used to buy and burn $AURIO.",
-          "所有回购与销毁均由一个公开合约执行。每周按全周价格选出市值前十的 AURIO 代币，以等额 BNB 分别买入并销毁。$AURIO 产生的手续费仅用于买入并销毁 $AURIO。",
+          "A public contract handles all buybacks and burns. Each week it selects the ten largest AURIO coins by their price across the full week and announces them a day ahead. It then buys and burns an equal amount of each in BNB terms. Fees from $AURIO are only used to buy and burn $AURIO.",
+          "所有回购与销毁均由一个公开合约执行。每周按全周价格选出市值前十的 AURIO 代币，提前一天公布，再以等额 BNB 分别买入并销毁。$AURIO 产生的手续费仅用于买入并销毁 $AURIO。",
         ),
       ],
     },

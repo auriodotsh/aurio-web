@@ -12,6 +12,7 @@ import {
   fit,
   isExtra,
   preset,
+  tickerReads,
   withExtra,
 } from "@/lib/launch";
 import { useListed } from "@/lib/listed";
@@ -70,7 +71,14 @@ export function Launch() {
     const found: Errors = {
       image: image ? undefined : t("Upload an image.", "请上传图片。"),
       name: name.trim() ? undefined : t("Enter a name.", "请填写名称。"),
-      ticker: ticker.trim() ? undefined : t("Enter a ticker.", "请填写代币符号。"),
+      ticker: !ticker.trim()
+        ? t("Enter a ticker.", "请填写代币符号。")
+        : tickerReads(ticker.trim())
+          ? undefined
+          : t(
+              "Use letters, numbers, Chinese, Japanese, Korean or emoji.",
+              "请使用字母、数字、中文、日文、韩文或表情符号。",
+            ),
       creators: creatorsValid(setup)
         ? undefined
         : t(

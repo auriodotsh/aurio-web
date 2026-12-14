@@ -17,6 +17,7 @@ import {
   launchCost,
   preset,
   sellTax,
+  tickerReads,
   withExtra,
   withMaker,
 } from "@/lib/launch";
@@ -127,5 +128,29 @@ describe("fee recipients", () => {
     expect(creatorsValid(split([wallet, 60], [wallet, 30]))).toBe(false);
     expect(creatorsValid(split([wallet, 60], ["0x123", 40]))).toBe(false);
     expect(isWallet(` ${wallet} `)).toBe(true);
+  });
+});
+
+describe("tickers", () => {
+  it("accepts what people type", () => {
+    for (const ok of [
+      "PEPE",
+      "1INCH",
+      "4",
+      "币安人生",
+      "電梯",
+      "ワン",
+      "강남",
+      "🐸",
+      "👍🏽",
+      "C++",
+      "ŞEKER",
+      "ЖУК",
+    ])
+      expect(tickerReads(ok), ok).toBe(true);
+  });
+  it("refuses alphabets that look like Latin, and tickers with nothing in them", () => {
+    for (const no of ["ꓔꓳꓮꓢꓔ", "ᎢOAᏚᎢ", "ᴛᴏᴀsᴛ", "🇹🇴🇦🇸🇹", "TOAՏT", "$", "...", "'"])
+      expect(tickerReads(no), no).toBe(false);
   });
 });

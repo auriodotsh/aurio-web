@@ -151,4 +151,13 @@ export const creatorsValid = (s: Setup) =>
   s.mix[3] === 0 ||
   s.creators.length === 1 ||
   (s.creators.every((c) => isWallet(c.to)) && s.creators.reduce((a, c) => a + c.pct, 0) === 100);
+/**
+ * Tickers the contract accepts: Latin, Greek, Cyrillic, Chinese, Japanese, Korean and emoji. Other alphabets are refused,
+ * because some of their letters look the same as Latin ones.
+ */
+const LETTERS =
+  /^[\x20-~À-ÖØ-öø-þĀ-őŔ-ſḀ-ẛẠ-ỹΑ-ωЀ-џ㐀-䶿一-鿿ぁ-ゖァ-ヺー가-힣！-～☀-❵➔-➿⭐🌀-🙏🚀-\u{1f6ff}\u{1f900}-\u{1faff}\u0300-\u036f\u200d\ufe0f]+$/u;
+/** something is left once spaces, accents and these signs are taken out */
+const COUNTS = /[^\s$,.\-_"'*:;^`~\u0300-\u036f\u200d\ufe0f\u{1f3fb}-\u{1f3ff}]/u;
+export const tickerReads = (ticker: string) => LETTERS.test(ticker) && COUNTS.test(ticker);
 export const percent = (v: number) => `${+v.toFixed(2)}%`;
