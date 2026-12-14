@@ -6,27 +6,31 @@ The fair, all-in-one token launchpad on BNB Chain. [aurio.sh](https://aurio.sh) 
 
 This is the website and app, in English and Chinese.
 
-**Status: preview.** It is not connected to contracts yet. Launching and trading are simulated in the browser, sample coins are labelled, and no transaction is sent. The contracts are built on [Flap](https://flap.sh), have not been audited, and are not part of this repository.
+**Status: preview.** It is not connected to contracts yet. Launching and market activity are simulated in the browser, sample coins are labelled, and no transaction is sent.
+
+The contracts are built on [Flap](https://flap.sh) and have not been audited. They are not part of this repository. Their addresses will be listed in the [docs](https://aurio.sh/app/docs) when they go live.
+
+The project was developed privately until December 2026.
 
 ## What a launch includes
 
 Every coin starts under the same rules:
 
 - The first block is for the creator only, up to 2% of the supply.
-- From the next block anyone can buy. No wallet can hold more than 2% until graduation.
+- From the next block anyone can buy. No wallet can hold more than 2% until graduation. AURIO's Maker, Floor and Burn Wallet contracts are exempt.
 - Reusing a ticker in its first week costs 0.1 to 0.2 BNB.
 - At 16 BNB the coin moves to PancakeSwap.
 
 The creator can add:
 
-| Feature       | What it does                                                            |
-| ------------- | ----------------------------------------------------------------------- |
-| Fee split     | Shares the fee between the creator, holders, traders, callers and Maker |
-| Trading pairs | BNB first, then stablecoins and tokenized stocks as Flap supports them  |
-| Floor         | Up to five buy orders under the price                                   |
-| Market maker  | Trades only that coin, with its own BNB                                 |
-| Exit Toll     | No fee on buys and a higher fee on sells after graduation               |
-| Creator lock  | Locks the creator's first buy for 1 to 12 months                        |
+| Feature       | What it does                                                                                                             |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Fee split     | Shares the fee between the creator, holders, traders, callers and Maker                                                  |
+| Trading pairs | BNB first, then stablecoins and tokenized stocks as Flap supports them                                                   |
+| Floor         | Up to five buy orders under the price                                                                                    |
+| Market maker  | Trades only that coin, with BNB from the creator and its share of the fees. Not refundable, and 5% goes to a weekly burn |
+| Exit Toll     | No fee on buys and a higher fee on sells after graduation                                                                |
+| Creator lock  | Locks the creator's first buy for 1 to 12 months                                                                         |
 
 The full rules, fees and risks are in the [docs](https://aurio.sh/app/docs).
 
@@ -68,4 +72,4 @@ See [SECURITY.md](SECURITY.md).
 
 ## License
 
-Copyright AURIO. All rights reserved. The code is public so it can be read and checked. The name, logo and artwork may not be reused.
+All rights reserved. The code is public so it can be read and checked, not reused. See [LICENSE](LICENSE).
