@@ -1,7 +1,7 @@
 "use client";
-import { FeeMixer } from "@/components/FeeMixer";
+import { CREATOR, CREATOR_MAX, FeeMixer, HOLDERS_MIN, MAKER } from "@/components/FeeMixer";
 import { useLang } from "@/lib/i18n";
-import { FEE_MIN, PLATFORM_FEES, FEE_MAX, percent } from "@/lib/launch";
+import { FEE_MIN, PLATFORM_FEES, FEE_MAX, percent, splitLine } from "@/lib/launch";
 import { Amount } from "../FloorEditor";
 import { Chips, Option, type OptionProps } from "./Option";
 import { Recipients } from "./Recipients";
@@ -13,7 +13,10 @@ export function FeeOption({ setup, update, error, ...panel }: OptionProps & { er
       id="fee"
       icon="percent"
       title={t("Trading fee", "交易手续费")}
-      text={t("Charged on every trade and split as you choose.", "每笔交易收取，分配比例由你设定。")}
+      text={t(
+        "Charged on every trade and split between Maker, holders and you.",
+        "每笔交易收取，在 Maker、持币者和你之间分配。",
+      )}
       value={percent(setup.fee)}
       {...panel}
     >
@@ -45,12 +48,19 @@ export function FeeOption({ setup, update, error, ...panel }: OptionProps & { er
       </div>
       <p className="hint">
         {t(
-          `Traders pay about ${percent(setup.fee + PLATFORM_FEES)} in total on the curve: your fee, AURIO's 0.25% and Flap's 1%. Choose from ${FEE_MIN}% to ${FEE_MAX}%. The fee is fixed at launch.`,
-          `内盘阶段，交易者合计支付约 ${percent(setup.fee + PLATFORM_FEES)}：你设定的手续费、AURIO 的 0.25% 和 Flap 的 1%。可设范围为 ${FEE_MIN}% 至 ${FEE_MAX}%，发射后不可更改。`,
+          `Traders pay about ${percent(setup.fee + PLATFORM_FEES)} in total on the curve: your coin fee, AURIO's 0.25% on top and Flap's 1%. Choose from ${FEE_MIN}% to ${FEE_MAX}%. The fee is fixed at launch.`,
+          `内盘阶段，交易者合计支付约 ${percent(setup.fee + PLATFORM_FEES)}：你设定的代币手续费、另计的 AURIO 0.25% 和 Flap 的 1%。可设范围为 ${FEE_MIN}% 至 ${FEE_MAX}%，发射后不可更改。`,
         )}
       </p>
-      <FeeMixer mix={setup.mix} onChange={(m) => update({ mix: m })} skip={setup.maker.on ? -1 : 0} />
-      {setup.mix[3] > 0 && <Recipients setup={setup} update={update} error={error} />}
+      <FeeMixer mix={setup.mix} onChange={(m) => update({ mix: m })} skip={setup.maker.on ? -1 : MAKER} />
+      <p className="hint">
+        <b>{splitLine(t, setup.fee, setup.mix)}</b>{" "}
+        {t(
+          `The creator gets ${CREATOR_MAX}% at most. Holders get 0%, or ${HOLDERS_MIN}% and more, and claim it as BNB on the coin's page. ${setup.maker.on ? "Maker gets the rest." : "Without Maker, holders get the rest."} The split is fixed at launch.`,
+          `创建者最多 ${CREATOR_MAX}%。持币者为 0% 或不低于 ${HOLDERS_MIN}%，可在代币页面以 BNB 领取。${setup.maker.on ? "其余归 Maker。" : "未开启 Maker 时，其余归持币者。"}分配比例发射后不可更改。`,
+        )}
+      </p>
+      {setup.mix[CREATOR] > 0 && <Recipients setup={setup} update={update} error={error} />}
     </Option>
   );
 }

@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { ORDER } from "@/components/FeeMixer";
+import {
+  CREATOR,
+  CREATOR_MAX,
+  HOLDERS,
+  MAKER,
+  ORDER,
+  fitMix,
+  mixValid,
+  setShare,
+} from "@/components/FeeMixer";
 import { SUPPLY, tokensFor } from "@/lib/curve";
 import {
   EXTRAS,
@@ -19,6 +28,7 @@ import {
   launchCost,
   preset,
   sellTax,
+  splitLine,
   tickerReads,
   withExtra,
   withMaker,
@@ -27,13 +37,13 @@ import {
 const setups = [...PRESETS.map(preset), ...EXTRAS.map(withExtra)];
 
 describe("launch setups", () => {
-  it("always split the whole fee", () => {
-    for (const s of setups) expect(s.mix.reduce((a, b) => a + b, 0)).toBe(100);
-    expect([...ORDER].sort()).toEqual([0, 1, 2, 3, 4]);
+  it("always split the whole fee the way the factory accepts", () => {
+    for (const s of setups) expect(mixValid(s.mix), JSON.stringify(s.mix)).toBe(true);
+    expect([...ORDER].sort()).toEqual([MAKER, HOLDERS, CREATOR]);
   });
 
   it("send nothing to Maker when there is none", () => {
-    for (const s of setups) if (!s.maker.on) expect(s.mix[0]).toBe(0);
+    for (const s of setups) if (!s.maker.on) expect(s.mix[MAKER]).toBe(0);
   });
 
   it("keep the creator inside the first-block limit", () => {
@@ -91,15 +101,59 @@ describe("ticker fee", () => {
   });
 });
 
+describe("the fee split", () => {
+  it("keeps the creator at 30% and holders at 0 or 1% and more", () => {
+    expect(fitMix([0, 0, 100])).toEqual([70, 0, 30]);
+    expect(fitMix([10, 50, 40], false)).toEqual([0, 70, 30]);
+    expect(fitMix([50, 0.4, 25])).toEqual([75, 0, 25]);
+    expect(fitMix([50, 0.6, 25])).toEqual([74, 1, 25]);
+    expect(mixValid([50, 0, 50])).toBe(false);
+    expect(mixValid([60, 0.5, 39.5])).toBe(false);
+    expect(mixValid([100, 0, 0])).toBe(true);
+  });
+
+  it("moves what a part gives up to Maker first, and never past the limits", () => {
+    expect(setShare([50, 25, 25], CREATOR, 45)).toEqual([45, 25, 30]);
+    expect(setShare([50, 25, 25], HOLDERS, 15)).toEqual([60, 15, 25]);
+    expect(setShare([50, 25, 25], MAKER, 90)).toEqual([90, 0, 10]);
+    // without Maker, holders can't go under 70% because the creator stops at 30%
+    expect(setShare([0, 70, 30], HOLDERS, 60, MAKER)).toEqual([0, 70, 30]);
+    for (let i = 0; i < 3; i++)
+      for (const v of [-10, 0, 1, 29, 31, 99, 150]) {
+        expect(mixValid(setShare([50, 25, 25], i, v))).toBe(true);
+        expect(mixValid(setShare([0, 75, 25], i, v, MAKER))).toBe(true);
+      }
+    expect(CREATOR_MAX).toBe(30);
+  });
+
+  it("is said plainly, without parts at 0%", () => {
+    const t = (en: string) => en;
+    expect(splitLine(t, 1, [50, 25, 25])).toBe(
+      "Of the 1% coin fee: Maker 50%, holders 25%, creator 25%. AURIO's 0.25% is on top.",
+    );
+    expect(splitLine(t, 2, [0, 70, 30])).toBe(
+      "Of the 2% coin fee: holders 70%, creator 30%. AURIO's 0.25% is on top.",
+    );
+  });
+
+  it("stays inside the limits whatever is typed", () => {
+    const s = fit({ ...preset("simple"), mix: [0, 0, 100] });
+    expect(mixValid(s.mix)).toBe(true);
+    expect(s.mix[CREATOR]).toBe(30);
+  });
+});
+
 describe("switching Maker", () => {
-  it("keeps the split at 100% and returns the share to the creator", () => {
+  it("keeps the split valid and gives Maker's part to holders", () => {
     for (const s of setups) {
       const on = withMaker(withMaker(s, false), true);
-      expect(on.mix.reduce((a, b) => a + b, 0)).toBe(100);
-      expect(on.mix[0]).toBeGreaterThan(0);
+      expect(mixValid(on.mix)).toBe(true);
+      expect(on.mix[MAKER]).toBeGreaterThan(0);
       const off = withMaker(s, false);
-      expect(off.mix[0]).toBe(0);
-      expect(off.mix[3]).toBe(s.mix[3] + s.mix[0]);
+      expect(mixValid(off.mix)).toBe(true);
+      expect(off.mix[MAKER]).toBe(0);
+      expect(off.mix[HOLDERS]).toBe(s.mix[HOLDERS] + s.mix[MAKER]);
+      expect(off.mix[CREATOR]).toBe(s.mix[CREATOR]);
     }
   });
 

@@ -95,7 +95,7 @@ export function Launch() {
 
   const presets: Record<Preset, [string, string]> = {
     simple: [t("Standard", "标准"), t("Fair rules and a fee split", "公平规则与手续费分配")],
-    meme: [t("Meme", "Meme"), t("Caller rewards and a funded Maker", "奖励推广者，Maker 预存资金")],
+    meme: [t("Meme", "Meme"), t("A funded Maker and a holders' part", "Maker 预存资金，持币者分成")],
     project: [t("Project", "项目"), t("Floor, creator lock and Exit Toll", "托底、创建者锁仓、离场费")],
     bare: [t("Basic", "基础"), t("Fair launch rules only", "仅公平发射规则")],
   };

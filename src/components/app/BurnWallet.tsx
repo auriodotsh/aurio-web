@@ -46,8 +46,8 @@ export function BurnWallet() {
               <b>{t("Buyback", "买入")}</b>
               <p>
                 {t(
-                  "The contract buys each coin on the open market in small orders.",
-                  "合约在公开市场上分多笔小额买入各个代币。",
+                  "The contract buys each coin on the open market: at most 0.25 BNB a buy, 1 BNB in any hour and 10 BNB in any day, per coin. AURIO's keeper runs it. If the keeper is silent for 24 hours, anyone can.",
+                  "合约在公开市场上买入各个代币：每个代币单笔最多 0.25 BNB，任意一小时最多 1 BNB，任意一天最多 10 BNB。由 AURIO 的 keeper 执行；如果 keeper 连续 24 小时没有响应，任何人都可以执行。",
                 )}
               </p>
             </li>
@@ -57,6 +57,15 @@ export function BurnWallet() {
                 {t(
                   "The coins are sent to a burn address in the same transaction.",
                   "买入的代币在同一笔交易中转入销毁地址。",
+                )}
+              </p>
+            </li>
+            <li>
+              <b>{t("Failed coins", "失败代币")}</b>
+              <p>
+                {t(
+                  "A failed coin's fees for Maker and AURIO, and its Maker's BNB, go to $AURIO buybacks. Of the $AURIO bought with AURIO's 0.25%, half is burned and half goes to Points. Everything else bought is burned.",
+                  "失败代币归 Maker 和 AURIO 的手续费，以及其 Maker 中的 BNB，将用于回购 $AURIO。用 AURIO 0.25% 买入的 $AURIO 一半销毁、一半归入积分，其余买入的全部销毁。",
                 )}
               </p>
             </li>

@@ -39,14 +39,17 @@ export function How() {
       ),
     ],
     [
-      t("Creator fee", "创建者手续费"),
-      t("1% to 9.75%, set at launch and fixed.", "1% 至 9.75%，发射时设定，不可更改。"),
+      t("Coin fee", "代币手续费"),
+      t(
+        "1% to 9.75%, set at launch and fixed. Split between Maker, holders and the creator, who gets 30% at most.",
+        "1% 至 9.75%，发射时设定，不可更改。在 Maker、持币者和创建者之间分配，创建者最多 30%。",
+      ),
     ],
     [
       t("Platform fees", "平台手续费"),
       t(
-        "AURIO 0.25%, returned to coins that graduate. Flap about 1% on the curve.",
-        "AURIO 0.25%，返还给毕业的代币。Flap 内盘约 1%。",
+        "AURIO 0.25% on top of the coin fee, returned to coins that graduate. Flap about 1% on the curve.",
+        "AURIO 在代币手续费之外另收 0.25%，返还给毕业的代币。Flap 内盘约 1%。",
       ),
     ],
     [
@@ -59,8 +62,8 @@ export function How() {
     [
       t("Time limit", "时限"),
       t(
-        "30 days to graduate. After that buying closes and holders can still sell.",
-        "30 天内毕业。逾期后停止买入，持币者仍可卖出。",
+        "30 days to graduate. After that buying closes and holders can still sell. The coin's fees for Maker and AURIO, and its Maker's BNB, go to $AURIO buybacks.",
+        "30 天内毕业。逾期后停止买入，持币者仍可卖出。该代币归 Maker 和 AURIO 的手续费，以及其 Maker 中的 BNB，将用于回购 $AURIO。",
       ),
     ],
     [

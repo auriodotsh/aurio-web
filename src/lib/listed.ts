@@ -17,7 +17,6 @@ export type Listed = {
   progress: number;
   /** recent prices, oldest first */
   line: number[];
-  badge: boolean;
 };
 export type Stage = "new" | "climbing" | "graduated";
 

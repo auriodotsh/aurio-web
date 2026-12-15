@@ -9,7 +9,12 @@ export function Makers() {
       <div className="title">
         <div>
           <h1>Maker</h1>
-          <p>{t("Balances and recent trades of every Maker.", "所有 Maker 的余额与最新成交。")}</p>
+          <p>
+            {t(
+              "Team-run market makers, one per coin. Balances and recent trades.",
+              "由团队运行的做市商，每个代币一个。余额与最新成交。",
+            )}
+          </p>
         </div>
       </div>
       <Empty

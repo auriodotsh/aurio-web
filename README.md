@@ -1,6 +1,6 @@
 # AURIO
 
-All-in-one launch infrastructure on BNB Chain. [aurio.sh](https://aurio.sh) · [@Auriodotsh](https://x.com/Auriodotsh)
+The fair, all-in-one launchpad on BNB Chain. [aurio.sh](https://aurio.sh) · [@Auriodotsh](https://x.com/Auriodotsh)
 
 ![The AURIO landing page](.github/landing.jpg)
 
@@ -15,7 +15,7 @@ The project was developed privately until December 2026.
 Every coin starts under the same rules:
 
 - The first block is for the creator only, up to 2% of the supply.
-- From the next block anyone can buy. No wallet can hold more than 2% until graduation. AURIO's Maker, Floor and Burn Wallet contracts are exempt.
+- From the next block anyone can buy, at most 2% of the supply per wallet until graduation. AURIO's Maker, Floor and Burn Wallet contracts are exempt.
 - Reusing a ticker in its first week costs 0.1 to 0.2 BNB.
 - At 16 BNB the coin moves to PancakeSwap.
 
@@ -23,14 +23,16 @@ The creator can add:
 
 | Feature       | What it does                                                                                                             |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Fee split     | Shares the fee between the creator, holders, traders, callers and Maker                                                  |
+| Fee split     | Splits the coin fee between Maker, holders and the creator (30% at most). AURIO's 0.25% is on top                        |
 | Trading pairs | BNB first, then stablecoins and tokenized stocks as Flap supports them                                                   |
 | Floor         | Up to five buy orders under the price                                                                                    |
-| Market maker  | Trades only that coin, with BNB from the creator and its share of the fees. Not refundable, and 5% goes to a weekly burn |
+| Market maker  | Team-run, trades only that coin, with BNB from the creator and its part of the fees. Not refundable, 5% to a weekly burn |
 | Exit Toll     | After graduation buys are free and sells pay 1% to 10%, for up to a year                                                 |
-| Creator lock  | Locks the creator's first buy for 1 to 12 months                                                                         |
+| Creator lock  | Locks the creator's first buy in Flap's Token Locker for 1 to 12 months                                                  |
 
-Traders and creators earn points that convert to $AURIO. They are counted from public trades, in seasons of four weeks.
+Holders claim their part of the fee as BNB through Flap's dividend contract for each coin.
+
+AURIO Points are AURIO's own program. Traders, callers and creators earn points that convert to $AURIO, bought only with AURIO's own 0.25% from coins that failed. They are counted from public trades, in seasons of four weeks.
 
 AURIO's contracts can't be upgraded. A coin keeps the rules it launched with.
 

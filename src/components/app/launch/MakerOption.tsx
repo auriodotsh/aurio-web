@@ -18,8 +18,8 @@ export function MakerOption({ setup, update, ...panel }: OptionProps) {
       icon="maker"
       title={t("Market maker", "做市商")}
       text={t(
-        "Maker trades only your coin, with the BNB you give it and its share of the fees.",
-        "Maker 只交易你的代币，资金来自你存入的 BNB 和手续费分成。",
+        "A team-run market maker for your coin, funded by the BNB you give it and its part of the fees.",
+        "由团队运行的代币做市商，资金来自你存入的 BNB 和手续费分成。",
       )}
       value={maker.bnb ? `${bnb(maker.bnb)} BNB` : t("From fees", "由手续费注入")}
       on={maker.on}
@@ -116,8 +116,8 @@ export function MakerOption({ setup, update, ...panel }: OptionProps) {
       </div>
       <p className="hint">
         {t(
-          "Maker spends this BNB on your coin. It is not refundable, and 5% goes to the weekly burn.",
-          "Maker 会将这些 BNB 用于你的代币，不予退还，其中 5% 用于每周销毁。",
+          "AURIO's keeper decides when Maker trades. The contracts decide how much and at what price, and nobody can withdraw its BNB. It is not refundable, and 5% goes to the weekly burn. If the coin fails, Maker's BNB goes to $AURIO buybacks.",
+          "Maker 何时交易由 AURIO 的 keeper 决定，交易数量和价格由合约决定，任何人都无法提取其中的 BNB。资金不予退还，其中 5% 用于每周销毁。如果代币未能毕业，Maker 中的 BNB 将用于回购 $AURIO。",
         )}
       </p>
     </Option>

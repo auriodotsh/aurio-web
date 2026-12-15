@@ -134,7 +134,6 @@ export function Explore() {
                             <b>{c.name}</b>
                             <span>
                               {c.ticker} · <Age coin={c} />
-                              {c.badge && <> · {t("Project", "项目")}</>}
                             </span>
                           </span>
                           <span className="row-cap">

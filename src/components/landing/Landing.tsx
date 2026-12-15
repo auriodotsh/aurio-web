@@ -254,10 +254,7 @@ export function Landing() {
               {t("不止于发射。", "More than a launch.")}
             </p>
             <p className="rise" style={{ "--i": 3 } as React.CSSProperties}>
-              {t(
-                "All-in-one launch infrastructure on BNB Chain, with a fair start for every coin.",
-                "BNB Chain 上的一站式发射平台，让每个代币公平起步。",
-              )}
+              {t("The fair, all-in-one launchpad on BNB Chain.", "BNB Chain 上公平的一站式发射平台。")}
             </p>
             <div className="hero-cta rise" style={{ "--i": 4 } as React.CSSProperties}>
               <Btn href="/app/launch" size="l">

@@ -1,4 +1,4 @@
-import { DEFAULT_MIX, type Mix } from "@/components/FeeMixer";
+import { CREATOR, DEFAULT_MIX, HOLDERS, MAKER, type Mix, fitMix } from "@/components/FeeMixer";
 import { GRADUATE_BNB, H, K, R, SUPPLY, marketCap } from "./curve";
 
 /** Everything a creator can choose. The fair launch rules are left out because they cannot be changed. */
@@ -12,12 +12,14 @@ export type Setup = {
   floor: { on: boolean; open: boolean; levels: Level[] };
   /** `sell` is the whole sell fee after graduation in percent, AURIO's part included */
   toll: { on: boolean; sell: number; days: number };
+  /** the coin's fee in percent. AURIO's 0.25% is added on top. */
   fee: number;
+  /** how the coin's fee is split: Maker, holders, creator */
   mix: Mix;
   creators: { to: string; pct: number }[];
   pair: Pair;
   stock: string;
-  /** months the creator's own buy stays locked */
+  /** months the creator's own buy stays locked in Flap's Token Locker */
   badge: { on: boolean; months: number };
   /** days of silence before holders can take over the fees */
   takeover: { on: boolean; days: number };
@@ -35,12 +37,13 @@ export const FEE_MAX = TAX_MAX - AURIO_FEE;
 export const TOLL_MIN = 1;
 /** how many days an Exit Toll can last */
 export const TOLL_DAYS = [7, 30, 90, 365] as const;
-/** keeps the fee and the toll inside the limits whatever was typed */
+/** keeps the fee, its split and the toll inside the limits whatever was typed */
 export function fit(s: Setup): Setup {
   const between = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
   return {
     ...s,
     fee: between(s.fee, FEE_MIN, FEE_MAX),
+    mix: fitMix(s.mix, s.maker.on),
     toll: { ...s.toll, sell: between(s.toll.sell, TOLL_MIN, TAX_MAX) },
   };
 }
@@ -90,7 +93,7 @@ export function preset(p: Preset): Setup {
     return {
       ...s,
       maker: { on: true, bnb: 1, share: 0.5, pace: 2, boost: true },
-      mix: [30, 10, 15, 25, 20],
+      mix: [50, 30, 20],
       takeover: { on: true, days: 14 },
     };
   if (p === "project")
@@ -100,11 +103,11 @@ export function preset(p: Preset): Setup {
       maker: { on: true, bnb: 1, share: 0.3, pace: 0, boost: true },
       floor: { ...s.floor, on: true },
       toll: { ...s.toll, on: true },
-      mix: [20, 20, 0, 60, 0],
+      mix: [40, 30, 30],
       badge: { on: true, months: 6 },
     };
   if (p === "bare")
-    return { ...s, first: 0, maker: { ...s.maker, on: false, boost: false }, fee: 1, mix: [0, 0, 0, 100, 0] };
+    return { ...s, first: 0, maker: { ...s.maker, on: false, boost: false }, fee: 1, mix: [0, 70, 30] };
   return s;
 }
 /** features the landing page can switch on before someone arrives on the launch page */
@@ -124,17 +127,20 @@ export const floorTotal = (s: Setup) => (s.floor.on ? s.floor.levels.reduce((a, 
 /** after graduation, AURIO's part included. With an Exit Toll only sells pay, until it ends. */
 export const sellTax = (s: Setup) => (s.toll.on ? s.toll.sell : s.fee + AURIO_FEE);
 export const buyTax = (s: Setup) => (s.toll.on ? 0 : s.fee + AURIO_FEE);
-/** Maker's share comes out of the largest one, and goes back to the creator when Maker is switched off */
+/**
+ * Maker's part comes out of the larger of the other two. When Maker is switched off it goes to holders, because the
+ * creator can't take more than 30%.
+ */
 export function withMaker(s: Setup, on: boolean): Setup {
   const mix: Mix = [...s.mix];
   if (on) {
-    const largest = mix.indexOf(Math.max(...mix));
-    const share = Math.min(20, mix[largest]);
-    mix[largest] -= share;
-    mix[0] += share;
+    const larger = mix[HOLDERS] >= mix[CREATOR] ? HOLDERS : CREATOR;
+    const share = Math.min(20, mix[larger]);
+    mix[larger] -= share;
+    mix[MAKER] += share;
   } else {
-    mix[3] += mix[0];
-    mix[0] = 0;
+    mix[HOLDERS] += mix[MAKER];
+    mix[MAKER] = 0;
   }
   return { ...s, mix, maker: { ...s.maker, on }, toll: { ...s.toll, on: on && s.toll.on } };
 }
@@ -151,7 +157,7 @@ export function launchCost(s: Setup, tickerAge?: number) {
 export const isWallet = (address: string) => /^0x[0-9a-fA-F]{40}$/.test(address.trim());
 /** several recipients need valid addresses and shares that add up */
 export const creatorsValid = (s: Setup) =>
-  s.mix[3] === 0 ||
+  s.mix[CREATOR] === 0 ||
   s.creators.length === 1 ||
   (s.creators.every((c) => isWallet(c.to)) && s.creators.reduce((a, c) => a + c.pct, 0) === 100);
 /**
@@ -164,3 +170,18 @@ const LETTERS =
 const COUNTS = /[^\s$,.\-_"'*:;^`~\u0300-\u036f\u200d\ufe0f\u{1f3fb}-\u{1f3ff}]/u;
 export const tickerReads = (ticker: string) => LETTERS.test(ticker) && COUNTS.test(ticker);
 export const percent = (v: number) => `${+v.toFixed(2)}%`;
+
+type T = (en: string, zh: string) => string;
+/** "Of the 3% coin fee: Maker 50%, holders 25%, creator 25%. AURIO's 0.25% is on top." Parts at 0% are left out. */
+export function splitLine(t: T, fee: number, mix: Mix) {
+  const parts = [
+    [MAKER, "Maker", "Maker"],
+    [HOLDERS, "holders", "持币者"],
+    [CREATOR, "creator", "创建者"],
+  ] as const;
+  const shown = parts.filter(([i]) => mix[i] > 0);
+  return t(
+    `Of the ${percent(fee)} coin fee: ${shown.map(([i, en]) => `${en} ${mix[i]}%`).join(", ")}. AURIO's ${AURIO_FEE}% is on top.`,
+    `${percent(fee)} 的代币手续费中：${shown.map(([i, , zh]) => `${zh} ${mix[i]}%`).join("，")}。AURIO 的 ${AURIO_FEE}% 另计。`,
+  );
+}

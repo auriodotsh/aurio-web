@@ -6,7 +6,7 @@ import "./globals.css";
 const sans = Nunito_Sans({ subsets: ["latin"], variable: "--f-sans", display: "swap", axes: ["opsz"] });
 const sc = Noto_Sans_SC({ weight: ["400", "500"], variable: "--f-sc", display: "swap", preload: false });
 
-const description = "All-in-one launch infrastructure on BNB Chain, with a fair start for every coin.";
+const description = "The fair, all-in-one launchpad on BNB Chain.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://aurio.sh"),

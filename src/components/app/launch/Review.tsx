@@ -4,7 +4,7 @@ import { money, useBnb } from "@/lib/bnb-price";
 import { bnb, marketCap } from "@/lib/curve";
 import { flapName, flapWhy } from "@/lib/flap";
 import { useLang } from "@/lib/i18n";
-import { type Setup, firstBuyCost, launchCost, pairName, percent } from "@/lib/launch";
+import { type Setup, firstBuyCost, launchCost, pairName, percent, splitLine } from "@/lib/launch";
 import type { Listed } from "@/lib/listed";
 import { CoinArt } from "../CoinArt";
 
@@ -29,7 +29,7 @@ export function Review({
   const usd = useBnb();
   const cost = launchCost(setup, original?.mins);
   const summary = [
-    t(`${percent(setup.fee)} fee`, `手续费 ${percent(setup.fee)}`),
+    splitLine(t, setup.fee, setup.mix),
     setup.pair !== "BNB" && t(`Paired with ${pairName(setup)}`, `${pairName(setup)} 交易对`),
     setup.maker.on && t("Market maker", "做市商"),
     setup.floor.on &&
@@ -41,7 +41,10 @@ export function Review({
       ),
     setup.badge.on &&
       setup.first > 0 &&
-      t(`Creator buy locked ${setup.badge.months} mo`, `创建者首笔买入锁定 ${setup.badge.months} 个月`),
+      t(
+        `Creator buy locked ${setup.badge.months} mo in Flap's Token Locker`,
+        `创建者首笔买入在 Flap 的 Token Locker 锁定 ${setup.badge.months} 个月`,
+      ),
     setup.takeover.on &&
       t(`Takeover after ${setup.takeover.days} days`, `${setup.takeover.days} 天无操作后可接管`),
   ].filter((x): x is string => !!x);

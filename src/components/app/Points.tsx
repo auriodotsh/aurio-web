@@ -17,8 +17,15 @@ export function Points() {
     [
       t("Convert to $AURIO", "兑换 $AURIO"),
       t(
-        "After a season, $AURIO bought with platform fees is shared by points and claimed on-chain. Points earned before $AURIO exists are kept.",
-        "赛季结束后，用平台手续费买入的 $AURIO 按积分分配，并在链上领取。$AURIO 上线前获得的积分会保留。",
+        "Points are paid in $AURIO bought only with AURIO's own 0.25% from coins that failed, never from a coin's fees. After a season it is shared by points and claimed on-chain. Points earned before $AURIO exists are kept.",
+        "积分以 $AURIO 发放，这些 $AURIO 只用 AURIO 从失败代币收取的 0.25% 买入，绝不动用任何代币的手续费。赛季结束后按积分分配，并在链上领取。$AURIO 上线前获得的积分会保留。",
+      ),
+    ],
+    [
+      t("Callers", "推广者"),
+      t(
+        "Share your link to a coin. Trades made through it earn you points.",
+        "分享你的代币链接，通过该链接完成的交易会为你计积分。",
       ),
     ],
     [
@@ -48,8 +55,8 @@ export function Points() {
           <h1>{t("Points", "积分")}</h1>
           <p>
             {t(
-              "Earned by trading and by launching coins that last. They convert to $AURIO.",
-              "通过交易和发射有生命力的代币获得，可兑换为 $AURIO。",
+              "AURIO's own program. Earned by trading, by bringing trades through your link and by launching coins that last. They convert to $AURIO.",
+              "AURIO 自有的计划。通过交易、通过你的链接带来交易，以及发射有生命力的代币获得，可兑换为 $AURIO。",
             )}
           </p>
         </div>

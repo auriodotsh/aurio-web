@@ -32,8 +32,8 @@ export function Features() {
       note: t("Every coin", "所有代币"),
       title: t("The same start for everyone", "所有人起点相同"),
       text: t(
-        "The first block is reserved for the creator, up to 2% of the supply. From the next block anyone can buy, and no wallet can hold more than 2% until the coin graduates.",
-        "首个区块仅限创建者买入，最多为总量的 2%。下一个区块起向所有人开放，代币毕业前单个钱包持仓不超过 2%。",
+        "The first block is reserved for the creator, up to 2% of the supply. From the next block anyone can buy, at most 2% of the supply per wallet until the coin graduates.",
+        "首个区块仅限创建者买入，最多为总量的 2%。下一个区块起向所有人开放，代币毕业前每个钱包最多持有总量的 2%。",
       ),
       fine: t(
         "Limits apply per wallet, and one person can use several. AURIO's Maker, Floor and Burn Wallet contracts are exempt.",
@@ -47,8 +47,8 @@ export function Features() {
       note: t("You decide", "由你设定"),
       title: t("Choose who earns from every trade", "决定每笔交易的收益归谁"),
       text: t(
-        "Set a fee from 1% to 9.75% and share it between yourself, holders, traders, callers and the coin's own market maker. Your share can go to up to ten wallets.",
-        "手续费可设为 1% 至 9.75%，在你自己、持币者、交易者、推广者和代币的 Maker 之间分配。你的份额最多可分给 10 个钱包。",
+        "Set a coin fee from 1% to 9.75% and split it between Maker, holders and yourself. You can take up to 30%, paid to up to ten wallets. Holders claim their part as BNB. AURIO's 0.25% is on top.",
+        "代币手续费可设为 1% 至 9.75%，在 Maker、持币者和你自己之间分配。你最多可得 30%，可分给最多 10 个钱包。持币者以 BNB 领取其份额。AURIO 的 0.25% 另计。",
       ),
       view: <Split />,
     },
@@ -83,8 +83,8 @@ export function Features() {
       note: t("Optional", "可选"),
       title: t("A market maker for your coin", "为代币配备做市商"),
       text: t(
-        "Maker buys through the launch, buys back about 30% of large sells and sells into rallies to recover BNB.",
-        "Maker 在开盘阶段买入，在大额卖出时买回约 30%，并在上涨时卖出以回收 BNB。",
+        "A team-run market maker. It buys through the launch, buys back about 30% of large sells and sells into rallies to recover BNB. The contracts set how much and at what price, and nobody can withdraw its BNB.",
+        "由团队运行的做市商。Maker 在开盘阶段买入，在大额卖出时买回约 30%，并在上涨时卖出以回收 BNB。交易数量和价格由合约决定，任何人都无法提取其中的 BNB。",
       ),
       fine: t("Maker can slow a decline but cannot prevent one.", "Maker 可以减缓下跌，但无法阻止下跌。"),
       extra: "maker",
@@ -112,8 +112,8 @@ export function Features() {
       note: t("Optional", "可选"),
       title: t("Show that you are staying", "证明你会留下来"),
       text: t(
-        "Lock your first buy for up to a year. The coin page shows a project badge, and nobody can unlock it early.",
-        "将首笔买入最长锁定一年。代币页面会显示项目徽章，任何人都无法提前解锁。",
+        "Lock your first buy for up to a year in Flap's Token Locker. It can't be claimed back before the date you pick.",
+        "将首笔买入锁入 Flap 的 Token Locker，最长一年。到期前无法取回。",
       ),
       extra: "badge",
       view: <Lock />,
@@ -127,21 +127,24 @@ export function Features() {
         "A public contract buys the ten largest AURIO coins in equal amounts each week and burns them.",
         "公开合约每周以等额 BNB 买入市值前十的 AURIO 代币并销毁。",
       ),
-      fine: t("Funded by 5% of the BNB added to Makers.", "资金来自存入各 Maker 的 BNB 的 5%。"),
+      fine: t(
+        "Funded by 5% of the BNB added to Makers. Per coin, at most 1 BNB an hour and 10 BNB a day.",
+        "资金来自存入各 Maker 的 BNB 的 5%。每个代币每小时最多 1 BNB，每天最多 10 BNB。",
+      ),
       view: <Ten />,
     },
     {
       key: "points",
       name: t("Points", "积分"),
-      note: t("Traders and creators", "交易者与创建者"),
+      note: t("AURIO's own program", "AURIO 自有计划"),
       title: t("Points that convert to $AURIO", "可兑换为 $AURIO 的积分"),
       text: t(
-        "Traders earn points from the fees they pay. Creators earn them when a coin graduates, gains holders and keeps trading.",
-        "交易者按支付的手续费获得积分。创建者在代币毕业、持币人数增加并保持交易时获得积分。",
+        "Traders earn points from the fees they pay, and callers from trades made through their link. Creators earn them when a coin graduates, gains holders and keeps trading.",
+        "交易者按支付的手续费获得积分，推广者按通过其链接完成的交易获得积分。创建者在代币毕业、持币人数增加并保持交易时获得积分。",
       ),
       fine: t(
-        "Seasons last four weeks. Trading with yourself earns nothing.",
-        "每个赛季为期四周，自我交易不获得积分。",
+        "Paid in $AURIO bought with AURIO's own 0.25% from coins that failed, never from a coin's fees. Seasons last four weeks.",
+        "以 AURIO 从未毕业代币收取的 0.25% 买入的 $AURIO 发放，绝不动用任何代币的手续费。每个赛季为期四周。",
       ),
       more: ["/app/points", t("See how points work", "了解积分规则")],
       view: <Earn />,
@@ -155,8 +158,8 @@ export function Features() {
           <h2>{t("Everything a launch needs", "发射所需，一应俱全")}</h2>
           <p>
             {t(
-              "Every coin starts under the same fair rules. Its own fees can pay for a market maker, and AURIO's 0.25% goes back into coins that graduate.",
-              "所有代币遵循相同的公平规则起步。代币自身的手续费可以供养做市商，AURIO 收取的 0.25% 会返还给毕业的代币。",
+              "Every coin starts under the same fair rules. Its own fees can pay its holders, its creator and a market maker, and AURIO's 0.25% goes back into coins that graduate.",
+              "所有代币遵循相同的公平规则起步。代币自身的手续费可以分给持币者、创建者和做市商，AURIO 收取的 0.25% 会返还给毕业的代币。",
             )}
           </p>
         </div>

@@ -840,21 +840,14 @@ input[type="range"]:active::-webkit-slider-thumb {
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
-.seg-3 {
+/* creator, holders, Maker */
+.seg-2 {
   background: var(--wine);
   color: #fff1e8;
 }
 .seg-1 {
   background: #c01f38;
   color: #fff6f1;
-}
-.seg-2 {
-  background: #e58a84;
-  color: #33020f;
-}
-.seg-4 {
-  background: #f0c0b7;
-  color: #33020f;
 }
 .seg-0 {
   background: #f8e0d7;
