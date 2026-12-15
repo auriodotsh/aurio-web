@@ -252,8 +252,8 @@ export function Docs() {
           "Flap 的 Guardian 同样可以暂停 AURIO 的合约、撤回有误的 $AURIO 设定以及读取价格。所有者和 Guardian 只能解除各自设下的暂停，任何一方都无法撤销另一方的暂停。暂停会停止 keeper 的操作以及下文的 24 小时备用机制，交易、托底成交、领取和取回托底买单不受影响。",
         ),
         t(
-          "AURIO's keeper runs Maker, Floor and the buybacks with its own key, inside limits each contract sets for itself. If it is silent for 24 hours, anyone can run Maker buys, wake Floor orders and run buybacks, inside the same limits. Maker sells stay with the keeper. After graduation these trades are checked against a price that only the keeper, the owner or Flap's Guardian can read, so during the keeper's silence they wait for the owner's or the Guardian's reading. Nobody else can set that price.",
-          "AURIO 的 keeper 使用自己的密钥运行 Maker、托底和回购，并受各合约自身设定的限制约束。如果 keeper 连续 24 小时没有响应，任何人都可以在相同限制内执行 Maker 买入、激活托底买单和回购。Maker 卖出仍只能由 keeper 操作。毕业后，这些交易需对照只有 keeper、所有者或 Flap 的 Guardian 才能读取的价格进行检查，因此在 keeper 无响应期间，需等待所有者或 Guardian 读取价格。其他人无法设定该价格。",
+          "AURIO's keeper runs Maker, Floor and the buybacks with its own key, inside limits each contract sets for itself. If it is silent for 24 hours, anyone can run Maker buys, wake Floor orders and run buybacks, inside the same limits. Maker sells stay with the keeper. After graduation these trades are checked against a price that only the keeper, the owner or Flap's Guardian can read, so during the keeper's silence they wait for the owner's or the Guardian's reading. A reading quotes the market price, and the reference it sets rises at most 2% an hour.",
+          "AURIO 的 keeper 使用自己的密钥运行 Maker、托底和回购，并受各合约自身设定的限制约束。如果 keeper 连续 24 小时没有响应，任何人都可以在相同限制内执行 Maker 买入、激活托底买单和回购。Maker 卖出仍只能由 keeper 操作。毕业后，这些交易需对照只有 keeper、所有者或 Flap 的 Guardian 才能读取的价格进行检查，因此在 keeper 无响应期间，需等待所有者或 Guardian 读取价格。读数取自市场价格，由此设定的参考价格每小时最多上涨 2%。",
         ),
         t(
           "The curve's BNB, the PancakeSwap pool and the token contract come from Flap. Flap runs its own contracts and can update them.",
