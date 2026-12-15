@@ -124,8 +124,8 @@ export function Features() {
       note: t("Ten busiest coins", "最活跃的十个代币"),
       title: t("The ten busiest coins, every week", "每周回购最活跃的十个代币"),
       text: t(
-        "Each week a public contract splits the weekly pot evenly over the ten coins that paid the most into it, buys them back and burns them. Nobody picks the coins.",
-        "每周，公开合约将本周资金池平均分给向其注入最多的十个代币，买入并销毁。没有任何人挑选代币。",
+        "Each week a public contract splits the weekly pot evenly over the ten coins that paid the most into it, up to twice what each paid in, buys them back and burns them. Nobody picks the coins.",
+        "每周，公开合约将本周资金池平均分给向其注入最多的十个代币（每个最多为其注入金额的两倍），买入并销毁。没有任何人挑选代币。",
       ),
       fine: t(
         "Funded by 5% of the BNB added to Makers. Per coin, at most 1 BNB an hour and 10 BNB a day.",
