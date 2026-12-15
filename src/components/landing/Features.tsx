@@ -121,11 +121,11 @@ export function Features() {
     {
       key: "burn",
       name: t("Weekly burn", "每周销毁"),
-      note: t("Ten largest coins", "市值前十"),
-      title: t("The ten largest coins, every week", "每周回购市值前十的代币"),
+      note: t("Ten busiest coins", "最活跃的十个代币"),
+      title: t("The ten busiest coins, every week", "每周回购最活跃的十个代币"),
       text: t(
-        "A public contract buys the ten largest AURIO coins in equal amounts each week and burns them.",
-        "公开合约每周以等额 BNB 买入市值前十的 AURIO 代币并销毁。",
+        "Each week a public contract splits the weekly pot evenly over the ten coins that paid the most into it, buys them back and burns them. Nobody picks the coins.",
+        "每周，公开合约将本周资金池平均分给向其注入最多的十个代币，买入并销毁。没有任何人挑选代币。",
       ),
       fine: t(
         "Funded by 5% of the BNB added to Makers. Per coin, at most 1 BNB an hour and 10 BNB a day.",

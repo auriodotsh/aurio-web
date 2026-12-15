@@ -173,8 +173,8 @@ export function Docs() {
       title: t("Burn Wallet", "销毁钱包"),
       body: [
         t(
-          "A public contract handles all buybacks and burns. Each week it selects the ten largest AURIO coins by their price across the full week and announces them a day ahead. It then buys and burns an equal amount of each in BNB terms. Fees from $AURIO are only used to buy and burn $AURIO.",
-          "所有回购与销毁均由一个公开合约执行。每周按全周价格选出市值前十的 AURIO 代币，提前一天公布，再以等额 BNB 分别买入并销毁。$AURIO 产生的手续费仅用于买入并销毁 $AURIO。",
+          "A public contract handles all buybacks and burns. 5% of the BNB that goes into each Maker feeds the weekly pot. The contract itself ranks the coins by how much they put in that week, and once the week is over anyone can split the pot evenly over the top ten. It then buys and burns each of them. Nobody picks the coins. Fees from $AURIO are only used to buy and burn $AURIO.",
+          "所有回购与销毁均由一个公开合约执行。存入各 Maker 的 BNB 的 5% 进入每周资金池。合约按各代币本周注入的金额自行排名，一周结束后任何人都可以将资金池平均分给前十名，再分别买入并销毁。没有任何人挑选代币。$AURIO 产生的手续费仅用于买入并销毁 $AURIO。",
         ),
         t(
           "Per coin, a buyback is at most 0.25 BNB, at least 30 seconds apart, with at most 1 BNB in any hour and 10 BNB in any day. Each is checked against the curve's price at the start of the block, or an on-chain reference price after graduation. AURIO's keeper runs them. If it is silent for 24 hours, anyone can, inside the same limits.",
@@ -244,16 +244,16 @@ export function Docs() {
           "AURIO 的合约不可升级，也没有任何可供日后更改的开关，AURIO 和其他人均无法修改。代币始终沿用发射时的规则。",
         ),
         t(
-          "AURIO's owner is a Safe multisig, not a single key. It can pause the keeper's jobs, replace the keeper's key, name $AURIO once (it counts two days later), and take back a wrong weekly list or points list before it opens. It can't withdraw BNB from a Maker, the Floor or the Burn Wallet.",
-          "AURIO 的所有者是 Safe 多签钱包，而非单一私钥。它可以暂停 keeper 的操作，更换 keeper 的密钥，一次性设定 $AURIO（两天后生效），以及在开放前撤回有误的每周名单或积分名单。它无法从 Maker、托底或销毁钱包中提取 BNB。",
+          "AURIO's owner is a Safe multisig, not a single key. It can pause the keeper's jobs, replace the keeper's key, name $AURIO once (it counts two days later), take back a wrong points list before it opens, and take price readings. It can't withdraw BNB from a Maker, the Floor or the Burn Wallet.",
+          "AURIO 的所有者是 Safe 多签钱包，而非单一私钥。它可以暂停 keeper 的操作，更换 keeper 的密钥，一次性设定 $AURIO（两天后生效），在开放前撤回有误的积分名单，以及读取价格。它无法从 Maker、托底或销毁钱包中提取 BNB。",
         ),
         t(
-          "Flap's Guardian can pause and unpause AURIO's contracts too, and take back a wrong weekly list or $AURIO name. Pausing stops the keeper's jobs and the 24-hour fallback below. Trading, Floor fills, claims and taking out Floor orders go on.",
-          "Flap 的 Guardian 同样可以暂停和恢复 AURIO 的合约，并撤回有误的每周名单或 $AURIO 设定。暂停会停止 keeper 的操作以及下文的 24 小时备用机制，交易、托底成交、领取和取回托底买单不受影响。",
+          "Flap's Guardian can pause AURIO's contracts too, take back a wrong $AURIO name, and take price readings. The owner and the Guardian each lift only their own pause, so neither can undo the other's. Pausing stops the keeper's jobs and the 24-hour fallback below. Trading, Floor fills, claims and taking out Floor orders go on.",
+          "Flap 的 Guardian 同样可以暂停 AURIO 的合约、撤回有误的 $AURIO 设定以及读取价格。所有者和 Guardian 只能解除各自设下的暂停，任何一方都无法撤销另一方的暂停。暂停会停止 keeper 的操作以及下文的 24 小时备用机制，交易、托底成交、领取和取回托底买单不受影响。",
         ),
         t(
-          "AURIO's keeper runs Maker, Floor and the buybacks with its own key, inside limits each contract sets for itself. If it is silent for 24 hours, anyone can run Maker buys, wake Floor orders and run buybacks, inside the same limits. Maker sells and the weekly list stay with the keeper.",
-          "AURIO 的 keeper 使用自己的密钥运行 Maker、托底和回购，并受各合约自身设定的限制约束。如果 keeper 连续 24 小时没有响应，任何人都可以在相同限制内执行 Maker 买入、激活托底买单和回购。Maker 卖出和每周名单仍只能由 keeper 操作。",
+          "AURIO's keeper runs Maker, Floor and the buybacks with its own key, inside limits each contract sets for itself. If it is silent for 24 hours, anyone can run Maker buys, wake Floor orders and run buybacks, inside the same limits. Maker sells stay with the keeper. After graduation these trades are checked against a price that only the keeper, the owner or Flap's Guardian can read, so during the keeper's silence they wait for the owner's or the Guardian's reading. Nobody else can set that price.",
+          "AURIO 的 keeper 使用自己的密钥运行 Maker、托底和回购，并受各合约自身设定的限制约束。如果 keeper 连续 24 小时没有响应，任何人都可以在相同限制内执行 Maker 买入、激活托底买单和回购。Maker 卖出仍只能由 keeper 操作。毕业后，这些交易需对照只有 keeper、所有者或 Flap 的 Guardian 才能读取的价格进行检查，因此在 keeper 无响应期间，需等待所有者或 Guardian 读取价格。其他人无法设定该价格。",
         ),
         t(
           "The curve's BNB, the PancakeSwap pool and the token contract come from Flap. Flap runs its own contracts and can update them.",
