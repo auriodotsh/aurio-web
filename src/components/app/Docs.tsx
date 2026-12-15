@@ -173,8 +173,8 @@ export function Docs() {
       title: t("Burn Wallet", "销毁钱包"),
       body: [
         t(
-          "A public contract handles all buybacks and burns. 5% of the BNB that goes into each Maker feeds the weekly pot. The contract itself ranks the coins by how much they put in that week, and once the week is over anyone can split the pot evenly over the top ten. No coin gets more than twice what it put in; the rest rolls into the next week. It then buys and burns each of them. Nobody picks the coins. Fees from $AURIO are only used to buy and burn $AURIO.",
-          "所有回购与销毁均由一个公开合约执行。存入各 Maker 的 BNB 的 5% 进入每周资金池。合约按各代币本周注入的金额自行排名，一周结束后任何人都可以将资金池平均分给前十名。每个代币最多获得其注入金额的两倍，其余转入下一周。再分别买入并销毁。没有任何人挑选代币。$AURIO 产生的手续费仅用于买入并销毁 $AURIO。",
+          "A public contract handles all buybacks and burns. 5% of the BNB that goes into each Maker feeds the weekly pot. The contract itself ranks the coins by how much they put in that week, and once the week is over anyone can split the pot over the top ten, each in proportion to what it put in. It then buys and burns each of them. Nobody picks the coins. Fees from $AURIO are only used to buy and burn $AURIO.",
+          "所有回购与销毁均由一个公开合约执行。存入各 Maker 的 BNB 的 5% 进入每周资金池。合约按各代币本周注入的金额自行排名，一周结束后任何人都可以将资金池按注入金额比例分给前十名，再分别买入并销毁。没有任何人挑选代币。$AURIO 产生的手续费仅用于买入并销毁 $AURIO。",
         ),
         t(
           "Per coin, a buyback is at most 0.25 BNB, at least 30 seconds apart, with at most 1 BNB in any hour and 10 BNB in any day. Each is checked against the curve's price at the start of the block, or an on-chain reference price after graduation. AURIO's keeper runs them. If it is silent for 24 hours, anyone can, inside the same limits.",
