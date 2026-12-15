@@ -7,7 +7,7 @@ import { Mark, Wordmark } from "@/brand/Logo";
 import { Btn, Icon } from "@/components/ui";
 import { money, useBnb } from "@/lib/bnb-price";
 import { LangSwitch, useLang } from "@/lib/i18n";
-import { X_URL } from "@/lib/links";
+import { GITHUB_URL, X_URL } from "@/lib/links";
 import { hrefOf, useListed } from "@/lib/listed";
 import { WalletProvider, short, useWallet } from "@/lib/wallet";
 import { lift } from "@/lib/wipe";
@@ -105,9 +105,19 @@ function Frame({ children }: { children: React.ReactNode }) {
               "BNB Chain"
             )}
           </span>
-          <a href={X_URL} target="_blank" rel="noopener" aria-label={t("AURIO on X", "AURIO 的 X 账号")}>
-            X
-          </a>
+          <span>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener"
+              aria-label={t("AURIO on GitHub", "AURIO 的 GitHub")}
+            >
+              GitHub
+            </a>
+            <a href={X_URL} target="_blank" rel="noopener" aria-label={t("AURIO on X", "AURIO 的 X 账号")}>
+              X
+            </a>
+          </span>
         </p>
       </aside>
 

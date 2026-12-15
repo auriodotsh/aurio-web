@@ -9,7 +9,7 @@ import { INTRO_HOLD, INTRO_LENGTH, INTRO_REVEAL, Intro } from "@/scene/intro";
 import { wipe } from "@/lib/wipe";
 import { DuneScene } from "@/scene/dunes";
 import { flapName } from "@/lib/flap";
-import { X_HANDLE, X_URL } from "@/lib/links";
+import { GITHUB_URL, X_HANDLE, X_URL } from "@/lib/links";
 import { Features } from "./Features";
 import { How } from "./How";
 
@@ -299,6 +299,9 @@ export function Landing() {
               <a href="/app/docs">{t("Docs", "文档")}</a>
               <a href={X_URL} target="_blank" rel="noopener">
                 X
+              </a>
+              <a href={GITHUB_URL} target="_blank" rel="noopener">
+                GitHub
               </a>
               <a href="mailto:team@aurio.sh">{t("Email", "邮箱")}</a>
             </div>
