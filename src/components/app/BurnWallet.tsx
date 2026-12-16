@@ -27,6 +27,7 @@ export function BurnWallet() {
         <section className="burn-list">
           <h2>{t("This week", "本周")}</h2>
           <Empty
+            level={3}
             title={t("No burns yet", "暂无销毁记录")}
             text={t("Every burn transaction will be listed here.", "每笔销毁交易都会显示在这里。")}
           />

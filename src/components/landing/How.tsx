@@ -59,7 +59,7 @@ export function How() {
       t("Ticker protection", "符号保护"),
       t(
         "A copy in the first week pays up to 0.2 BNB to the Maker of the ticker's largest coin.",
-        "首周内的仿制币最高需支付 0.2 BNB，归入使用该符号的市值最大代币的 Maker。",
+        "首周内的仿盘代币最高需支付 0.2 BNB，归入使用该符号的市值最大代币的 Maker。",
       ),
     ],
     [

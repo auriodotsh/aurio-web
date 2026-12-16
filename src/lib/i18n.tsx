@@ -53,9 +53,14 @@ export function useLang() {
 }
 
 export function LangSwitch({ dark = false }: { dark?: boolean }) {
-  const { lang, setLang } = useLang();
+  const { lang, setLang, t } = useLang();
   return (
-    <div className={`lang ${dark ? "lang-dark" : ""}`} role="group" aria-label="Language" data-lang={lang}>
+    <div
+      className={`lang ${dark ? "lang-dark" : ""}`}
+      role="group"
+      aria-label={t("Language", "语言")}
+      data-lang={lang}
+    >
       <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>
         EN
       </button>

@@ -34,7 +34,7 @@ export function Features() {
       title: t("The same start for everyone", "所有人起点相同"),
       text: t(
         "The first block is reserved for the creator, up to 2% of the supply. From the next block anyone can buy, at most 2% of the supply per wallet until the coin graduates.",
-        "首个区块仅限创建者买入，最多为总量的 2%。下一个区块起向所有人开放，代币毕业前每个钱包最多持有总量的 2%。",
+        "首个区块仅限创建者买入，最多为总量的 2%。下一个区块起向所有人开放，代币毕业前每个钱包最多买入总量的 2%。",
       ),
       fine: t(
         "The limit is per wallet: someone with several wallets can get around it, so it doesn't stop bundles. AURIO's Maker, Floor and Burn Wallet contracts are exempt.",
@@ -138,7 +138,7 @@ export function Features() {
       key: "points",
       name: t("Points", "积分"),
       note: t("AURIO's own program", "AURIO 自有计划"),
-      title: t("Points that convert to $AURIO", "可兑换为 $AURIO 的积分"),
+      title: t("Points for traders, callers and creators", "面向交易者、推广者和创建者的积分"),
       text: t(
         "Traders earn points from the fees they pay, and callers from trades made through their link. Creators earn them when a coin graduates, gains holders and keeps trading.",
         "交易者按支付的手续费获得积分，推广者按通过其链接完成的交易获得积分。创建者在代币毕业、持币人数增加并保持交易时获得积分。",

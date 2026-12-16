@@ -50,11 +50,12 @@ export function setShare(mix: Mix, i: number, value: number, skip = -1): Mix {
   return n;
 }
 
-export function useSlotText() {
+/** `pair` is what holders are paid in: BNB, or the coin's other pair */
+export function useSlotText(pair = "BNB") {
   const { t } = useLang();
   return [
     { name: "Maker", text: t("The rest. A market maker for your coin", "其余部分，用于代币的做市商") },
-    { name: t("Holders", "持币者"), text: t("Claimed as BNB, by holdings", "按持仓比例以 BNB 领取") },
+    { name: t("Holders", "持币者"), text: t(`Claimed as ${pair}, by holdings`, `按持仓比例以 ${pair} 领取`) },
     {
       name: t("Creator", "创建者"),
       text: t("Up to 30%, to up to 10 wallets", "最多 30%，可分给最多 10 个钱包"),
@@ -69,15 +70,18 @@ export function FeeMixer({
   amount,
   children,
   skip = -1,
+  pair,
 }: {
   mix: Mix;
   onChange: (m: Mix) => void;
   amount?: number;
   children?: React.ReactNode;
   /** a part that is switched off elsewhere */ skip?: number;
+  /** what holders are paid in, BNB by default */
+  pair?: string;
 }) {
   const { t } = useLang();
-  const slots = useSlotText();
+  const slots = useSlotText(pair);
   const bar = useRef<HTMLDivElement>(null);
   const drag = useRef<{ i: number; x: number; from: Mix } | null>(null);
 

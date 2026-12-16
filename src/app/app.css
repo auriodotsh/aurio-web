@@ -530,7 +530,9 @@
     transform: rotate(360deg);
   }
 }
-.empty h2 {
+.empty .empty-title {
+  font-weight: 600;
+  line-height: 1.25;
   font-size: 28px;
   letter-spacing: -0.015em;
   color: var(--wine);
@@ -678,7 +680,8 @@
   font-size: 17px;
   text-wrap: pretty;
 }
-.burn-cols h2 {
+.burn-cols h2,
+.burn-cols .empty-title {
   margin-bottom: 14px;
 }
 .burn-list ol {

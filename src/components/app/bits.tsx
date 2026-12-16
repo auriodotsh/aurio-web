@@ -25,17 +25,21 @@ export function Empty({
   href,
   cta,
   onClick,
+  level = 2,
 }: {
   title: string;
   text: string;
   href?: string;
   cta?: string;
   onClick?: () => void;
+  /** the title's heading level, so headings stay in order on every page */
+  level?: 1 | 2 | 3;
 }) {
+  const H = `h${level}` as const;
   return (
     <div className="empty">
       <Mark className="empty-mark" />
-      <h2>{title}</h2>
+      <H className="empty-title">{title}</H>
       <p>{text}</p>
       <div className="empty-cta">
         {cta && (

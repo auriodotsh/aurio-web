@@ -63,7 +63,12 @@ export function FeeOption({ setup, update, error, ...panel }: OptionProps & { er
           `内盘阶段，交易者合计支付约 ${percent(setup.fee + PLATFORM_FEES)}：你设定的代币手续费、另计的 AURIO 0.25%，以及 Flap 自己的手续费，约 ${FLAP_FEE_GUESS}%（由 Flap 设定，尚未最终确定）。可设范围为 ${FEE_MIN}% 至 ${FEE_MAX}%，发射后不可更改。`,
         )}
       </p>
-      <FeeMixer mix={setup.mix} onChange={(m) => update({ mix: m })} skip={setup.maker.on ? -1 : MAKER} />
+      <FeeMixer
+        mix={setup.mix}
+        onChange={(m) => update({ mix: m })}
+        skip={setup.maker.on ? -1 : MAKER}
+        pair={pairName(setup)}
+      />
       <p className="hint">
         <b>{splitLine(t, setup.fee, setup.mix)}</b>{" "}
         {t(

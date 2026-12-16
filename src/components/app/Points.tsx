@@ -15,7 +15,7 @@ export function Points() {
       ),
     ],
     [
-      t("Convert to $AURIO", "兑换 $AURIO"),
+      t("Paid in $AURIO", "以 $AURIO 发放"),
       t(
         "Points are paid in $AURIO bought only with AURIO's own 0.25% from coins that failed, never from a coin's fees. After a season it is shared by points and claimed on-chain. Points earned before $AURIO exists are kept.",
         "积分以 $AURIO 发放，这些 $AURIO 只用 AURIO 从失败代币收取的 0.25% 买入，绝不动用任何代币的手续费。赛季结束后按积分分配，并在链上领取。$AURIO 上线前获得的积分会保留。",
@@ -55,8 +55,8 @@ export function Points() {
           <h1>{t("Points", "积分")}</h1>
           <p>
             {t(
-              "AURIO's own program, run at the team's discretion. Earned by trading, by bringing trades through your link and by launching coins that last. They convert to $AURIO.",
-              "AURIO 自有的计划，由团队自行决定。通过交易、通过你的链接带来交易，以及发射有生命力的代币获得，可兑换为 $AURIO。",
+              "AURIO's own program, run at the team's discretion. Earned by trading, by bringing trades through your link and by launching coins that last. Paid in $AURIO, which doesn't exist yet.",
+              "AURIO 自有的计划，由团队自行决定。通过交易、通过你的链接带来交易，以及发射有生命力的代币获得。以 $AURIO 发放，而 $AURIO 尚未发行。",
             )}
           </p>
         </div>
@@ -65,6 +65,7 @@ export function Points() {
         <div className="burn-list">
           <h2>{t("This season", "本赛季")}</h2>
           <Empty
+            level={3}
             title={t("No points yet", "暂无积分")}
             text={t(
               "Season 1 starts with the first coin. Points and ranks will be listed here.",
