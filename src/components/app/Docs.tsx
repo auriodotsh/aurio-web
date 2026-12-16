@@ -80,8 +80,8 @@ export function Docs() {
           [
             t("Pair", "交易对"),
             t(
-              "BNB is the default. Stablecoins (USD1, USDT) and tokenized stocks (bStocks) are in development: each opens once Flap switches it on for new coins. A coin's fees, holder dividends, Maker, Floor and buybacks are all in its pair, and every limit written in BNB here is the same value in the pair, at Flap's prices when the coin launched. Stock pairs are closed to US persons.",
-              "默认使用 BNB。稳定币（USD1、USDT）和代币化股票（bStocks）正在开发中，每种资产待 Flap 为新币开放后可用。代币的手续费、持币者分红、Maker、托底和回购均以其配对资产计，本文中以 BNB 表示的各项限额，按代币发射时 Flap 的价格折算为同等价值的配对资产。股票交易对不面向美国人士。",
+              "BNB is the default. Stablecoins (USD1, USDT) and tokenized stocks (bStocks) are in development: each opens once Flap switches it on for new coins. A coin's fees, holder dividends, Maker, Floor and buybacks are all in its pair, and every limit written in BNB here is the same value in the pair, at Flap's prices when the coin launched. Stock pairs are closed to US persons. A token's issuer can freeze addresses: if it freezes one of AURIO's contracts, the money in that token inside it waits until the freeze is lifted.",
+              "默认使用 BNB。稳定币（USD1、USDT）和代币化股票（bStocks）正在开发中，每种资产待 Flap 为新币开放后可用。代币的手续费、持币者分红、Maker、托底和回购均以其配对资产计，本文中以 BNB 表示的各项限额，按代币发射时 Flap 的价格折算为同等价值的配对资产。股票交易对不面向美国人士。代币发行方可以冻结地址：若冻结了 AURIO 的某个合约，该合约中的这种代币会一直等到解冻。",
             ),
           ],
           [
