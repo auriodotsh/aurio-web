@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
 import { Docs } from "@/components/app/Docs";
-export const metadata: Metadata = { title: "Docs" };
+import { DOCS_META } from "@/lib/meta";
+// the same docs as aurio.sh/docs, inside the app; search engines are pointed at /docs
+export const metadata = DOCS_META;
 export default function Page() {
   return <Docs />;
 }

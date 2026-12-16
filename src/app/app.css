@@ -815,6 +815,130 @@
 .docs dt {
   font-weight: 600;
 }
+.docs .faq {
+  border-top: 1px solid var(--line);
+}
+.docs details {
+  border-bottom: 1px solid var(--line);
+}
+.docs summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.docs summary::-webkit-details-marker {
+  display: none;
+}
+.docs summary::after {
+  content: "+";
+  flex: none;
+  color: var(--wine);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 0.3s var(--out);
+}
+.docs details[open] summary::after {
+  transform: rotate(45deg);
+}
+.docs summary:hover {
+  color: var(--wine);
+}
+.docs details p {
+  margin: -2px 0 16px;
+}
+
+/* aurio.sh/docs: the docs without the app around them */
+.pub {
+  min-height: 100svh;
+  background: var(--paper);
+}
+.pub-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px max(20px, 3.2vw);
+  background: linear-gradient(var(--paper) 74%, transparent);
+  color: var(--wine);
+}
+.pub-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pub-mark {
+  width: 32px;
+  height: 32px;
+}
+.pub-word {
+  width: 92px;
+}
+.pub-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pub-page [id] {
+  scroll-margin-top: 84px;
+}
+.pub-page {
+  container-type: inline-size;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px max(20px, 3.2vw) 72px;
+}
+.pub h1 {
+  font-weight: 400;
+  font-size: clamp(34px, 3.4vw, 52px);
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  color: var(--wine);
+}
+.pub-foot {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px max(20px, 3.2vw) 40px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 28px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.pub-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-weight: 600;
+  color: var(--wine);
+}
+.pub-foot a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 560px) {
+  .pub-bar {
+    gap: 10px;
+    padding: 12px 16px;
+  }
+  .pub-word {
+    display: none;
+  }
+  .pub-page {
+    padding-inline: 16px;
+  }
+}
 
 /* sheets */
 .sheet {
@@ -1147,6 +1271,20 @@
     row-gap: 2px;
     background: linear-gradient(var(--paper) 86%, transparent);
   }
+}
+@media (max-width: 420px) {
+  .bar {
+    gap: 6px;
+    padding-inline: 12px;
+  }
+  .bar-end {
+    gap: 6px;
+  }
+  .bar .lang button {
+    width: 38px;
+  }
+}
+@media (max-width: 860px) {
   .app::after {
     content: "";
     position: fixed;
