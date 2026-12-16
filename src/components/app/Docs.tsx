@@ -174,7 +174,7 @@ export function Docs() {
           [
             t("After graduation", "毕业后"),
             t(
-              "Buys use at most 10% of its money in any hour. Sells are 2% of its coins at a time, at most 10% in any hour.",
+              "Buys use at most 10% of its money in any hour. Each sell is at most 2% of its coins, and at most 10% in any hour.",
               "任意一小时内，买入最多动用其资金的 10%。每次卖出最多为所持代币的 2%，任意一小时内最多 10%。",
             ),
           ],
@@ -243,7 +243,7 @@ export function Docs() {
           "代币符号归首个使用它的代币所有。原代币上线不足一天时，重复使用该符号需支付 0.2 BNB；上线满一天、不足一周时为 0.1 BNB；之后免费。无论配对资产是什么，仿盘费都以 BNB 支付，新代币会被标记为仿盘。看起来相同的代币符号视为同一个：大小写、空格、特殊字符和形近字母都不会让它变成新的代币符号。",
         ),
         t(
-          "The fine goes to the Maker of the biggest coin with that ticker, or to next week's BNB burn pot if that coin isn't paired with BNB. A coin whose curve hasn't held 0.25 BNB an hour after launch gives its ticker up, so empty coins can't hold one.",
+          "The fine goes to the Maker of the biggest coin with that ticker by market cap, or to next week's BNB burn pot if that coin isn't paired with BNB. A coin whose curve hasn't held 0.25 BNB an hour after launch gives its ticker up, so empty coins can't hold one.",
           "仿盘费归该代币符号下市值最大代币的 Maker；若该代币不是与 BNB 配对，则转入下周的 BNB 销毁资金池。上线一小时后，内盘资金从未达到过 0.25 BNB 的代币会失去该代币符号，因此空代币无法占用代币符号。",
         ),
       ],
@@ -324,7 +324,7 @@ export function Docs() {
           [
             t("Creators", "创建者"),
             t(
-              "2,000 points when a coin graduates. 500, 1,500 and 3,000 at 100, 500 and 1,000 holders. 1,000 for each week with at least 1 BNB of trades by 10 people on all seven days. At most half of what other people earned on the coin that season.",
+              "2,000 points when a coin graduates. 500, 1,500 and 3,000 at 100, 500 and 1,000 holders. 1,000 for each week in which, on every one of the seven days, the coin trades at least 1 BNB with at least 10 traders. At most half of what other people earned on the coin that season.",
               "代币毕业得 2,000 分；持币人数达到 100、500、1,000 时，分别得 500、1,500、3,000 分；一周七天里每天都有至少 10 人交易、当天交易额至少 1 BNB，该周得 1,000 分。最多为其他人当季在该代币上所得积分的一半。",
             ),
           ],

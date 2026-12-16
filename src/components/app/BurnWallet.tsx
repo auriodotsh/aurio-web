@@ -17,7 +17,7 @@ export function BurnWallet() {
           <h1>{t("Burn Wallet", "销毁钱包")}</h1>
           <p>
             {t(
-              "A public contract that buys back and burns AURIO coins. Each week's pot goes to the ten coins that paid the most into it.",
+              "A public contract that buys back and burns coins launched on AURIO. Each week's pot goes to the ten coins that paid the most into it.",
               "一个公开合约，用于回购并销毁在 AURIO 上发射的代币。每周资金池分给当周注入最多的十个代币。",
             )}
           </p>

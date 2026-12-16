@@ -26,7 +26,7 @@ function useNav() {
   const { t } = useLang();
   return [
     { href: "/app", icon: "compass", label: t("Explore", "发现") },
-    { href: "/app/launch", icon: "plus", label: t("Launch", "发币") },
+    { href: "/app/launch", icon: "plus", label: t("Launch", "发射") },
     { href: "/app/portfolio", icon: "wallet", label: t("Portfolio", "资产") },
     { href: "/app/points", icon: "points", label: t("Points", "积分") },
     { href: "/app/burn", icon: "flame", label: t("Burn Wallet", "销毁钱包") },

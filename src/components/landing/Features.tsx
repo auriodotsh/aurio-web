@@ -48,8 +48,8 @@ export function Features() {
       note: t("You decide", "由你设定"),
       title: t("Choose who earns from every trade", "决定每笔交易的收益归谁"),
       text: t(
-        "Set a coin fee from 1% to 9.75% and split it between Maker, holders and yourself. You can take up to 30% of it, at most 2.925% of every trade, paid to up to ten wallets. Holders claim their part as BNB. AURIO's 0.25% is on top.",
-        "代币手续费可设为 1% 至 9.75%，在 Maker、持币者和你自己之间分配。你最多可得其中的 30%，即最多为每笔交易的 2.925%，可分给最多 10 个钱包。持币者以 BNB 领取自己的份额。AURIO 的 0.25% 另外收取。",
+        "Set a coin fee from 1% to 9.75% and split it between Maker, holders and yourself. You can take up to 30% of it, at most 2.925% of every trade, paid to up to ten wallets. Holders claim their part in the coin's pair, BNB by default. AURIO's 0.25% is on top.",
+        "代币手续费可设为 1% 至 9.75%，在 Maker、持币者和你自己之间分配。你最多可得其中的 30%，即最多为每笔交易的 2.925%，可分给最多 10 个钱包。持币者以代币的交易对资产领取自己的份额，默认为 BNB。AURIO 的 0.25% 另外收取。",
       ),
       view: <Split />,
     },
