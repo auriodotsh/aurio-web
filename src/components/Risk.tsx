@@ -133,8 +133,8 @@ export function Risk() {
       title: t("Copy fines", "仿盘费"),
       body: [
         t(
-          `A ticker belongs to its first coin. Using it again costs ${day} BNB while that coin is under a day old and ${week} BNB until it is a week old. The fine isn't refunded, and the new coin is marked as a copy. After a week a ticker is free to reuse, so check a coin's contract address, not only its ticker.`,
-          `代币符号归首个使用它的代币所有。原代币上线不足一天时，重复使用需支付 ${day} BNB；一周内为 ${week} BNB。罚金不予退还，新代币会被标记为仿盘。一周后符号可以免费重复使用，因此请核对代币的合约地址，而不只是符号。`,
+          `A ticker belongs to its first coin. Using it again costs ${day} BNB while that coin is under a day old and ${week} BNB until it is a week old. A fine used by a launch isn't refunded (one paid but not used can be taken back), and the new coin is marked as a copy. After a week a ticker is free to reuse, so check a coin's contract address, not only its ticker.`,
+          `代币符号归首个使用它的代币所有。原代币上线不足一天时，重复使用需支付 ${day} BNB；一周内为 ${week} BNB。已用于发射的罚金不予退还（已支付但未使用的可以取回），新代币会被标记为仿盘。一周后符号可以免费重复使用，因此请核对代币的合约地址，而不只是符号。`,
         ),
       ],
     },
