@@ -5,7 +5,9 @@ import { CoinArt } from "@/components/app/CoinArt";
 import { FloorEditor } from "@/components/app/FloorEditor";
 import { Btn } from "@/components/ui";
 import { useLang } from "@/lib/i18n";
-import { type Extra, type Level, STOCKS, TAX_MAX, TOLL_DAYS, TOLL_MIN } from "@/lib/launch";
+import { PairBadge } from "@/components/PairBadge";
+import { type Extra, type Level, TAX_MAX, TOLL_DAYS, TOLL_MIN } from "@/lib/launch";
+import { BNB_PAIR, STABLES, STOCKS } from "@/lib/pairs";
 import { earnings } from "@/lib/points";
 
 type Feature = {
@@ -58,8 +60,8 @@ export function Features() {
       note: t("BNB, USD1, stocks", "BNB、USD1、股票"),
       title: t("Pair with more than BNB", "不止于 BNB 交易对"),
       text: t(
-        "Launch against BNB, a stablecoin or a tokenized stock.",
-        "可与 BNB、稳定币或代币化股票配对发射。",
+        "Launch against BNB, a stablecoin or a tokenized stock. Fees, holder dividends, Maker and Floor all work in the coin's pair.",
+        "可与 BNB、稳定币或代币化股票配对发射。手续费、持币者分红、Maker 和托底均以代币的配对资产计。",
       ),
       extra: "pair",
       view: <Pairs />,
@@ -242,24 +244,34 @@ function Split() {
 
 function Pairs() {
   const { t } = useLang();
-  const soon = t("When Flap supports it", "待 Flap 支持后开放");
+  const soon = t("In development, opens when Flap switches it on", "开发中，待 Flap 开放后可用");
   const rows = [
-    ["BNB", t("The default pair", "默认交易对"), t("First to open", "最先开放")],
-    ["USD1", t("Stablecoin", "稳定币"), soon],
-    ["USDT", t("Stablecoin", "稳定币"), soon],
-    [
-      t("Stocks", "股票"),
-      STOCKS.map((s) => s[1]).join(", "),
-      t("When Flap supports them. Not for people in the US.", "待 Flap 支持后开放，不面向美国用户。"),
-    ],
+    { assets: [BNB_PAIR], name: "BNB", what: t("The default pair", "默认交易对"), when: t("Live", "已支持") },
+    { assets: STABLES, name: t("Stablecoins", "稳定币"), what: "USD1, USDT", when: soon },
+    {
+      assets: STOCKS.slice(0, 4),
+      name: t("Stocks", "股票"),
+      what: STOCKS.slice(0, 6)
+        .map((s) => s.ticker)
+        .join(", ")
+        .concat(t(" and more", " 等")),
+      when: t("In development. Not for US persons.", "开发中，不面向美国人士。"),
+    },
   ];
   return (
     <ul className="fv-pairs">
-      {rows.map(([a, b, c]) => (
-        <li key={a}>
-          <b>{a}</b>
-          <span>{b}</span>
-          <em>{c}</em>
+      {rows.map((r) => (
+        <li key={r.name}>
+          <span className="fv-badges">
+            {r.assets.map((a) => (
+              <PairBadge key={a.ticker} ticker={a.ticker} kind={a.kind} size={36} />
+            ))}
+          </span>
+          <span>
+            <b>{r.name}</b>
+            <span>{r.what}</span>
+          </span>
+          <em>{r.when}</em>
         </li>
       ))}
     </ul>

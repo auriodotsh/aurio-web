@@ -32,7 +32,9 @@ import {
   tickerReads,
   withExtra,
   withMaker,
+  pairName,
 } from "@/lib/launch";
+import { STOCKS, STOCK_BLOCKED } from "@/lib/pairs";
 
 const setups = [...PRESETS.map(preset), ...EXTRAS.map(withExtra)];
 
@@ -222,5 +224,21 @@ describe("tickers", () => {
   it("refuses alphabets that look like Latin, and tickers with nothing in them", () => {
     for (const no of ["ꓔꓳꓮꓢꓔ", "ᎢOAᏚᎢ", "ᴛᴏᴀsᴛ", "🇹🇴🇦🇸🇹", "TOAՏT", "$", "...", "'"])
       expect(tickerReads(no), no).toBe(false);
+  });
+});
+
+describe("pairs", () => {
+  it("names the pair by its ticker, and BNB stays the default", () => {
+    expect(preset("simple").pair).toBe("BNB");
+    expect(pairName({ ...preset("simple"), pair: "stock", stock: "TSLA" })).toBe("TSLA");
+    expect(pairName({ ...preset("simple"), pair: "stock", stock: "nope" })).toBe(STOCKS[0].ticker);
+    expect(pairName({ ...preset("simple"), pair: "USDT" })).toBe("USDT");
+  });
+  it("closes stocks to the US and its territories only", () => {
+    for (const c of ["US", "PR", "GU", "VI", "AS", "MP", "UM"]) expect(STOCK_BLOCKED).toContain(c);
+    for (const c of ["LV", "DE", "SG", "AE"]) expect(STOCK_BLOCKED).not.toContain(c);
+  });
+  it("lists each stock once", () => {
+    expect(new Set(STOCKS.map((s) => s.ticker)).size).toBe(STOCKS.length);
   });
 });

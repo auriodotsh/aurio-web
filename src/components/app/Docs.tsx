@@ -80,8 +80,8 @@ export function Docs() {
           [
             t("Pair", "交易对"),
             t(
-              "BNB at launch. USD1, USDT and tokenized stocks will follow once Flap supports them for new launches. Stock pairs will not be available to people in the US.",
-              "首先支持 BNB。待 Flap 支持新币使用后，将加入 USD1、USDT 和代币化股票。股票交易对不面向美国用户。",
+              "BNB is the default. Stablecoins (USD1, USDT) and tokenized stocks (bStocks) are in development: each opens once Flap switches it on for new coins. A coin's fees, holder dividends, Maker, Floor and buybacks are all in its pair, and every limit written in BNB here is the same value in the pair, at Flap's prices when the coin launched. Stock pairs are closed to US persons.",
+              "默认使用 BNB。稳定币（USD1、USDT）和代币化股票（bStocks）正在开发中，每种资产待 Flap 为新币开放后可用。代币的手续费、持币者分红、Maker、托底和回购均以其配对资产计，本文中以 BNB 表示的各项限额，按代币发射时 Flap 的价格折算为同等价值的配对资产。股票交易对不面向美国人士。",
             ),
           ],
           [
@@ -181,8 +181,8 @@ export function Docs() {
           "每个代币单笔回购最多 0.25 BNB，间隔至少 30 秒，任意一小时最多 1 BNB，任意一天最多 10 BNB。每笔回购都会对照该区块开始时的内盘价格，或毕业后的链上参考价格进行检查。回购由 AURIO 的 keeper 执行；如果 keeper 连续 24 小时没有响应，任何人都可以在相同限制内执行。",
         ),
         t(
-          "If a coin fails, AURIO's 0.25% from it, its Maker's BNB and its Burn Wallet balance go to $AURIO buybacks. Of the $AURIO bought with AURIO's 0.25%, half is burned and half goes to AURIO Points. Everything else bought is burned. The creator's and holders' parts of its fees are paid as usual.",
-          "代币失败后，AURIO 从中收取的 0.25%、其 Maker 中的 BNB 以及其在销毁钱包中的余额，都将用于回购 $AURIO。用 AURIO 0.25% 买入的 $AURIO 一半销毁、一半归入 AURIO 积分，其余买入的全部销毁。该代币手续费中归创建者和持币者的部分照常支付。",
+          "If a coin fails, AURIO's 0.25% from it, its Maker's BNB and its Burn Wallet balance go to $AURIO buybacks. Of the $AURIO bought with AURIO's 0.25%, half is burned and half goes to AURIO Points. Everything else bought is burned. The creator's and holders' parts of its fees are paid as usual. A coin paired with something other than BNB can't buy $AURIO, so the same money goes to the next weekly burn of coins with the same pair instead.",
+          "代币失败后，AURIO 从中收取的 0.25%、其 Maker 中的 BNB 以及其在销毁钱包中的余额，都将用于回购 $AURIO。用 AURIO 0.25% 买入的 $AURIO 一半销毁、一半归入 AURIO 积分，其余买入的全部销毁。该代币手续费中归创建者和持币者的部分照常支付。非 BNB 交易对的代币无法买入 $AURIO，这部分资金将转入同一配对资产代币的下一次每周销毁。",
         ),
       ],
     },

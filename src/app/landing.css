@@ -496,11 +496,34 @@ html[data-intro="play"] .nav > * {
 }
 .fv-pairs li {
   display: grid;
-  grid-template-columns: 5.4em minmax(0, 1fr) minmax(0, 13em);
+  grid-template-columns: 7.6em minmax(0, 1fr) minmax(0, 12em);
   gap: 4px 20px;
-  align-items: baseline;
+  align-items: center;
   padding: 17px 0;
   border-top: 1px solid var(--line);
+}
+.fv-pairs li > span:nth-child(2) {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.fv-pairs li > span:nth-child(2) > span {
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+.fv-badges {
+  display: flex;
+}
+.fv-badges .pbadge + .pbadge {
+  margin-left: -12px;
+  box-shadow:
+    0 0 0 2px var(--paper),
+    inset 0 0 0 1px rgb(255 241 232 / 0.18);
+}
+.fv-badges .pbadge[data-kind="stable"] + .pbadge {
+  box-shadow:
+    0 0 0 2px var(--paper),
+    inset 0 0 0 1px rgb(123 2 36 / 0.16);
 }
 .fv-pairs li:last-child {
   border-bottom: 1px solid var(--line);
@@ -1050,7 +1073,7 @@ input[type="range"]:active::-webkit-slider-thumb {
     align-items: baseline;
   }
   .fv-pairs li {
-    grid-template-columns: 4.6em minmax(0, 1fr);
+    grid-template-columns: 6.4em minmax(0, 1fr);
     padding: 14px 0;
   }
   .fv-pairs em {

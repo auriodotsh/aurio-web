@@ -6,6 +6,7 @@ import { flapName, flapWhy } from "@/lib/flap";
 import { useLang } from "@/lib/i18n";
 import { type Setup, firstBuyCost, launchCost, pairName, percent, splitLine } from "@/lib/launch";
 import type { Listed } from "@/lib/listed";
+import { useStocksBlocked } from "@/lib/region";
 import { CoinArt } from "../CoinArt";
 
 /** the coin as it will launch, and what it costs */
@@ -28,9 +29,15 @@ export function Review({
   const { t } = useLang();
   const usd = useBnb();
   const cost = launchCost(setup, original?.mins);
+  const pair = pairName(setup);
+  const stockBlocked = useStocksBlocked() && setup.pair === "stock";
   const summary = [
     splitLine(t, setup.fee, setup.mix),
-    setup.pair !== "BNB" && t(`Paired with ${pairName(setup)}`, `${pairName(setup)} 交易对`),
+    setup.pair !== "BNB" &&
+      t(
+        `Paired with ${pair}, in development. Amounts are shown in BNB and paid in ${pair} of the same value.`,
+        `与 ${pair} 配对，开发中。金额以 BNB 显示，按同等价值以 ${pair} 支付。`,
+      ),
     setup.maker.on && t("Market maker", "做市商"),
     setup.floor.on &&
       t(`${setup.floor.levels.length} Floor orders`, `${setup.floor.levels.length} 个托底买单`),
@@ -106,6 +113,11 @@ export function Review({
       <Btn type="submit" size="l" className="launch-go">
         {t("Launch", "发射")}
       </Btn>
+      {stockBlocked && (
+        <p className="sum-note" role="alert">
+          <b>{t("Tokenized stocks aren't available to US persons.", "代币化股票不面向美国人士。")}</b>
+        </p>
+      )}
       {closed && (
         <p className="sum-note" role="status">
           <b>

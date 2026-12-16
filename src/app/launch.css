@@ -842,3 +842,110 @@
     gap: 8px;
   }
 }
+
+/* ---- pair badges and the "Pair with" panel */
+.pbadge {
+  --s: 40px;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  position: relative;
+  font-weight: 650;
+  line-height: 1;
+  font-size: calc(var(--s) * 0.46);
+  color: #fff1e8;
+  background: radial-gradient(120% 120% at 30% 20%, var(--wine) 0%, var(--deep) 75%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 241 232 / 0.18),
+    0 1px 2px rgb(50 0 14 / 0.18);
+}
+.pbadge::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--s) * 0.07);
+  border-radius: 50%;
+  border: 1px solid rgb(255 241 232 / 0.22);
+}
+.pbadge[data-kind="bnb"] {
+  background: radial-gradient(120% 120% at 30% 20%, #c4102c 0%, var(--sun) 70%);
+}
+.pbadge[data-kind="stable"] {
+  color: var(--wine);
+  background: radial-gradient(120% 120% at 30% 20%, #fff8f3 0%, var(--blush) 80%);
+  box-shadow:
+    inset 0 0 0 1px rgb(123 2 36 / 0.16),
+    0 1px 2px rgb(50 0 14 / 0.12);
+}
+.pbadge[data-kind="stable"]::after {
+  border-color: rgb(123 2 36 / 0.18);
+}
+.assets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.assets button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 9px 12px 9px 9px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  text-align: left;
+  transition:
+    border-color 0.25s,
+    background 0.25s,
+    opacity 0.25s;
+}
+.assets button:hover:not(:disabled) {
+  border-color: #dcc4b8;
+}
+.assets button[aria-pressed="true"] {
+  border-color: var(--wine);
+  background: #fff6f1;
+  box-shadow: inset 0 0 0 1px var(--wine);
+}
+.assets button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.assets button > span:last-child {
+  display: grid;
+  min-width: 0;
+}
+.assets b {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.assets small {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pair-note {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.pair-note[data-blocked="true"] {
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: #fbe9e6;
+  color: #8e0f27;
+  font-weight: 600;
+}
+@media (max-width: 480px) {
+  .assets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,5 +1,6 @@
 import { CREATOR, DEFAULT_MIX, HOLDERS, MAKER, type Mix, fitMix } from "@/components/FeeMixer";
 import { GRADUATE_BNB, H, K, R, SUPPLY, marketCap } from "./curve";
+import { stockOf } from "./pairs";
 
 /** Everything a creator can choose. The fair launch rules are left out because they cannot be changed. */
 /** one Floor order: a market cap and how much BNB waits there */
@@ -47,14 +48,6 @@ export function fit(s: Setup): Setup {
     toll: { ...s.toll, sell: between(s.toll.sell, TOLL_MIN, TAX_MAX) },
   };
 }
-/** tokenized US stocks that trade on BNB Chain as bStocks */
-export const STOCKS = [
-  ["NVDA", "Nvidia"],
-  ["TSLA", "Tesla"],
-  ["CRCL", "Circle"],
-  ["MU", "Micron"],
-  ["SNDK", "Sandisk"],
-] as const;
 /** seconds between Maker's launch buys */
 export const PACES = [12, 6, 3] as const;
 /** market cap (BNB) of an untouched coin, and at graduation */
@@ -121,8 +114,8 @@ export function withExtra(extra: Extra): Setup {
   else s[extra].on = true;
   return s;
 }
-export const pairName = (s: Setup) =>
-  s.pair === "stock" ? (STOCKS.find((x) => x[0] === s.stock)?.[1] ?? "") : s.pair;
+/** the pair's ticker: BNB, USD1, USDT, or the stock's */
+export const pairName = (s: Setup) => (s.pair === "stock" ? stockOf(s.stock).ticker : s.pair);
 export const floorTotal = (s: Setup) => (s.floor.on ? s.floor.levels.reduce((a, l) => a + l.bnb, 0) : 0);
 /** after graduation, AURIO's part included. With an Exit Toll only sells pay, until it ends. */
 export const sellTax = (s: Setup) => (s.toll.on ? s.toll.sell : s.fee + AURIO_FEE);
