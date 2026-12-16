@@ -98,3 +98,17 @@ export function layout(w: number, h: number) {
   const s = Math.min((w * 0.69) / 1180, (h * 0.94) / ART.h);
   return { s, x: Math.min(0, w * 0.6 - 1180 * s), y: h - ART.h * s };
 }
+
+/** The sun in pixels on a w × h screen: x, y, radius. The opening hands its own sun over to this one. */
+export function sunAt(w: number, h: number): [number, number, number] {
+  const { s, x, y } = layout(w, h);
+  return [x + ART.sun[0] * s, y + ART.sun[1] * s, (ART.sun[2] + 0.6) * s];
+}
+
+/** Outlines of the far, middle and near hills in pixels on a w × h screen, for the opening. */
+export function skylines(w: number, h: number, cols: number): number[][] {
+  const { s, x, y } = layout(w, h);
+  return RIDGES.map((line) =>
+    Array.from({ length: cols }, (_, c) => y + ridgeAt(line, ((c / (cols - 1)) * w - x) / s) * s),
+  );
+}

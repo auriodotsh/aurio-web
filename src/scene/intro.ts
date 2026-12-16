@@ -1,7 +1,7 @@
 import { PETAL_POINTS } from "@/brand/petals";
 import { WORD, WORD_STROKE, WORD_W } from "@/brand/wordmark";
 import type { DuneScene } from "./dunes";
-import { layout } from "./ridges";
+import { layout, skylines, sunAt } from "./ridges";
 
 /**
  * The opening. One red sun splits into the three petals of the logo,
@@ -92,9 +92,14 @@ export class Intro {
   private h = 0;
   private dpr = 1;
 
+  /**
+   * `sky` is the landscape's canvas, or null when there is no WebGL and the still picture is shown. The landscape itself
+   * loads after the opening has started, so `scene` gives it once it is there.
+   */
   constructor(
     private canvas: HTMLCanvasElement,
-    private scene: DuneScene | null,
+    private sky: HTMLCanvasElement | null,
+    private scene: () => DuneScene | null,
   ) {
     this.ctx = canvas.getContext("2d")!;
     this.resize();
@@ -106,10 +111,13 @@ export class Intro {
     this.dpr = Math.min(devicePixelRatio || 1, 2);
     this.canvas.width = this.w * this.dpr;
     this.canvas.height = this.h * this.dpr;
-    this.lines = this.scene
-      ? this.scene.skylines(COLS)
+    // the same size the landscape reads from its canvas
+    const w = this.sky ? this.sky.clientWidth || this.w : this.w;
+    const h = this.sky ? this.sky.clientHeight || this.h : this.h;
+    this.lines = this.sky
+      ? skylines(w, h, COLS)
       : [0.62, 0.74, 0.86].map((y) => new Array(COLS).fill(this.h * y));
-    this.sun = this.scene ? this.scene.sunPixels() : [this.w * 0.72, this.h * 0.35, this.h * 0.031];
+    this.sun = this.sky ? sunAt(w, h) : [this.w * 0.72, this.h * 0.35, this.h * 0.031];
   }
 
   /** final outline: the real ridge, with its corners far outside the screen */
@@ -135,9 +143,10 @@ export class Intro {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, w, h);
-    if (this.scene) {
-      this.scene.sun = 1; // the opening's own sun lands exactly on it
-      this.scene.clear = outCubic(span(t, 2.9, 1.5));
+    const scene = this.scene();
+    if (scene) {
+      scene.sun = 1; // the opening's own sun lands exactly on it
+      scene.clear = outCubic(span(t, 2.9, 1.5));
     }
     if (fade <= 0) return;
     ctx.globalAlpha = fade;

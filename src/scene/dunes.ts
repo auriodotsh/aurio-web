@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { ART, RIDGES, layout, ridgeAt } from "./ridges";
+import { ART, layout, skylines, sunAt } from "./ridges";
 
 /**
  * The AURIO landscape is the banner artwork itself, kept alive: its mist drifts, its hills sit at different
@@ -162,18 +162,14 @@ export class DuneScene {
     this.pointer = { x, y, on: on ? 1 : 0 };
   }
 
-  /** the sun in pixels: x, y, radius. The opening hands its own sun over to this one. */
+  /** the sun in pixels: x, y, radius */
   sunPixels(): [number, number, number] {
-    const { s, x, y } = layout(this.w, this.h);
-    return [x + ART.sun[0] * s, y + ART.sun[1] * s, (ART.sun[2] + 0.6) * s];
+    return sunAt(this.w, this.h);
   }
 
-  /** Outlines of the far, middle and near hills in pixels, for the opening. */
+  /** Outlines of the far, middle and near hills in pixels. */
   skylines(cols: number): number[][] {
-    const { s, x, y } = layout(this.w, this.h);
-    return RIDGES.map((line) =>
-      Array.from({ length: cols }, (_, c) => y + ridgeAt(line, ((c / (cols - 1)) * this.w - x) / s) * s),
-    );
+    return skylines(this.w, this.h, cols);
   }
 
   render(now: number) {

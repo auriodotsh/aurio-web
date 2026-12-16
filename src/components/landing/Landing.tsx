@@ -8,7 +8,7 @@ import { Btn } from "@/components/ui";
 import { LangSwitch, useLang } from "@/lib/i18n";
 import { INTRO_HOLD, INTRO_LENGTH, INTRO_REVEAL, Intro } from "@/scene/intro";
 import { wipe } from "@/lib/wipe";
-import { DuneScene } from "@/scene/dunes";
+import type { DuneScene } from "@/scene/dunes";
 import { flapName } from "@/lib/flap";
 import { LAUNCHES_OPEN, MAINNET } from "@/lib/launch-status";
 import { GITHUB_URL, X_HANDLE, X_URL } from "@/lib/links";
@@ -17,6 +17,17 @@ import { How } from "./How";
 
 /** the headline is on screen about two seconds after the first visit */
 const INTRO_SPEED = 1.5;
+
+/** The landscape needs WebGL 2. Checked on a spare canvas, so the opening knows before the 3D code has loaded. */
+function hasWebGL() {
+  try {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return !!gl;
+  } catch {
+    return false;
+  }
+}
 
 type Tone = "hero" | "dark" | "light";
 
@@ -35,15 +46,30 @@ export function Landing() {
     const root = document.documentElement;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let scene: DuneScene | null = null;
-    try {
-      scene = new DuneScene(sky.current!);
-    } catch {
+    let flat = false;
+    let gone = false;
+    const goFlat = () => {
+      flat = true;
       root.dataset.flat = "1"; // no WebGL: the still picture is used instead
-    }
-    scene
-      ?.warm()
-      .then(() => sky.current && (sky.current.dataset.on = "1"))
-      .catch(() => (root.dataset.flat = "1"));
+    };
+    // the 3D code loads after the page, while the opening plays
+    if (!hasWebGL()) goFlat();
+    else
+      import("@/scene/dunes")
+        .then(({ DuneScene }) => {
+          if (gone) return;
+          try {
+            scene = new DuneScene(sky.current!);
+          } catch {
+            return goFlat();
+          }
+          scene
+            .warm()
+            .then(() => sky.current && (sky.current.dataset.on = "1"))
+            .catch(goFlat);
+          page();
+        })
+        .catch(goFlat);
 
     history.scrollRestoration = "manual";
     const smooth = calm ? null : new Lenis({ lerp: 0.11, anchors: { offset: 0 } });
@@ -80,7 +106,7 @@ export function Landing() {
       cover.current!.style.display = "block";
       if (scene) scene.dive = scene.night = 0;
       scene?.resize();
-      intro = new Intro(cover.current!, scene);
+      intro = new Intro(cover.current!, flat ? null : sky.current, () => scene);
       clock = held = 0;
       last = performance.now();
     };
@@ -138,7 +164,7 @@ export function Landing() {
           calmFrames = gap < 0.024 ? calmFrames + 1 : 0;
           waited += gap;
         } else clock += dt * INTRO_SPEED;
-        if (clock > INTRO_HOLD && scene && !scene.ready && held < 5) {
+        if (clock > INTRO_HOLD && !flat && !scene?.ready && held < 5) {
           clock = INTRO_HOLD;
           held += dt;
         }
@@ -166,6 +192,7 @@ export function Landing() {
     addEventListener("wheel", skip, { passive: true });
     addEventListener("keydown", skip);
     return () => {
+      gone = true;
       cancelAnimationFrame(raf);
       removeEventListener("scroll", page);
       removeEventListener("pointermove", onMove);
