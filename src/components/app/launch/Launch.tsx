@@ -15,6 +15,7 @@ import {
   tickerReads,
   withExtra,
 } from "@/lib/launch";
+import { LAUNCHES_OPEN } from "@/lib/launch-status";
 import { useListed } from "@/lib/listed";
 import { CoinArt } from "../CoinArt";
 import { Picture } from "../Picture";
@@ -90,7 +91,8 @@ export function Launch() {
     const first = (["image", "name", "ticker"] as const).find((key) => found[key]);
     if (first) return document.getElementById(`f-${first}`)?.focus();
     if (found.creators) return setOpen("fee");
-    setClosed(true);
+    // this public site sends nothing: see LAUNCHES_OPEN
+    if (!LAUNCHES_OPEN) setClosed(true);
   };
 
   const presets: Record<Preset, [string, string]> = {
@@ -201,7 +203,8 @@ export function Launch() {
           <p className="later">
             <Icon name="lock" />
             <span>
-              <b>{t("Perps", "永续合约")}</b> {t("are planned for graduated coins.", "规划中，毕业后开放。")}
+              <b>{t("Perps", "永续合约")}</b>{" "}
+              {t("for graduated coins are planned, not built.", "面向已毕业代币，仍在规划中，尚未开发。")}
             </span>
           </p>
         </div>

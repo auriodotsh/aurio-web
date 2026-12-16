@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Mark, Wordmark } from "@/brand/Logo";
+import { NetBadge, NetNote } from "@/components/Net";
 import { Btn, Icon } from "@/components/ui";
 import { money, useBnb } from "@/lib/bnb-price";
 import { LangSwitch, useLang } from "@/lib/i18n";
@@ -136,12 +137,16 @@ function Frame({ children }: { children: React.ReactNode }) {
             <span>{t("Search coins", "搜索代币")}</span>
             <kbd>⌘K</kbd>
           </button>
+          <NetBadge />
           <div className="bar-end">
             <LangSwitch />
             <WalletButton />
           </div>
         </header>
-        <main className="page">{children}</main>
+        <main className="page">
+          <NetNote />
+          {children}
+        </main>
         <Suspense fallback={null}>
           <Here>{(path) => <ToTop path={path} panel={panel} />}</Here>
         </Suspense>

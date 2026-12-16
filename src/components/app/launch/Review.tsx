@@ -5,6 +5,7 @@ import { bnb, marketCap } from "@/lib/curve";
 import { flapName, flapWhy } from "@/lib/flap";
 import { useLang } from "@/lib/i18n";
 import { type Setup, firstBuyCost, launchCost, pairName, percent, splitLine } from "@/lib/launch";
+import { LAUNCHES_OPEN, closedNote } from "@/lib/launch-status";
 import type { Listed } from "@/lib/listed";
 import { useStocksBlocked } from "@/lib/region";
 import { CoinArt } from "../CoinArt";
@@ -23,7 +24,7 @@ export function Review({
   ticker: string;
   image?: string;
   original?: Listed;
-  /** launches are not open, and someone pressed the button */
+  /** launches are not open (`LAUNCHES_OPEN`), and someone pressed the button */
   closed: boolean;
 }) {
   const { t } = useLang();
@@ -53,7 +54,10 @@ export function Review({
         `创建者首笔买入在 Flap 的 Token Locker 锁定 ${setup.badge.months} 个月`,
       ),
     setup.takeover.on &&
-      t(`Takeover after ${setup.takeover.days} days`, `${setup.takeover.days} 天无操作后可接管`),
+      t(
+        `Takeover after ${setup.takeover.days} days, in development`,
+        `${setup.takeover.days} 天无操作后可接管，开发中`,
+      ),
   ].filter((x): x is string => !!x);
   return (
     <aside className="review">
@@ -118,13 +122,15 @@ export function Review({
           <b>{t("Tokenized stocks aren't available to US persons.", "代币化股票不面向美国人士。")}</b>
         </p>
       )}
-      {closed && (
+      {!LAUNCHES_OPEN && (
         <p className="sum-note" role="status">
           <b>
-            {t(
-              "Launches are not open yet. Nothing was sent and no BNB was spent.",
-              "发射尚未开放。未发送任何交易，也未花费 BNB。",
-            )}
+            {closed
+              ? closedNote(t)
+              : t(
+                  "Testnet phase: launches aren't open yet. You can try every setting.",
+                  "测试网阶段：发射尚未开放，你可以试用所有设置。",
+                )}
           </b>
         </p>
       )}
