@@ -16,6 +16,10 @@ const csp = [
 const nextConfig: NextConfig = {
   devIndicators: false,
   poweredByHeader: false,
+  // the docs live in the app; aurio.sh/docs is the short link
+  async redirects() {
+    return [{ source: "/docs", destination: "/app/docs", permanent: false }];
+  },
   async headers() {
     return [
       {

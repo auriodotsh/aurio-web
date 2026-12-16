@@ -8,8 +8,6 @@ This is the website and app, in English and Chinese.
 
 Launches are not open yet. The contracts are built on [Flap](https://flap.sh) and have not been audited. They are not part of this repository. Their addresses will be listed in the [docs](https://aurio.sh/app/docs) when they go live.
 
-The project was developed privately until December 2026.
-
 ## What a launch includes
 
 Every coin starts under the same rules:
@@ -32,7 +30,7 @@ The creator can add:
 
 Holders claim their part of the fee as BNB through Flap's dividend contract for each coin.
 
-AURIO Points are AURIO's own program. Traders, callers and creators earn points that convert to $AURIO, bought only with AURIO's own 0.25% from coins that failed. They are counted from public trades, in seasons of four weeks.
+AURIO Points are AURIO's own program. Traders, callers and creators earn points that convert to $AURIO, bought only with AURIO's own 0.25% from coins that failed. They are counted from public trades, in seasons of four weeks. Points are discretionary: the AURIO team decides each season's list.
 
 AURIO's contracts can't be upgraded. A coin keeps the rules it launched with.
 
