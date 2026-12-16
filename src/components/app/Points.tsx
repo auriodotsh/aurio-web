@@ -38,8 +38,8 @@ export function Points() {
     [
       t("Open to check", "公开可查"),
       t(
-        "Each season's full list is published a day before claims open.",
-        "每个赛季的完整名单会在开放领取前一天公布。",
+        "Points are run at the AURIO team's discretion. Each season's full list is published a day before claims open.",
+        "积分由 AURIO 团队自行决定。每个赛季的完整名单会在开放领取前一天公布。",
       ),
     ],
   ];

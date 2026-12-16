@@ -46,8 +46,8 @@ export function BurnWallet() {
               <b>{t("Buyback", "买入")}</b>
               <p>
                 {t(
-                  "The contract buys each coin on the open market: at most 0.25 BNB a buy, 1 BNB in any hour and 10 BNB in any day, per coin. AURIO's keeper runs it. If the keeper is silent for 24 hours, anyone can.",
-                  "合约在公开市场上买入各个代币：每个代币单笔最多 0.25 BNB，任意一小时最多 1 BNB，任意一天最多 10 BNB。由 AURIO 的 keeper 执行；如果 keeper 连续 24 小时没有响应，任何人都可以执行。",
+                  "The contract buys each coin on the open market: at most 0.25 BNB a buy, 1 BNB in any hour and 10 BNB in any day, per coin. AURIO's keeper runs it. If the keeper is silent for 24 hours, anyone can, for coins that have graduated.",
+                  "合约在公开市场上买入各个代币：每个代币单笔最多 0.25 BNB，任意一小时最多 1 BNB，任意一天最多 10 BNB。由 AURIO 的 keeper 执行；如果 keeper 连续 24 小时没有响应，任何人都可以对已毕业的代币执行。",
                 )}
               </p>
             </li>

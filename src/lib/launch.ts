@@ -172,7 +172,13 @@ export const tickerReads = (ticker: string) => LETTERS.test(ticker) && COUNTS.te
 export const percent = (v: number) => `${+v.toFixed(2)}%`;
 
 type T = (en: string, zh: string) => string;
-/** "Of the 3% coin fee: Maker 50%, holders 25%, creator 25%. AURIO's 0.25% is on top." Parts at 0% are left out. */
+/** a part of every trade, to 0.001% (the creator's 30% of a 9.75% fee is 2.925%) */
+const ofTrade = (fee: number, part: number) => `${+((fee * part) / 100).toFixed(3)}%`;
+
+/**
+ * "Of the 3% coin fee: Maker 50%, holders 25%, creator 25%. That is 1.5%, 0.75% and 0.75% of every trade. AURIO's 0.25% is
+ * on top." Parts at 0% are left out.
+ */
 export function splitLine(t: T, fee: number, mix: Mix) {
   const parts = [
     [MAKER, "Maker", "Maker"],
@@ -180,8 +186,10 @@ export function splitLine(t: T, fee: number, mix: Mix) {
     [CREATOR, "creator", "创建者"],
   ] as const;
   const shown = parts.filter(([i]) => mix[i] > 0);
+  const each = shown.map(([i]) => ofTrade(fee, mix[i]));
+  const list = each.length > 1 ? `${each.slice(0, -1).join(", ")} and ${each[each.length - 1]}` : each[0];
   return t(
-    `Of the ${percent(fee)} coin fee: ${shown.map(([i, en]) => `${en} ${mix[i]}%`).join(", ")}. AURIO's ${AURIO_FEE}% is on top.`,
-    `${percent(fee)} 的代币手续费中：${shown.map(([i, , zh]) => `${zh} ${mix[i]}%`).join("，")}。AURIO 的 ${AURIO_FEE}% 另计。`,
+    `Of the ${percent(fee)} coin fee: ${shown.map(([i, en]) => `${en} ${mix[i]}%`).join(", ")}. That is ${list} of every trade. AURIO's ${AURIO_FEE}% is on top.`,
+    `${percent(fee)} 的代币手续费中：${shown.map(([i, , zh]) => `${zh} ${mix[i]}%`).join("，")}，即每笔交易的 ${each.join("、")}。AURIO 的 ${AURIO_FEE}% 另计。`,
   );
 }

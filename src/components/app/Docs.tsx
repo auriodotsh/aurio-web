@@ -143,8 +143,8 @@ export function Docs() {
       title: t("Market maker", "做市商"),
       body: [
         t(
-          "Maker is a team-run market maker, one per coin. AURIO's keeper decides when it trades. The contracts decide how much and at what price, and nobody can withdraw its BNB. If the keeper is silent for 24 hours, anyone can trigger Maker buys inside the same limits.",
-          "Maker 是由团队运行的做市商，每个代币一个。何时交易由 AURIO 的 keeper 决定，交易数量和价格由合约决定，任何人都无法提取其中的 BNB。如果 keeper 连续 24 小时没有响应，任何人都可以在相同限制内触发 Maker 买入。",
+          "Maker is a team-run market maker, one per coin. AURIO's keeper decides when it trades. The contracts decide how much and at what price, and nobody can withdraw its BNB. If the keeper is silent for 24 hours, anyone can trigger Maker buys inside the same limits once the coin has graduated. On the curve only the keeper buys.",
+          "Maker 是由团队运行的做市商，每个代币一个。何时交易由 AURIO 的 keeper 决定，交易数量和价格由合约决定，任何人都无法提取其中的 BNB。如果 keeper 连续 24 小时没有响应，代币毕业后任何人都可以在相同限制内触发 Maker 买入。内盘阶段只有 keeper 可以买入。",
         ),
         t(
           "The creator funds Maker at launch, in a second transaction after the coin is created. Maker uses part of the BNB for small buys during the launch, at least 150 of them, and holds the rest in reserve. When the price rises, it sells small amounts to recover BNB, only above what it paid.",
@@ -191,8 +191,8 @@ export function Docs() {
       title: t("Points", "积分"),
       body: [
         t(
-          "AURIO Points are AURIO's own program. Points are counted from public trades in seasons of four weeks. They convert to $AURIO. Points do nothing else, and they can't be bought or transferred.",
-          "AURIO 积分是 AURIO 自有的计划。积分根据公开交易计算，每个赛季为期四周，可兑换为 $AURIO。积分没有其他用途，不可购买或转让。",
+          "AURIO Points are AURIO's own program, run at the AURIO team's discretion. Points are counted from public trades in seasons of four weeks. They convert to $AURIO. Points do nothing else, and they can't be bought or transferred.",
+          "AURIO 积分是 AURIO 自有的计划，由 AURIO 团队自行决定。积分根据公开交易计算，每个赛季为期四周，可兑换为 $AURIO。积分没有其他用途，不可购买或转让。",
         ),
         [
           [
@@ -230,8 +230,8 @@ export function Docs() {
           "积分只以 AURIO 从失败代币收取的 0.25% 买入的 $AURIO 发放：买入的一半销毁，另一半按积分分配。任何代币的手续费都不会进入积分。每个积分兑换的 $AURIO 不超过 0.000005 BNB 在该赛季价格最高的一天所能买入的数量，即其对应手续费的一半。剩余部分留待后续赛季。",
         ),
         t(
-          "Until $AURIO exists, points build up and are kept. After that, each season's list is published in full, opens for claims a day later and stays open for 90 days. Anyone can rebuild the list from the chain and compare it.",
-          "$AURIO 上线前，积分会持续累积并保留。此后，每个赛季的完整名单会先行公布，一天后开放领取，领取期为 90 天。任何人都可以根据链上数据重新计算并核对名单。",
+          "Until $AURIO exists, points build up and are kept. After that, each season's list is published in full, opens for claims a day later and stays open for 90 days. Anyone can rebuild the list from the chain and compare it. The team's server counts the points and its keeper posts each list on-chain; in the day before claims open, the team can stop a list that is wrong.",
+          "$AURIO 上线前，积分会持续累积并保留。此后，每个赛季的完整名单会先行公布，一天后开放领取，领取期为 90 天。任何人都可以根据链上数据重新计算并核对名单。积分由团队服务器计算，名单由 keeper 发布到链上；开放领取前的一天内，团队可以撤回有误的名单。",
         ),
       ],
     },
@@ -252,8 +252,8 @@ export function Docs() {
           "Flap 的 Guardian 同样可以暂停 AURIO 的合约、撤回有误的 $AURIO 设定以及读取价格。所有者和 Guardian 只能解除各自设下的暂停，任何一方都无法撤销另一方的暂停。暂停会停止 keeper 的操作以及下文的 24 小时备用机制，交易、托底成交、领取和取回托底买单不受影响。",
         ),
         t(
-          "AURIO's keeper runs Maker, Floor and the buybacks with its own key, inside limits each contract sets for itself. If it is silent for 24 hours, anyone can run Maker buys, wake Floor orders and run buybacks, inside the same limits. Maker sells stay with the keeper. After graduation these trades are checked against a price that only the keeper, the owner or Flap's Guardian can read, so during the keeper's silence they wait for the owner's or the Guardian's reading. A reading quotes the market price, and the reference it sets rises at most 2% an hour.",
-          "AURIO 的 keeper 使用自己的密钥运行 Maker、托底和回购，并受各合约自身设定的限制约束。如果 keeper 连续 24 小时没有响应，任何人都可以在相同限制内执行 Maker 买入、激活托底买单和回购。Maker 卖出仍只能由 keeper 操作。毕业后，这些交易需对照只有 keeper、所有者或 Flap 的 Guardian 才能读取的价格进行检查，因此在 keeper 无响应期间，需等待所有者或 Guardian 读取价格。读数取自市场价格，由此设定的参考价格每小时最多上涨 2%。",
+          "AURIO's keeper runs Maker, Floor and the buybacks with its own key, inside limits each contract sets for itself. If it is silent for 24 hours, anyone can wake Floor orders and, once a coin has graduated, run Maker buys and buybacks, inside the same limits. Maker sells stay with the keeper, and so do Maker buys and buybacks on the curve, where a pump in the block before could move the price they are checked against. After graduation these trades are checked against a price that only the keeper, the owner or Flap's Guardian can read, so during the keeper's silence they wait for the owner's or the Guardian's reading. A reading quotes the market price, and the reference it sets rises at most 2% an hour.",
+          "AURIO 的 keeper 使用自己的密钥运行 Maker、托底和回购，并受各合约自身设定的限制约束。如果 keeper 连续 24 小时没有响应，任何人都可以在相同限制内激活托底买单，并在代币毕业后执行 Maker 买入和回购。Maker 卖出仍只能由 keeper 操作；内盘阶段的 Maker 买入和回购也是如此，因为前一个区块的拉盘可能影响其参照的价格。毕业后，这些交易需对照只有 keeper、所有者或 Flap 的 Guardian 才能读取的价格进行检查，因此在 keeper 无响应期间，需等待所有者或 Guardian 读取价格。读数取自市场价格，由此设定的参考价格每小时最多上涨 2%。",
         ),
         t(
           "The curve's BNB, the PancakeSwap pool and the token contract come from Flap. Flap runs its own contracts and can update them.",

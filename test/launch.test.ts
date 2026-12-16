@@ -129,10 +129,17 @@ describe("the fee split", () => {
   it("is said plainly, without parts at 0%", () => {
     const t = (en: string) => en;
     expect(splitLine(t, 1, [50, 25, 25])).toBe(
-      "Of the 1% coin fee: Maker 50%, holders 25%, creator 25%. AURIO's 0.25% is on top.",
+      "Of the 1% coin fee: Maker 50%, holders 25%, creator 25%. That is 0.5%, 0.25% and 0.25% of every trade. AURIO's 0.25% is on top.",
     );
     expect(splitLine(t, 2, [0, 70, 30])).toBe(
-      "Of the 2% coin fee: holders 70%, creator 30%. AURIO's 0.25% is on top.",
+      "Of the 2% coin fee: holders 70%, creator 30%. That is 1.4% and 0.6% of every trade. AURIO's 0.25% is on top.",
+    );
+    // the most a creator can take: 30% of the highest fee
+    expect(splitLine(t, 9.75, [70, 0, 30])).toBe(
+      "Of the 9.75% coin fee: Maker 70%, creator 30%. That is 6.825% and 2.925% of every trade. AURIO's 0.25% is on top.",
+    );
+    expect(splitLine(t, 3, [0, 100, 0])).toBe(
+      "Of the 3% coin fee: holders 100%. That is 3% of every trade. AURIO's 0.25% is on top.",
     );
   });
 
