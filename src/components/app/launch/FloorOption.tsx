@@ -1,5 +1,4 @@
 "use client";
-import { Switch } from "@/components/ui";
 import { bnb } from "@/lib/curve";
 import { useLang } from "@/lib/i18n";
 import { floorTotal, type Setup } from "@/lib/launch";
@@ -22,21 +21,10 @@ export function FloorOption({ setup, update, ...panel }: OptionProps) {
       {...panel}
     >
       <FloorEditor levels={floor.levels} onChange={(levels) => change({ levels })} />
-      <div className="flip" onClick={() => change({ open: !floor.open })}>
-        <span>
-          <b>{t("Allow others to add BNB", "允许他人添加 BNB")}</b>
-          {t("Unused BNB can be withdrawn by its owner.", "未使用的 BNB 可由添加者取回。")}
-        </span>
-        <Switch
-          on={floor.open}
-          onChange={(v) => change({ open: v })}
-          label={t("Allow others to add BNB", "允许他人添加 BNB")}
-        />
-      </div>
       <p className="hint">
         {t(
-          "An order becomes active once the price has held above it. You can move or cancel it at any time. A sharp drop can pass an order before it fills, and a large sell can exceed the Floor.",
-          "价格在买单价位之上站稳后，买单才会生效。你可以随时移动或取消。急跌时价格可能在成交前越过买单，大额卖出也可能超过托底资金。",
+          "An order becomes active once the price has held above it, and never pays more than its price. You can move it or take back what isn't filled at any time. Anyone can place their own orders too. A sharp drop can pass an order before it fills, and a large sell can exceed the Floor.",
+          "价格在买单价位之上站稳后，买单才会生效，成交价不会高于买单价。你可以随时移动买单或取回未成交部分。任何人也都可以挂自己的买单。急跌时价格可能在成交前越过买单，大额卖出也可能超过托底资金。",
         )}
       </p>
     </Option>

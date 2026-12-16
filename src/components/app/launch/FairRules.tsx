@@ -20,8 +20,8 @@ export function FairRules() {
           <b className="num">2%</b>
           <span>
             {t(
-              "Maximum share of the supply per wallet until graduation.",
-              "毕业前，每个钱包最多持有总量的 2%。",
+              "Most of the supply one wallet can buy until graduation. It is per wallet: someone with several wallets can get around it.",
+              "毕业前单个钱包最多可买入的总量比例。该上限按钱包计算：拥有多个钱包的人可以绕过。",
             )}
           </span>
         </li>

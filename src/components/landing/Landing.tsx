@@ -3,12 +3,14 @@ import Lenis from "lenis";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Mark, Wordmark } from "@/brand/Logo";
+import { NetBadge } from "@/components/Net";
 import { Btn } from "@/components/ui";
 import { LangSwitch, useLang } from "@/lib/i18n";
 import { INTRO_HOLD, INTRO_LENGTH, INTRO_REVEAL, Intro } from "@/scene/intro";
 import { wipe } from "@/lib/wipe";
 import { DuneScene } from "@/scene/dunes";
 import { flapName } from "@/lib/flap";
+import { LAUNCHES_OPEN, MAINNET } from "@/lib/launch-status";
 import { GITHUB_URL, X_HANDLE, X_URL } from "@/lib/links";
 import { Features } from "./Features";
 import { How } from "./How";
@@ -180,7 +182,7 @@ export function Landing() {
   const links = [
     ["#features", t("Features", "功能")],
     ["#how", t("How it works", "发射流程")],
-    ["/app/docs", t("Docs", "文档")],
+    ["/docs", t("Docs", "文档")],
   ];
 
   return (
@@ -203,21 +205,24 @@ export function Landing() {
       <canvas ref={cover} className="cover" aria-hidden="true" />
 
       <header className="nav" data-tone={bar}>
-        <button
-          type="button"
-          className="nav-brand"
-          aria-label={t("AURIO, back to top", "AURIO，回到顶部")}
-          onClick={() =>
-            scrollY < 80
-              ? replay.current()
-              : lenis.current
-                ? lenis.current.scrollTo(0, { duration: 1.4 })
-                : scrollTo(0, 0)
-          }
-        >
-          <Mark className="nav-mark" spin />
-          <Wordmark className="nav-word" />
-        </button>
+        <div className="nav-start">
+          <button
+            type="button"
+            className="nav-brand"
+            aria-label={t("AURIO, back to top", "AURIO，回到顶部")}
+            onClick={() =>
+              scrollY < 80
+                ? replay.current()
+                : lenis.current
+                  ? lenis.current.scrollTo(0, { duration: 1.4 })
+                  : scrollTo(0, 0)
+            }
+          >
+            <Mark className="nav-mark" spin />
+            <Wordmark className="nav-word" />
+          </button>
+          <NetBadge />
+        </div>
         <nav aria-label={t("Sections", "页面导航")}>
           {links.map(([h, l]) => (
             <a key={h} href={h}>
@@ -264,6 +269,17 @@ export function Landing() {
                 {t("See what's included", "查看全部功能")}
               </Btn>
             </div>
+            {!MAINNET && (
+              <p className="hero-net rise" style={{ "--i": 5 } as React.CSSProperties}>
+                {LAUNCHES_OPEN
+                  ? t("Testnet phase: not live on mainnet yet.", "测试网阶段：尚未在主网上线。")
+                  : t(
+                      "Testnet phase: not live on mainnet yet, and launches aren't open.",
+                      "测试网阶段：尚未在主网上线，发射尚未开放。",
+                    )}{" "}
+                <a href="/docs#status">{t("Status", "当前状态")}</a>
+              </p>
+            )}
           </div>
         </section>
 
@@ -287,13 +303,13 @@ export function Landing() {
             <p>
               {flapName(t)}
               {t(
-                ". Contracts are not yet audited. Tokens can lose all of their value.",
-                "。合约尚未审计。代币价值可能归零。",
+                ". Testnet phase: not live on mainnet yet. Contracts are not audited. Tokens can lose all of their value.",
+                "。测试网阶段：尚未在主网上线。合约尚未审计。代币价值可能归零。",
               )}
             </p>
             <div>
               <a href="/app">{t("App", "应用")}</a>
-              <a href="/app/docs">{t("Docs", "文档")}</a>
+              <a href="/docs">{t("Docs", "文档")}</a>
               <a href={X_URL} target="_blank" rel="noopener">
                 X
               </a>

@@ -1,4 +1,4 @@
-import { CREATOR, DEFAULT_MIX, HOLDERS, MAKER, type Mix, fitMix } from "@/components/FeeMixer";
+import { CREATOR, CREATOR_MAX, DEFAULT_MIX, HOLDERS, MAKER, type Mix, fitMix } from "@/components/FeeMixer";
 import { GRADUATE_BNB, H, K, R, SUPPLY, marketCap } from "./curve";
 import { stockOf } from "./pairs";
 
@@ -10,7 +10,7 @@ export type Setup = {
   /** share of the supply the creator buys in the first block */
   first: number;
   maker: { on: boolean; bnb: number; share: number; pace: number; boost: boolean };
-  floor: { on: boolean; open: boolean; levels: Level[] };
+  floor: { on: boolean; levels: Level[] };
   /** `sell` is the whole sell fee after graduation in percent, AURIO's part included */
   toll: { on: boolean; sell: number; days: number };
   /** the coin's fee in percent. AURIO's 0.25% is added on top. */
@@ -22,7 +22,7 @@ export type Setup = {
   stock: string;
   /** months the creator's own buy stays locked in Flap's Token Locker */
   badge: { on: boolean; months: number };
-  /** days of silence before holders can take over the fees */
+  /** days of silence before holders can take over the fees. In development: not in the contracts yet. */
   takeover: { on: boolean; days: number };
 };
 /** what reusing a ticker costs, by the age of the coin that has it (minutes) */
@@ -35,6 +35,8 @@ export const TAX_MAX = 10;
 export const FEE_MIN = 1;
 export const AURIO_FEE = 0.25;
 export const FEE_MAX = TAX_MAX - AURIO_FEE;
+/** the creator's part at its highest, as a share of every trade: 30% of a 9.75% fee is 2.925% */
+export const creatorMaxOfTrade = +((FEE_MAX * CREATOR_MAX) / 100).toFixed(3);
 export const TOLL_MIN = 1;
 /** how many days an Exit Toll can last */
 export const TOLL_DAYS = [7, 30, 90, 365] as const;
@@ -62,7 +64,6 @@ const base = (): Setup => ({
   maker: { on: true, bnb: 0, share: 0.4, pace: 1, boost: false },
   floor: {
     on: false,
-    open: true,
     levels: [
       { cap: 10, bnb: 0.3 },
       { cap: 18, bnb: 0.3 },
@@ -87,7 +88,6 @@ export function preset(p: Preset): Setup {
       ...s,
       maker: { on: true, bnb: 1, share: 0.5, pace: 2, boost: true },
       mix: [50, 30, 20],
-      takeover: { on: true, days: 14 },
     };
   if (p === "project")
     return {
@@ -137,11 +137,17 @@ export function withMaker(s: Setup, on: boolean): Setup {
   }
   return { ...s, mix, maker: { ...s.maker, on }, toll: { ...s.toll, on: on && s.toll.on } };
 }
-/** AURIO's 0.25% and Flap's 1% on the curve */
-export const PLATFORM_FEES = AURIO_FEE + 1;
+/**
+ * Flap's own fee on the curve, in percent. Flap sets it per factory and it isn't final yet (it is 0 on testnet), so this
+ * is an estimate, and the site says so wherever it is used.
+ */
+export const FLAP_FEE_GUESS = 1;
+/** AURIO's 0.25% and Flap's fee on the curve */
+export const PLATFORM_FEES = AURIO_FEE + FLAP_FEE_GUESS;
 /** what the creator pays at launch, in BNB. `tickerAge` is the age in minutes of the coin that has the ticker. */
 export function launchCost(s: Setup, tickerAge?: number) {
-  const firstBuy = firstBuyCost(s.first) * (1 + (s.fee + PLATFORM_FEES) / 100); // fees are added on top
+  // the fees come out of what is sent, like every trade through Flap's Portal
+  const firstBuy = firstBuyCost(s.first) / (1 - (s.fee + PLATFORM_FEES) / 100);
   const maker = s.maker.on ? s.maker.bnb : 0;
   const floor = floorTotal(s);
   const ticker = tickerAge === undefined ? 0 : copyFine(tickerAge);

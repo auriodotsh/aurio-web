@@ -69,6 +69,16 @@ html[data-flat] .close {
   opacity: 1;
   background: linear-gradient(var(--deep) 62%, transparent);
 }
+.nav-start {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: start;
+  min-width: 0;
+}
+.nav .net-badge {
+  color: inherit;
+}
 .nav-brand {
   display: inline-flex;
   align-items: center;
@@ -175,6 +185,19 @@ html[data-flat] .close {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: clamp(20px, 3.2svh, 34px);
+}
+.hero p.hero-net {
+  max-width: 40em;
+  text-wrap: pretty;
+  font-size: 14.5px;
+  line-height: 1.45;
+  margin-top: clamp(14px, 2svh, 20px);
+  color: #6d2a3a;
+}
+.hero-net a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .rise {
   transition:
@@ -300,6 +323,15 @@ html[data-intro="play"] .nav > * {
 @media (max-width: 560px) {
   .nav-word {
     display: none;
+  }
+  .nav-start {
+    gap: 6px;
+  }
+  .nav-end {
+    gap: 8px;
+  }
+  .nav .lang button {
+    width: 40px;
   }
   .hero-cta .btn {
     flex: 1 1 100%;
@@ -655,10 +687,19 @@ html[data-intro="play"] .nav > * {
   font-weight: 600;
   color: var(--ink-2);
 }
-.fv-ten .art-img {
-  width: clamp(50px, 6vw, 92px) !important;
-  height: auto !important;
+.fv-slot {
+  display: grid;
+  place-items: center;
+  width: clamp(50px, 6vw, 92px);
   aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px dashed color-mix(in srgb, currentColor 45%, transparent);
+  font-size: clamp(16px, 1.6vw, 22px);
+}
+.fv-ten-note {
+  margin-top: 26px;
+  font-size: 14.5px;
+  color: var(--ink-2);
 }
 .fx-panel .mixer-bar {
   height: 80px;

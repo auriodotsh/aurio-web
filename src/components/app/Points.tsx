@@ -24,22 +24,22 @@ export function Points() {
     [
       t("Callers", "推广者"),
       t(
-        "Share your link to a coin. Trades made through it earn you points.",
-        "分享你的代币链接，通过该链接完成的交易会为你计积分。",
+        "Share your link to a coin. A buy made through it gives you a quarter of the points the buyer earned.",
+        "分享你的代币链接。通过该链接完成的买入，你可获得买家所得积分的四分之一。",
       ),
     ],
     [
       t("What doesn't count", "不计积分的交易"),
       t(
-        "Creators trading their own coin, coins sold back within 10 minutes, and wallets passing coins to each other to sell.",
-        "创建者交易自己的代币、10 分钟内买入又卖出，以及钱包之间互转代币后卖出。",
+        "Creators trading their own coin, coins sold, bought back or sent away within 10 minutes, selling coins the wallet didn't buy, and two wallets passing the same trade back and forth.",
+        "创建者交易自己的代币；10 分钟内卖出、买回或转出的代币；卖出并非由该钱包买入的代币；以及两个钱包之间反复对倒。",
       ),
     ],
     [
-      t("Open to check", "公开可查"),
+      t("Discretionary", "由团队决定"),
       t(
-        "Points are run at the AURIO team's discretion. Each season's full list is published a day before claims open.",
-        "积分由 AURIO 团队自行决定。每个赛季的完整名单会在开放领取前一天公布。",
+        "Points are run at the AURIO team's discretion: the team decides each season's list. Each full list is published a day before claims open, so anyone can check it. Points may turn out to be worth nothing.",
+        "积分由 AURIO 团队自行决定，每个赛季的名单由团队确定。完整名单会在开放领取前一天公布，任何人都可以核对。积分最终可能没有任何价值。",
       ),
     ],
   ];
@@ -55,8 +55,8 @@ export function Points() {
           <h1>{t("Points", "积分")}</h1>
           <p>
             {t(
-              "AURIO's own program. Earned by trading, by bringing trades through your link and by launching coins that last. They convert to $AURIO.",
-              "AURIO 自有的计划。通过交易、通过你的链接带来交易，以及发射有生命力的代币获得，可兑换为 $AURIO。",
+              "AURIO's own program, run at the team's discretion. Earned by trading, by bringing trades through your link and by launching coins that last. They convert to $AURIO.",
+              "AURIO 自有的计划，由团队自行决定。通过交易、通过你的链接带来交易，以及发射有生命力的代币获得，可兑换为 $AURIO。",
             )}
           </p>
         </div>

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useLang } from "@/lib/i18n";
 import { Empty } from "./bits";
 
@@ -16,8 +17,8 @@ export function BurnWallet() {
           <h1>{t("Burn Wallet", "销毁钱包")}</h1>
           <p>
             {t(
-              "A public contract that buys back and burns the ten busiest AURIO coins each week.",
-              "公开合约，每周买入并销毁最活跃的十个 AURIO 代币。",
+              "A public contract that buys back and burns AURIO coins. Each week's pot goes to the ten coins that paid the most into it.",
+              "公开合约，回购并销毁 AURIO 代币。每周资金池分给本周注入最多的十个代币。",
             )}
           </p>
         </div>
@@ -37,8 +38,8 @@ export function BurnWallet() {
               <b>{t("Funding", "资金来源")}</b>
               <p>
                 {t(
-                  "5% of the BNB added to each Maker is sent here. Balances are kept per coin.",
-                  "存入各 Maker 的 BNB 有 5% 转入此处，每个代币单独记账。",
+                  "5% of the BNB added to each Maker goes into the weekly pot. When the week is over, anyone can split it over the ten coins that paid the most in, by how much each paid. The contract ranks them; nobody picks the coins.",
+                  "存入各 Maker 的 BNB 有 5% 进入每周资金池。一周结束后，任何人都可以按注入金额比例，将资金池分给注入最多的十个代币。排名由合约完成，没有任何人挑选代币。",
                 )}
               </p>
             </li>
@@ -64,17 +65,20 @@ export function BurnWallet() {
               <b>{t("Failed coins", "失败代币")}</b>
               <p>
                 {t(
-                  "A failed coin's fees for Maker and AURIO, and its Maker's BNB, go to $AURIO buybacks. Of the $AURIO bought with AURIO's 0.25%, half is burned and half goes to Points. Everything else bought is burned.",
-                  "失败代币归 Maker 和 AURIO 的手续费，以及其 Maker 中的 BNB，将用于回购 $AURIO。用 AURIO 0.25% 买入的 $AURIO 一半销毁、一半归入积分，其余买入的全部销毁。",
+                  "A failed coin's fees for Maker and AURIO, and its Maker's BNB, go to $AURIO buybacks. Of the $AURIO bought with AURIO's 0.25%, half is burned and half goes to Points. Everything else bought is burned. A coin paired with another token sends the same money to that pair's next weekly burn instead.",
+                  "失败代币归 Maker 和 AURIO 的手续费，以及其 Maker 中的 BNB，将用于回购 $AURIO。用 AURIO 0.25% 买入的 $AURIO 一半销毁、一半归入积分，其余买入的全部销毁。与其他资产配对的代币，这部分资金转入该配对资产的下一次每周销毁。",
                 )}
               </p>
             </li>
           </ol>
           <p>
             {t(
-              "Fees from $AURIO are only used to buy and burn $AURIO.",
-              "$AURIO 产生的手续费仅用于买入并销毁 $AURIO。",
-            )}
+              "The contract has no withdraw: its money can only buy coins.",
+              "该合约没有提取功能：其中的资金只能用于买入代币。",
+            )}{" "}
+            <Link href="/app/docs#burn" className="more">
+              {t("All the rules", "查看完整规则")}
+            </Link>
           </p>
         </section>
       </div>

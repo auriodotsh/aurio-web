@@ -116,8 +116,8 @@ export function MakerOption({ setup, update, ...panel }: OptionProps) {
       </div>
       <p className="hint">
         {t(
-          "AURIO's keeper decides when Maker trades. The contracts decide how much and at what price, and nobody can withdraw its BNB. It is not refundable, and 5% goes to the weekly burn. If the coin fails, Maker's BNB goes to $AURIO buybacks.",
-          "Maker 何时交易由 AURIO 的 keeper 决定，交易数量和价格由合约决定，任何人都无法提取其中的 BNB。资金不予退还，其中 5% 用于每周销毁。如果代币未能毕业，Maker 中的 BNB 将用于回购 $AURIO。",
+          "Maker is run by the AURIO team: its keeper decides when Maker trades. The contracts decide how much and at what price, and nobody can withdraw its BNB. It is not refundable, and 5% goes to the weekly burn. If the coin fails, Maker's BNB goes to $AURIO buybacks (for a coin with another pair, to that pair's weekly burn).",
+          "Maker 由 AURIO 团队运行：何时交易由其 keeper 决定，交易数量和价格由合约决定，任何人都无法提取其中的 BNB。资金不予退还，其中 5% 用于每周销毁。如果代币未能毕业，Maker 中的 BNB 将用于回购 $AURIO（其他配对资产的代币则转入该配对资产的每周销毁）。",
         )}
       </p>
     </Option>

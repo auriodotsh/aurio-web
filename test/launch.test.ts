@@ -21,6 +21,7 @@ import {
   TOLL_MIN,
   buyTax,
   copyFine,
+  creatorMaxOfTrade,
   creatorsValid,
   firstBuyCost,
   fit,
@@ -34,6 +35,7 @@ import {
   withMaker,
   pairName,
 } from "@/lib/launch";
+import { LAUNCHES_OPEN, MAINNET } from "@/lib/launch-status";
 import { STOCKS, STOCK_BLOCKED } from "@/lib/pairs";
 
 const setups = [...PRESETS.map(preset), ...EXTRAS.map(withExtra)];
@@ -114,6 +116,12 @@ describe("the fee split", () => {
     expect(mixValid([100, 0, 0])).toBe(true);
   });
 
+  it("gives the creator 2.925% of every trade at most, at the highest fee", () => {
+    expect(FEE_MAX).toBe(9.75);
+    expect(CREATOR_MAX).toBe(30);
+    expect(creatorMaxOfTrade).toBe(2.925);
+  });
+
   it("moves what a part gives up to Maker first, and never past the limits", () => {
     expect(setShare([50, 25, 25], CREATOR, 45)).toEqual([45, 25, 30]);
     expect(setShare([50, 25, 25], HOLDERS, 15)).toEqual([60, 15, 25]);
@@ -171,12 +179,25 @@ describe("switching Maker", () => {
   });
 });
 
+describe("status", () => {
+  it("says launches are closed while AURIO isn't on mainnet", () => {
+    expect(MAINNET).toBe(false);
+    expect(LAUNCHES_OPEN).toBe(false);
+  });
+});
+
 describe("launch cost", () => {
   it("adds up what is switched on", () => {
     const s = preset("project");
     const cost = launchCost(s, 60);
     expect(cost.ticker).toBe(0.2);
     expect(cost.total).toBeCloseTo(cost.firstBuy + cost.maker + cost.floor + cost.ticker, 12);
+  });
+
+  it("adds the fees taken from the first buy, as the curve charges them", () => {
+    const s = { ...preset("bare"), first: 1 };
+    const cost = launchCost(s);
+    expect(cost.firstBuy).toBeGreaterThan(firstBuyCost(1));
   });
 
   it("is zero when nothing is bought or funded", () => {

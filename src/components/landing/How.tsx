@@ -16,7 +16,10 @@ export function How() {
     ],
     [
       t("First block", "首个区块"),
-      t("You can make the first buy, up to 2% of the supply.", "你可以完成首笔买入，最多为总量的 2%。"),
+      t(
+        "Only you can buy, up to 2% of the supply. After that, 2% per wallet until graduation.",
+        "仅你可以买入，最多为总量的 2%。此后直到毕业，每个钱包最多 2%。",
+      ),
     ],
     [
       t("On the curve", "内盘交易"),
@@ -41,15 +44,15 @@ export function How() {
     [
       t("Coin fee", "代币手续费"),
       t(
-        "1% to 9.75%, set at launch and fixed. Split between Maker, holders and the creator, who gets 30% at most.",
-        "1% 至 9.75%，发射时设定，不可更改。在 Maker、持币者和创建者之间分配，创建者最多 30%。",
+        "1% to 9.75%, set at launch and fixed. Split between Maker, holders and the creator, who gets 30% of it at most: 2.925% of every trade at the highest fee.",
+        "1% 至 9.75%，发射时设定，不可更改。在 Maker、持币者和创建者之间分配，创建者最多获得其中 30%，在最高费率下相当于每笔交易的 2.925%。",
       ),
     ],
     [
       t("Platform fees", "平台手续费"),
       t(
-        "AURIO 0.25% on top of the coin fee, returned to coins that graduate. Flap about 1% on the curve.",
-        "AURIO 在代币手续费之外另收 0.25%，返还给毕业的代币。Flap 内盘约 1%。",
+        "AURIO 0.25% on top of the coin fee, returned to coins that graduate. Flap also takes its own fee on the curve, about 1%, set by Flap and not final yet.",
+        "AURIO 在代币手续费之外另收 0.25%，返还给毕业的代币。Flap 在内盘另收自己的手续费，约 1%，由 Flap 设定，尚未最终确定。",
       ),
     ],
     [
@@ -62,8 +65,8 @@ export function How() {
     [
       t("Time limit", "时限"),
       t(
-        "30 days to graduate. After that buying closes and holders can still sell. The coin's fees for Maker and AURIO, and its Maker's BNB, go to $AURIO buybacks.",
-        "30 天内毕业。逾期后停止买入，持币者仍可卖出。该代币归 Maker 和 AURIO 的手续费，以及其 Maker 中的 BNB，将用于回购 $AURIO。",
+        "30 days to graduate. After that buying closes and holders can still sell. The creator and holders keep their parts of the fees. The rest, and its Maker's BNB, go to $AURIO buybacks; for a coin with another pair, to that pair's weekly burn.",
+        "30 天内毕业。逾期后停止买入，持币者仍可卖出。创建者和持币者照常获得各自的手续费份额。其余部分及其 Maker 中的 BNB 用于回购 $AURIO；其他配对资产的代币则转入该配对资产的每周销毁。",
       ),
     ],
     [
@@ -106,7 +109,7 @@ export function How() {
               </div>
             ))}
           </dl>
-          <Btn href="/app/docs" kind="ghost">
+          <Btn href="/docs" kind="ghost">
             {t("Read the docs", "查看文档")}
           </Btn>
         </div>
