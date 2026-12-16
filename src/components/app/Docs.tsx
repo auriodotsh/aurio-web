@@ -271,8 +271,8 @@ export function Docs() {
           "所有回购与销毁都由一个公开合约执行。它没有提取功能：其中的资金只能用于买入代币，买入的代币在同一笔交易中转入销毁地址。",
         ),
         t(
-          "Each pair has a weekly pot, filled with 5% of what goes into its coins' Makers. When a week is over, anyone can split the pot over the ten coins whose Makers put the most into it that week, each in proportion to what it put in. The contract keeps that ranking itself; nobody picks the coins. A coin that failed since is left out.",
-          "每种配对资产各有一个每周资金池，来源是存入其代币 Maker 资金的 5%。一周结束后，任何人都可以把资金池分给本周注入最多的十个代币，按各自注入金额的比例分配。排名由合约自行记录，没有任何人挑选代币。期间失败的代币不参与分配。",
+          "Each pair has a weekly pot, filled with 5% of what goes into its coins' Makers. When a week is over, anyone can split the pot over the ten coins whose Makers put the most into it that week, each in proportion to what it put in. The contract keeps that ranking itself; nobody picks the coins. A coin that failed since is left out, and a failed coin gets no place in the ten. No coin gets more than ten times what it put in; the rest waits for the coming weeks.",
+          "每种配对资产各有一个每周资金池，来源是存入其代币 Maker 资金的 5%。一周结束后，任何人都可以把资金池分给本周注入最多的十个代币，按各自注入金额的比例分配。排名由合约自行记录，没有任何人挑选代币。期间失败的代币不参与分配，失败的代币也不会进入前十。每个代币分得的金额最多为其注入金额的十倍，其余部分留到之后几周。",
         ),
         t(
           "Each coin's part buys that coin back and burns it: at most 0.25 BNB a buy, 30 seconds apart, 1 BNB in any hour and 10 BNB in any day, per coin. AURIO's keeper runs the buys. If it is silent for 24 hours, anyone can, for coins that have graduated.",
