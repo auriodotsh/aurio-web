@@ -33,13 +33,15 @@ export function PublicFrame({ children }: { children: React.ReactNode }) {
         <p>
           {flapName(t)}
           {t(
-            ". Testnet phase. Contracts are not audited. Tokens can lose all of their value.",
+            ". Testnet phase. Contracts are not audited yet. Tokens can lose all of their value.",
             "。测试网阶段。合约尚未审计。代币价值可能归零。",
           )}
         </p>
         <nav aria-label={t("More", "更多")}>
           <Link href="/">{t("Home", "首页")}</Link>
           <Link href="/app">{t("App", "应用")}</Link>
+          <Link href="/docs">{t("Docs", "文档")}</Link>
+          <Link href="/risk">{t("Risks", "风险")}</Link>
           <a href={X_URL} target="_blank" rel="noopener">
             X
           </a>

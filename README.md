@@ -1,6 +1,6 @@
 # AURIO
 
-The fair, all-in-one launchpad on BNB Chain, built on [Flap](https://flap.sh). [aurio.sh](https://aurio.sh) · [Docs](https://aurio.sh/docs) · [@Auriodotsh](https://x.com/Auriodotsh)
+The fair, all-in-one launchpad on BNB Chain, built on [Flap](https://flap.sh). [aurio.sh](https://aurio.sh) · [Docs](https://aurio.sh/docs) · [Risks](https://aurio.sh/risk) · [@Auriodotsh](https://x.com/Auriodotsh)
 
 ![The AURIO landing page](.github/landing.jpg)
 
@@ -9,7 +9,7 @@ This repository is the website and app, in English and Chinese.
 ## Status
 
 - **Testnet phase.** AURIO's contracts run on BNB Testnet only. Launches open once Flap's Internal Market goes live on BNB Chain. Until then this site doesn't launch or trade on any chain.
-- **Not audited.** The contracts have not been audited. They are not part of this repository.
+- **Not audited yet.** The contracts are in review with Flap's team and have not been audited. They are not part of this repository.
 - AURIO is a separate project from Flap.
 
 ## What a launch includes
@@ -38,7 +38,7 @@ AURIO Points are AURIO's own program. Points are discretionary: the AURIO team d
 
 AURIO's contracts can't be upgraded. A coin keeps the rules it launched with. Tokens can lose all of their value.
 
-The full rules, fees and risks are in the [docs](https://aurio.sh/docs).
+The full rules and fees are in the [docs](https://aurio.sh/docs), and the risks in plain words at [aurio.sh/risk](https://aurio.sh/risk).
 
 ## Development
 
@@ -61,6 +61,7 @@ pnpm dev
 src/app                  routes, styles, metadata
 src/components/landing   landing page
 src/components/app       app pages and the docs (Docs.tsx, shown at /docs and /app/docs)
+src/components/Risk.tsx  the risks page at /risk
 src/lib/launch-status.ts testnet and launch switches
 src/lib/launch.ts        launch settings, limits and costs
 src/lib/curve.ts         bonding curve

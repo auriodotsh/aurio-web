@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { CREATOR_MAX } from "@/components/FeeMixer";
 import { GRADUATE_BNB } from "@/lib/curve";
 import { flapName, flapWhy } from "@/lib/flap";
@@ -6,7 +7,13 @@ import { useLang } from "@/lib/i18n";
 import { AURIO_FEE, FEE_MAX, FEE_MIN, TAX_MAX, creatorMaxOfTrade } from "@/lib/launch";
 
 type Body = (string | [string, string][])[];
-type Part = { id: string; title: string; body: Body; faq?: [string, string][] };
+type Part = {
+  id: string;
+  title: string;
+  body: Body;
+  faq?: [string, string][];
+  more?: [href: string, label: string];
+};
 
 /**
  * Everything a trader or creator needs to know, in one place. aurio.sh/docs and the app's Docs tab both show this.
@@ -25,8 +32,8 @@ export function Docs() {
           "AURIO 目前处于测试网阶段，合约仅部署在 BNB 测试网。合约基于 Flap 的 Internal Market 构建，而后者尚未在 BNB Chain 上线，待其上线后才会开放发射。在此之前，本网站不在任何链上发射或交易代币：发射页面可以查看所有设置，点击“发射”不会发送任何交易。",
         ),
         t(
-          "The contracts have not been audited. The numbers here are those of the contracts on testnet today and can still change before mainnet. Once a coin launches, it keeps the rules it launched with.",
-          "合约尚未经过审计。本页数字取自目前测试网上的合约，主网上线前仍可能调整。代币一经发射，始终沿用发射时的规则。",
+          "The contracts are in review with Flap's team and have not been audited yet. The numbers here are those of the contracts on testnet today and can still change before mainnet. Once a coin launches, it keeps the rules it launched with.",
+          "合约正在由 Flap 团队审查，尚未经过审计。本页数字取自目前测试网上的合约，主网上线前仍可能调整。代币一经发射，始终沿用发射时的规则。",
         ),
       ],
     },
@@ -146,8 +153,8 @@ export function Docs() {
           [
             t("At launch", "开盘时"),
             t(
-              "Buys the start in at least 150 small buys, one every 3, 6 or 12 seconds, at the creator's pace. The creator picks how much of Maker's money is for this; the rest waits for sells.",
-              "按创建者选择的节奏，每 3、6 或 12 秒买入一次，开盘阶段至少分 150 笔小额买入。用于开盘的资金比例由创建者选择，其余留作承接卖出的储备。",
+              "Buys the start in small buys, one every 3, 6 or 12 seconds, at the creator's pace: at least 150 of them, or fewer when that money is under 0.3 BNB, because no buy is smaller than 0.002 BNB. The creator picks how much of Maker's money is for this; the rest waits for sells.",
+              "按创建者选择的节奏，每 3、6 或 12 秒小额买入一次，开盘阶段至少分 150 笔；由于单笔买入不少于 0.002 BNB，开盘资金少于 0.3 BNB 时笔数会更少。用于开盘的资金比例由创建者选择，其余留作承接卖出的储备。",
             ),
           ],
           [
@@ -437,7 +444,7 @@ export function Docs() {
       title: t("Risk", "风险"),
       body: [
         t(
-          "The contracts are not audited and run on testnet only. Maker and Floor hold user money and open only after a separate review, which may be later than the first launches.",
+          "The contracts are not audited yet and run on testnet only. Maker and Floor hold user money and open only after a separate review, which may be later than the first launches.",
           "合约尚未经过审计，目前仅在测试网运行。Maker 和托底会持有用户资金，需完成单独审查后才会开放，可能晚于首批代币发射。",
         ),
         t(
@@ -449,6 +456,7 @@ export function Docs() {
           "大多数新代币最终会损失大部分甚至全部价值。积分由团队自行决定，可能没有任何价值。请仅使用你能承受损失的资金。本站内容不构成投资建议。",
         ),
       ],
+      more: ["/risk", t("All the risks on one page", "查看完整风险提示")],
     },
     {
       id: "faq",
@@ -465,8 +473,8 @@ export function Docs() {
         [
           t("Are the contracts audited?", "合约经过审计了吗？"),
           t(
-            "No. They have not been audited. Don't treat them as safe because they are public.",
-            "没有，合约尚未经过审计。请勿因为合约公开就认为它们是安全的。",
+            "Not yet. They are in review with Flap's team and have not been audited. Don't treat them as safe because they are public.",
+            "还没有。合约正在由 Flap 团队审查，尚未经过审计。请勿因为合约公开就认为它们是安全的。",
           ),
         ],
         [
@@ -562,6 +570,11 @@ export function Docs() {
                   ))}
                 </dl>
               ),
+            )}
+            {p.more && (
+              <p>
+                <Link href={p.more[0]}>{p.more[1]}</Link>
+              </p>
             )}
             {p.faq && (
               <div className="faq">

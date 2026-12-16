@@ -39,3 +39,9 @@ export const DOCS_META = pageMeta(
   "Docs",
   "How AURIO works, in plain words: the fair start, fees and the creator's cap, Maker, Floor, the Burn Wallet, Points, graduation, failed coins, pairs, safety and risks. With an FAQ.",
 );
+
+export const RISK_META = pageMeta(
+  "/risk",
+  "Risks",
+  "What can go wrong with AURIO, in plain words: testnet software, contracts not audited yet, coins that go to zero, Maker, Points, fees, stock pairs and your own wallet.",
+);

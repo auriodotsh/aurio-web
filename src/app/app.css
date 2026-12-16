@@ -853,6 +853,27 @@
 .docs details p {
   margin: -2px 0 16px;
 }
+.docs .docs-lead {
+  margin-top: 14px;
+  font-size: 19px;
+  color: var(--ink-2);
+}
+.docs-date {
+  font-size: 15px;
+  white-space: nowrap;
+}
+.docs .docs-more {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.docs-more a,
+.docs p a {
+  color: var(--wine);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 /* aurio.sh/docs: the docs without the app around them */
 .pub {

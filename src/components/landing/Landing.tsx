@@ -303,13 +303,14 @@ export function Landing() {
             <p>
               {flapName(t)}
               {t(
-                ". Testnet phase: not live on mainnet yet. Contracts are not audited. Tokens can lose all of their value.",
+                ". Testnet phase: not live on mainnet yet. Contracts are not audited yet. Tokens can lose all of their value.",
                 "。测试网阶段：尚未在主网上线。合约尚未审计。代币价值可能归零。",
               )}
             </p>
             <div>
               <a href="/app">{t("App", "应用")}</a>
               <a href="/docs">{t("Docs", "文档")}</a>
+              <a href="/risk">{t("Risks", "风险")}</a>
               <a href={X_URL} target="_blank" rel="noopener">
                 X
               </a>
