@@ -20,7 +20,7 @@ export function Risk() {
       body: [
         t(
           "AURIO is experimental software in its testnet phase. Its contracts run on BNB Testnet only, and this site doesn't launch or trade on any chain today. The numbers here are those of the testnet contracts and can still change before mainnet.",
-          "AURIO 是处于测试网阶段的实验性软件。合约目前仅部署在 BNB 测试网，本网站目前不在任何链上发射或交易代币。本页数字取自测试网上的合约，主网上线前仍可能调整。",
+          "AURIO 是一款处于测试网阶段的实验性软件。合约只在 BNB 测试网上运行，本网站目前不会在任何链上发射或交易代币。本页数字以测试网上的合约为准，主网上线前仍可能调整。",
         ),
       ],
     },
@@ -30,7 +30,7 @@ export function Risk() {
       body: [
         t(
           "The contracts are in review with Flap's team and have not been audited yet. Being public doesn't make them safe. A bug could lose money. The contracts can't be upgraded, so a fix means a new factory, and coins made before keep their rules.",
-          "合约正在由 Flap 团队审查，尚未经过审计。合约公开并不代表安全，任何漏洞都可能造成资金损失。合约不可升级，修复问题需要部署新的工厂合约，此前发射的代币保持原有规则。",
+          "合约正在由 Flap 团队审查，尚未经过审计。合约公开并不代表安全，一个漏洞就可能造成资金损失。合约不可升级，因此修复问题需要部署新的工厂合约，此前发射的代币沿用原有规则。",
         ),
       ],
     },
@@ -40,7 +40,7 @@ export function Risk() {
       body: [
         t(
           "AURIO is built on Flap. Coins trade through Flap's Portal and Internal Market, Flap's Guardian can pause AURIO's contracts, and coins that graduate trade on PancakeSwap. AURIO doesn't control any of these. Flap can update its own contracts, and a fault or change in any of them can affect AURIO coins. BNB Chain itself can be slow or congested.",
-          "AURIO 基于 Flap 构建。代币通过 Flap 的 Portal 和 Internal Market 交易，Flap 的 Guardian 可以暂停 AURIO 的合约，毕业后的代币在 PancakeSwap 上交易。这些都不受 AURIO 控制。Flap 可以更新自己的合约，其中任何一个出现故障或变更，都可能影响 AURIO 上的代币。BNB Chain 本身也可能出现缓慢或拥堵。",
+          "AURIO 基于 Flap 构建。代币通过 Flap 的 Portal 和 Internal Market 交易，Flap 的 Guardian 可以暂停 AURIO 的合约，毕业后的代币在 PancakeSwap 上交易。这些都不受 AURIO 控制。Flap 可以更新自己的合约，其中任何一个出现故障或变更，都可能影响 AURIO 上的代币。BNB Chain 本身也可能变慢或拥堵。",
         ),
       ],
     },
@@ -70,11 +70,11 @@ export function Risk() {
       body: [
         t(
           "Maker is a team-run market maker. AURIO's keeper decides when it trades, inside limits the contracts set. It can soften a fall, not stop one. Its launch buys can be seen coming, so others can trade around them. BNB put into Maker can't be taken back, and 5% of it goes to the weekly burn pot.",
-          "Maker 是由团队运行的做市商，何时交易由 AURIO 的 keeper 在合约设定的限制内决定。它可以减缓下跌，但无法阻止下跌。开盘买入是公开可见的，其他人可以借此交易。存入 Maker 的 BNB 无法取回，其中 5% 进入每周销毁资金池。",
+          "Maker 是由团队运行的做市商，何时交易由 AURIO 的 keeper 在合约设定的限制内决定。它可以减缓下跌，但无法阻止下跌。它的开盘买入可以被提前预判，其他人可以针对这些买入进行交易。存入 Maker 的 BNB 无法取回，其中 5% 进入每周销毁资金池。",
         ),
         t(
           "On the curve, Maker's buys are checked only against the price at the start of the block. If the keeper's key were stolen, it could make Maker buy into a pump until the owner or Flap's Guardian pauses.",
-          "内盘阶段，Maker 的买入只对照区块开始时的价格进行检查。如果 keeper 的密钥被盗，攻击者可能让 Maker 在拉盘时跟进买入，直到所有者或 Flap 的 Guardian 暂停。",
+          "内盘阶段，Maker 的买入只对照区块开始时的价格进行检查。如果 keeper 的密钥被盗，攻击者可能让 Maker 在拉盘时跟着买入，直到所有者或 Flap 的 Guardian 暂停合约。",
         ),
       ],
     },
@@ -84,7 +84,7 @@ export function Risk() {
       body: [
         t(
           "Points are discretionary: the AURIO team decides each season's list. They are paid only in $AURIO bought with AURIO's own fee from failed coins, and $AURIO doesn't exist yet. Points may never have any value.",
-          "积分由团队自行决定，每个赛季的名单由 AURIO 团队确定。积分只以 AURIO 从失败代币收取的手续费买入的 $AURIO 发放，而 $AURIO 尚未发行。积分可能永远没有任何价值。",
+          "积分由团队自行决定，每个赛季的名单由 AURIO 团队确定。积分只以 $AURIO 发放，这些 $AURIO 只用 AURIO 自己从失败代币收取的手续费买入，而 $AURIO 尚未发行。积分可能永远没有任何价值。",
         ),
       ],
     },
@@ -94,7 +94,7 @@ export function Risk() {
       body: [
         t(
           `A coin that doesn't reach ${GRADUATE_BNB} BNB within 30 days fails. Buying closes; holders can still sell back to the curve. The coin's AURIO fee and its Maker's BNB then go to $AURIO buybacks (for a coin with another pair, to that pair's weekly burn). They don't go back to the creator or to holders.`,
-          `30 天内未达到 ${GRADUATE_BNB} BNB 的代币即为失败。买入关闭，持币者仍可卖回内盘。该代币的 AURIO 手续费和其 Maker 中的 BNB 随后用于回购 $AURIO（其他配对资产的代币则转入该配对资产的每周销毁），不会退还给创建者或持币者。`,
+          `30 天内未达到 ${GRADUATE_BNB} BNB 的代币即为失败。买入关闭，持币者仍可卖回内盘。随后，该代币的 AURIO 手续费和其 Maker 中的 BNB 用于回购 $AURIO（其他配对资产的代币则转入该配对资产的每周销毁），不会退还给创建者或持币者。`,
         ),
       ],
     },
@@ -104,7 +104,7 @@ export function Risk() {
       body: [
         t(
           "Until graduation a wallet can buy at most 2% of the supply. The limit is per wallet, so someone with several wallets can get around it. It doesn't stop bundles or snipers.",
-          "毕业前，每个钱包最多买入总量的 2%。该上限按钱包计算，拥有多个钱包的人可以绕过，因此无法阻止捆绑买入或狙击。",
+          "毕业前，每个钱包最多买入总量的 2%。该上限按钱包计算，拥有多个钱包的人可以绕过。它无法阻止捆绑买入或狙击。",
         ),
       ],
     },
@@ -114,7 +114,7 @@ export function Risk() {
       body: [
         t(
           `A creator can take up to ${CREATOR_MAX}% of the coin fee, paid to wallets they choose. At the highest coin fee, ${FEE_MAX}%, that is ${creatorMaxOfTrade}% of every trade. The split is fixed at launch and public on-chain. Check it before you buy.`,
-          `创建者最多可获得代币手续费的 ${CREATOR_MAX}%，支付到其指定的钱包。在最高代币手续费 ${FEE_MAX}% 下，相当于每笔交易的 ${creatorMaxOfTrade}%。分配比例在发射时固定，并公开在链上。买入前请先查看。`,
+          `创建者最多可获得代币手续费的 ${CREATOR_MAX}%，支付到其指定的钱包。在最高代币手续费 ${FEE_MAX}% 下，相当于每笔交易的 ${creatorMaxOfTrade}%。分配比例在发射时固定，并在链上公开。买入前请先查看。`,
         ),
       ],
     },
@@ -134,7 +134,7 @@ export function Risk() {
       body: [
         t(
           `A ticker belongs to its first coin. Using it again costs ${day} BNB while that coin is under a day old and ${week} BNB until it is a week old. A fine used by a launch isn't refunded (one paid but not used can be taken back), and the new coin is marked as a copy. After a week a ticker is free to reuse, so check a coin's contract address, not only its ticker.`,
-          `代币符号归首个使用它的代币所有。原代币上线不足一天时，重复使用需支付 ${day} BNB；一周内为 ${week} BNB。已用于发射的罚金不予退还（已支付但未使用的可以取回），新代币会被标记为仿盘。一周后符号可以免费重复使用，因此请核对代币的合约地址，而不只是符号。`,
+          `代币符号归首个使用它的代币所有。原代币上线不足一天时，重复使用该符号需支付 ${day} BNB；上线满一天、不足一周时为 ${week} BNB。已用于发射的仿盘费不予退还（已支付但未使用的可以取回），新代币会被标记为仿盘。一周后，代币符号可以免费重复使用，因此请核对代币的合约地址，而不只看代币符号。`,
         ),
       ],
     },
@@ -144,7 +144,7 @@ export function Risk() {
       body: [
         t(
           "Stock pairs are in development. Tokenized stocks are issued by third parties, not by AURIO or Flap, under their own terms. Their issuer can freeze addresses, including AURIO's contracts. They are not available to US persons. The site closes stock pairs to visitors it sees in the US, but that check is easy to get around and doesn't change the rule.",
-          "股票交易对正在开发中。代币化股票由第三方按其自身条款发行，并非由 AURIO 或 Flap 发行。发行方可以冻结地址，包括 AURIO 的合约。代币化股票不面向美国人士。本网站会对识别为美国的访问者关闭股票交易对，但这一检查很容易绕过，也不改变上述规定。",
+          "股票交易对正在开发中。代币化股票由第三方按其自身条款发行，并非由 AURIO 或 Flap 发行。发行方可以冻结地址，包括 AURIO 的合约。代币化股票不面向美国人士。本网站会对识别为位于美国的访问者关闭股票交易对，但这一检查很容易绕过，也不会改变上述规定。",
         ),
       ],
     },
@@ -154,7 +154,7 @@ export function Risk() {
       body: [
         t(
           `AURIO has no token yet. Anything called $AURIO today is not ours. Check aurio.sh and @${X_HANDLE} on X before you trust any address.`,
-          `AURIO 目前没有发行代币。现在任何名为 $AURIO 的代币都与我们无关。在信任任何地址之前，请先在 aurio.sh 和 X 上的 @${X_HANDLE} 核实。`,
+          `AURIO 目前没有发行代币。现在任何名为 $AURIO 的代币都不是我们的。在信任任何地址之前，请先通过 aurio.sh 和 X 上的 @${X_HANDLE} 核实。`,
         ),
       ],
     },
@@ -164,7 +164,7 @@ export function Risk() {
       body: [
         t(
           "You are responsible for your own wallet, keys and seed phrase. AURIO will never ask for them. Connecting a wallet to this site only reads your address and balance and never needs a signature. Check every transaction in your wallet before you sign it.",
-          "你需要自行负责自己的钱包、私钥和助记词。AURIO 绝不会向你索取这些信息。在本网站连接钱包只会读取你的地址和余额，无需任何签名。签名前，请在钱包中仔细核对每一笔交易。",
+          "你的钱包、私钥和助记词由你自己负责。AURIO 绝不会向你索取这些信息。在本网站连接钱包只会读取你的地址和余额，从不需要签名。签名前，请在钱包中仔细核对每一笔交易。",
         ),
       ],
     },
@@ -193,7 +193,7 @@ export function Risk() {
         <p className="docs-lead">
           {t(
             "What can go wrong, in plain words. Read it before you launch or trade.",
-            "用简单的话说明可能出现的风险。发射或交易前请先阅读。",
+            "可能出什么问题，这里用直白的话说清楚。发射或交易前请先阅读。",
           )}{" "}
           <span className="docs-date">{t("Updated 16 December 2026.", "更新于 2026 年 12 月 16 日。")}</span>
         </p>

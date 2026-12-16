@@ -29,7 +29,7 @@ export function Features() {
   const list: Feature[] = [
     {
       key: "fair",
-      name: t("Fair launch", "公平发射"),
+      name: t("Fair launch", "公平起步"),
       note: t("Every coin", "所有代币"),
       title: t("The same start for everyone", "所有人起点相同"),
       text: t(
@@ -49,7 +49,7 @@ export function Features() {
       title: t("Choose who earns from every trade", "决定每笔交易的收益归谁"),
       text: t(
         "Set a coin fee from 1% to 9.75% and split it between Maker, holders and yourself. You can take up to 30% of it, at most 2.925% of every trade, paid to up to ten wallets. Holders claim their part as BNB. AURIO's 0.25% is on top.",
-        "代币手续费可设为 1% 至 9.75%，在 Maker、持币者和你自己之间分配。你最多可得其中 30%，即最多为每笔交易的 2.925%，可分给最多 10 个钱包。持币者以 BNB 领取其份额。AURIO 的 0.25% 另计。",
+        "代币手续费可设为 1% 至 9.75%，在 Maker、持币者和你自己之间分配。你最多可得其中的 30%，即最多为每笔交易的 2.925%，可分给最多 10 个钱包。持币者以 BNB 领取自己的份额。AURIO 的 0.25% 另外收取。",
       ),
       view: <Split />,
     },
@@ -60,7 +60,7 @@ export function Features() {
       title: t("BNB first, more pairs to come", "先支持 BNB，更多交易对将陆续推出"),
       text: t(
         "BNB is the pair at launch. Stablecoins and tokenized stocks are in development: each opens only once Flap switches it on. In a coin with another pair, fees, holder dividends, Maker and Floor all work in that pair.",
-        "上线时的交易对为 BNB。稳定币和代币化股票正在开发中，每种资产只有在 Flap 开放后才可用。对于其他配对资产的代币，手续费、持币者分红、Maker 和托底均以该资产计。",
+        "上线时的交易对是 BNB。稳定币和代币化股票正在开发中，每种资产都要等 Flap 开放后才可用。对于使用其他配对资产的代币，手续费、持币者分红、Maker 和托底都以该资产计。",
       ),
       extra: "pair",
       view: <Pairs />,
@@ -72,9 +72,9 @@ export function Features() {
       title: t("Buy orders under the price", "价格下方的买单"),
       text: t(
         "Place up to five orders at the market caps you choose. Anyone can place their own orders too.",
-        "在你选择的市值位置设置最多 5 个买单。任何人也都可以挂自己的买单。",
+        "在你选定的市值位置挂最多 5 个买单。任何人也都可以挂自己的买单。",
       ),
-      fine: t("A large or very fast sell can pass an order.", "大额或急速卖出可能越过买单。"),
+      fine: t("A large or very fast sell can pass an order.", "大额或急速的卖出可能越过买单。"),
       extra: "floor",
       view: <Orders />,
     },
@@ -82,10 +82,10 @@ export function Features() {
       key: "maker",
       name: t("Market maker", "做市商"),
       note: t("Optional", "可选"),
-      title: t("A market maker for your coin", "为代币配备做市商"),
+      title: t("A market maker for your coin", "为你的代币配备做市商"),
       text: t(
         "A team-run market maker: AURIO's keeper decides when it trades. It buys through the launch, aims to buy back about 30% of large sells and sells into rallies to recover BNB. The contracts set how much and at what price, and nobody can withdraw its BNB.",
-        "由团队运行的做市商：何时交易由 AURIO 的 keeper 决定。Maker 在开盘阶段买入，在大额卖出时力求买回约 30%，并在上涨时卖出以回收 BNB。交易数量和价格由合约决定，任何人都无法提取其中的 BNB。",
+        "由团队运行的 Maker 做市商，何时交易由 AURIO 的 keeper 决定。它在开盘阶段分批买入，遇到大额卖出时力求买回约 30%，上涨时卖出以收回 BNB。交易数量和价格由合约决定，任何人都无法提取其中的 BNB。",
       ),
       fine: t("Maker can slow a decline but cannot prevent one.", "Maker 可以减缓下跌，但无法阻止下跌。"),
       extra: "maker",
@@ -102,7 +102,7 @@ export function Features() {
       ),
       fine: t(
         "Fixed at launch. When it ends, trades on PancakeSwap pay no coin fee.",
-        "发射后不可更改。到期后，在 PancakeSwap 上交易不再收取代币手续费。",
+        "发射时设定，之后不可更改。到期后，在 PancakeSwap 上交易不再收取代币手续费。",
       ),
       extra: "toll",
       view: <Toll />,
@@ -111,10 +111,10 @@ export function Features() {
       key: "lock",
       name: t("Creator lock", "创建者锁仓"),
       note: t("Optional", "可选"),
-      title: t("Show that you are staying", "证明你会留下来"),
+      title: t("Show that you are staying", "表明你会留下来"),
       text: t(
         "Lock your first buy for up to a year in Flap's Token Locker. It can't be claimed back before the date you pick.",
-        "将首笔买入锁入 Flap 的 Token Locker，最长一年。到期前无法取回。",
+        "将首笔买入锁入 Flap 的 Token Locker，最长一年。在你选定的日期之前无法取回。",
       ),
       extra: "badge",
       view: <Lock />,
@@ -126,7 +126,7 @@ export function Features() {
       title: t("Ten coins bought back every week", "每周回购十个代币"),
       text: t(
         "Each week a public contract splits the weekly pot over the ten coins that paid the most into it, by how much each paid in, buys them back and burns them. Nobody picks the coins.",
-        "每周，公开合约将本周资金池按注入金额比例分给注入最多的十个代币，买入并销毁。没有任何人挑选代币。",
+        "每周，一个公开合约把每周资金池分给注入最多的十个代币，按各自注入金额的比例分配，然后回购并销毁这些代币。没有任何人挑选代币。",
       ),
       fine: t(
         "Funded by 5% of the BNB added to Makers. Per coin, at most 1 BNB an hour and 10 BNB a day.",
@@ -141,11 +141,11 @@ export function Features() {
       title: t("Points for traders, callers and creators", "面向交易者、推广者和创建者的积分"),
       text: t(
         "Traders earn points from the fees they pay, and callers from trades made through their link. Creators earn them when a coin graduates, gains holders and keeps trading.",
-        "交易者按支付的手续费获得积分，推广者按通过其链接完成的交易获得积分。创建者在代币毕业、持币人数增加并保持交易时获得积分。",
+        "交易者按支付的手续费获得积分，推广者按通过其链接完成的交易获得积分。创建者在代币毕业、持币人数增长、交易持续活跃时获得积分。",
       ),
       fine: t(
         "Discretionary: the AURIO team decides each season's list. Paid in $AURIO bought with AURIO's own 0.25% from coins that failed, never from a coin's fees.",
-        "由团队自行决定：每个赛季的名单由 AURIO 团队确定。以 AURIO 从未毕业代币收取的 0.25% 买入的 $AURIO 发放，绝不动用任何代币的手续费。",
+        "由团队自行决定：每个赛季的名单由 AURIO 团队确定。以 $AURIO 发放，这些 $AURIO 用 AURIO 自己从失败代币收取的 0.25% 买入，绝不来自任何代币的手续费。",
       ),
       more: ["/app/points", t("See how points work", "了解积分规则")],
       view: <Earn />,
@@ -160,7 +160,7 @@ export function Features() {
           <p>
             {t(
               "Every coin starts under the same fair rules. Its own fees can pay its holders, its creator and a market maker, and AURIO's 0.25% goes back into coins that graduate.",
-              "所有代币遵循相同的公平规则起步。代币自身的手续费可以分给持币者、创建者和做市商，AURIO 收取的 0.25% 会返还给毕业的代币。",
+              "所有代币都按同一套公平规则起步。代币自身的手续费可以分给持币者、创建者和 Maker 做市商，AURIO 收取的 0.25% 会返还给毕业的代币。",
             )}
           </p>
         </div>
@@ -329,7 +329,7 @@ function MakerView() {
         </div>
         <div>
           <dt>{t("In a rally", "上涨时")}</dt>
-          <dd>{t("Sells a little to recover BNB", "少量卖出以回收 BNB")}</dd>
+          <dd>{t("Sells a little to recover BNB", "少量卖出以收回 BNB")}</dd>
         </div>
       </dl>
     </div>

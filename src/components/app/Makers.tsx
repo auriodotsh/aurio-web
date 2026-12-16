@@ -12,7 +12,7 @@ export function Makers() {
           <p>
             {t(
               "Team-run market makers, one per coin. Balances and recent trades.",
-              "由团队运行的做市商，每个代币一个。余额与最新成交。",
+              "由团队运行的做市商，每个代币一个。余额与近期成交。",
             )}
           </p>
         </div>
@@ -21,7 +21,7 @@ export function Makers() {
         title={t("No active Makers", "没有运行中的 Maker")}
         text={t(
           "A Maker becomes active when a coin launches with BNB in it.",
-          "发射时为 Maker 存入 BNB 后，它即开始运行。",
+          "代币发射时向 Maker 存入 BNB 后，Maker 即开始运行。",
         )}
         href="/app/launch"
         cta={t("Launch a coin", "发射代币")}

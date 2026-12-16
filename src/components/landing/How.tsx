@@ -18,7 +18,7 @@ export function How() {
       t("First block", "首个区块"),
       t(
         "Only you can buy, up to 2% of the supply. After that, 2% per wallet until graduation.",
-        "仅你可以买入，最多为总量的 2%。此后直到毕业，每个钱包最多 2%。",
+        "只有你可以买入，最多为总量的 2%。之后直到毕业，每个钱包最多 2%。",
       ),
     ],
     [
@@ -29,7 +29,7 @@ export function How() {
       t("Graduation", "毕业"),
       t(
         `At ${GRADUATE_BNB} BNB the coin moves to PancakeSwap.`,
-        `募集满 ${GRADUATE_BNB} BNB 后进入 PancakeSwap。`,
+        `内盘募集满 ${GRADUATE_BNB} BNB 后，代币进入 PancakeSwap。`,
       ),
     ],
   ];
@@ -38,14 +38,14 @@ export function How() {
       t("Supply", "总量"),
       t(
         "1 billion. 800 million are sold on the curve and 200 million go to the pool.",
-        "10 亿枚，其中 8 亿在内盘出售，2 亿注入流动性池。",
+        "10 亿枚，其中 8 亿枚在内盘出售，2 亿枚注入流动性池。",
       ),
     ],
     [
       t("Coin fee", "代币手续费"),
       t(
         "1% to 9.75%, set at launch and fixed. Split between Maker, holders and the creator, who gets 30% of it at most: 2.925% of every trade at the highest fee.",
-        "1% 至 9.75%，发射时设定，不可更改。在 Maker、持币者和创建者之间分配，创建者最多获得其中 30%，在最高费率下相当于每笔交易的 2.925%。",
+        "1% 至 9.75%，发射时设定，之后不可更改。在 Maker 做市商、持币者和创建者之间分配，创建者最多获得其中的 30%，即最高费率下每笔交易的 2.925%。",
       ),
     ],
     [
@@ -59,14 +59,14 @@ export function How() {
       t("Ticker protection", "代币符号保护"),
       t(
         "A copy in the first week pays up to 0.2 BNB to the Maker of the ticker's largest coin.",
-        "首周内的仿盘代币最高需支付 0.2 BNB，归入使用该符号的市值最大代币的 Maker。",
+        "首周内的仿盘最多需支付 0.2 BNB，归该代币符号下市值最大代币的 Maker。",
       ),
     ],
     [
       t("Time limit", "时限"),
       t(
         "30 days to graduate. After that buying closes and holders can still sell. The creator and holders keep their parts of the fees. The rest, and its Maker's BNB, go to $AURIO buybacks; for a coin with another pair, to that pair's weekly burn.",
-        "30 天内毕业。逾期后停止买入，持币者仍可卖出。创建者和持币者照常获得各自的手续费份额。其余部分及其 Maker 中的 BNB 用于回购 $AURIO；其他配对资产的代币则转入该配对资产的每周销毁。",
+        "有 30 天时间毕业。逾期后买入关闭，持币者仍可卖出。创建者和持币者照常获得各自的手续费份额。其余部分以及该代币 Maker 中的 BNB 用于回购 $AURIO；其他配对资产的代币则转入该配对资产的每周销毁。",
       ),
     ],
     [

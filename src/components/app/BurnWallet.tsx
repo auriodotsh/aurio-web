@@ -18,7 +18,7 @@ export function BurnWallet() {
           <p>
             {t(
               "A public contract that buys back and burns AURIO coins. Each week's pot goes to the ten coins that paid the most into it.",
-              "公开合约，回购并销毁 AURIO 代币。每周资金池分给本周注入最多的十个代币。",
+              "一个公开合约，用于回购并销毁在 AURIO 上发射的代币。每周资金池分给当周注入最多的十个代币。",
             )}
           </p>
         </div>
@@ -40,12 +40,12 @@ export function BurnWallet() {
               <p>
                 {t(
                   "5% of the BNB added to each Maker goes into the weekly pot. When the week is over, anyone can split it over the ten coins that paid the most in, by how much each paid. The contract ranks them; nobody picks the coins.",
-                  "存入各 Maker 的 BNB 有 5% 进入每周资金池。一周结束后，任何人都可以按注入金额比例，将资金池分给注入最多的十个代币。排名由合约完成，没有任何人挑选代币。",
+                  "存入各 Maker 的 BNB 有 5% 进入每周资金池。一周结束后，任何人都可以把资金池分给注入最多的十个代币，按各自注入金额的比例分配。排名由合约完成，没有任何人挑选代币。",
                 )}
               </p>
             </li>
             <li>
-              <b>{t("Buyback", "买入")}</b>
+              <b>{t("Buyback", "回购")}</b>
               <p>
                 {t(
                   "The contract buys each coin on the open market: at most 0.25 BNB a buy, 1 BNB in any hour and 10 BNB in any day, per coin. AURIO's keeper runs it. If the keeper is silent for 24 hours, anyone can, for coins that have graduated.",
@@ -67,7 +67,7 @@ export function BurnWallet() {
               <p>
                 {t(
                   "A failed coin's fees for Maker and AURIO, and its Maker's BNB, go to $AURIO buybacks. Of the $AURIO bought with AURIO's 0.25%, half is burned and half goes to Points. Everything else bought is burned. A coin paired with another token sends the same money to that pair's next weekly burn instead.",
-                  "失败代币归 Maker 和 AURIO 的手续费，以及其 Maker 中的 BNB，将用于回购 $AURIO。用 AURIO 0.25% 买入的 $AURIO 一半销毁、一半归入积分，其余买入的全部销毁。与其他资产配对的代币，这部分资金转入该配对资产的下一次每周销毁。",
+                  "失败代币的手续费中归 Maker 和 AURIO 的部分，以及其 Maker 中的 BNB，都用于回购 $AURIO。其中用 AURIO 0.25% 买入的 $AURIO 一半销毁、一半归入积分，其余买入的全部销毁。与其他资产配对的代币，则把这部分资金转入该配对资产的下一次每周销毁。",
                 )}
               </p>
             </li>

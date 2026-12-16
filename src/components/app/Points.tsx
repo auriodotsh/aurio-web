@@ -18,21 +18,21 @@ export function Points() {
       t("Paid in $AURIO", "以 $AURIO 发放"),
       t(
         "Points are paid in $AURIO bought only with AURIO's own 0.25% from coins that failed, never from a coin's fees. After a season it is shared by points and claimed on-chain. Points earned before $AURIO exists are kept.",
-        "积分以 $AURIO 发放，这些 $AURIO 只用 AURIO 从失败代币收取的 0.25% 买入，绝不动用任何代币的手续费。赛季结束后按积分分配，并在链上领取。$AURIO 上线前获得的积分会保留。",
+        "积分以 $AURIO 发放，这些 $AURIO 只用 AURIO 自己从失败代币收取的 0.25% 买入，绝不来自任何代币的手续费。每个赛季结束后按积分分配，并在链上领取。$AURIO 发行前获得的积分会保留。",
       ),
     ],
     [
       t("Callers", "推广者"),
       t(
         "Share your link to a coin. A buy made through it gives you a quarter of the points the buyer earned.",
-        "分享你的代币链接。通过该链接完成的买入，你可获得买家所得积分的四分之一。",
+        "分享代币时使用你的专属推广链接。通过该链接完成的买入，你可获得买家所得积分的四分之一。",
       ),
     ],
     [
       t("What doesn't count", "不计积分的交易"),
       t(
         "Creators trading their own coin, coins sold, bought back or sent away within 10 minutes, selling coins the wallet didn't buy, and two wallets passing the same trade back and forth.",
-        "创建者交易自己的代币；10 分钟内卖出、买回或转出的代币；卖出并非由该钱包买入的代币；以及两个钱包之间反复对倒。",
+        "创建者交易自己的代币；10 分钟内卖出、买回或转出的代币；卖出并非该钱包自己买入的代币；以及两个钱包之间来回对倒同一笔交易。",
       ),
     ],
     [
@@ -56,7 +56,7 @@ export function Points() {
           <p>
             {t(
               "AURIO's own program, run at the team's discretion. Earned by trading, by bringing trades through your link and by launching coins that last. Paid in $AURIO, which doesn't exist yet.",
-              "AURIO 自有的计划，由团队自行决定。通过交易、通过你的链接带来交易，以及发射有生命力的代币获得。以 $AURIO 发放，而 $AURIO 尚未发行。",
+              "AURIO 自己的积分计划，由团队自行决定。通过交易、通过你的链接带来交易，以及发射能长期存续的代币来获得。以 $AURIO 发放，而 $AURIO 尚未发行。",
             )}
           </p>
         </div>

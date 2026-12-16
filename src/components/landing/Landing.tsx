@@ -302,7 +302,7 @@ export function Landing() {
                   ? t("Testnet phase: not live on mainnet yet.", "测试网阶段：尚未在主网上线。")
                   : t(
                       "Testnet phase: not live on mainnet yet, and launches aren't open.",
-                      "测试网阶段：尚未在主网上线，发射尚未开放。",
+                      "测试网阶段：尚未在主网上线，暂未开放发射。",
                     )}{" "}
                 <a href="/docs#status">{t("Status", "当前状态")}</a>
               </p>
