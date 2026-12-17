@@ -27,7 +27,7 @@ export function isEmail(s: string): boolean {
 
 /** Paths that stay as they are while aurio.sh shows the waitlist. Every other path goes to the waitlist page. */
 export function keepPath(path: string): boolean {
-  if (path === "/") return true;
+  if (path === "/" || path === "/privacy") return true;
   if (/^\/(?:api|_next|_vercel|\.well-known)(?:\/|$)/.test(path) || path.startsWith("/__next")) return true;
   // files: the icons, the share picture, robots.txt, sitemap.xml and the pictures in /art
   return (path.split("/").pop() ?? "").includes(".");

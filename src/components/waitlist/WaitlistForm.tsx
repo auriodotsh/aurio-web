@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { Btn } from "@/components/ui";
 import { useLang } from "@/lib/i18n";
@@ -64,8 +65,8 @@ export function WaitlistForm({
           <path d="m5 12.5 4.5 4.5L19 7.5" />
         </svg>
         {t(
-          "You're on the list. We'll email you when AURIO launches.",
-          "你已加入等候名单。AURIO 上线时我们会发邮件通知你。",
+          "You're on the list. We'll email you with AURIO updates.",
+          "你已加入等候名单。我们会通过邮件向你发送 AURIO 的最新动态。",
         )}
       </p>
     );
@@ -104,8 +105,8 @@ export function WaitlistForm({
           <span className="wl-problem">{say[problem]}</span>
         ) : (
           <>
-            {t("Only used to tell you when AURIO launches. ", "仅用于在 AURIO 上线时通知你。")}
-            <a href="#privacy">{t("Privacy", "隐私说明")}</a>
+            {t("Only used for AURIO updates. ", "仅用于发送 AURIO 的最新动态。")}
+            <Link href="/privacy">{t("Privacy", "隐私政策")}</Link>
           </>
         )}
       </p>

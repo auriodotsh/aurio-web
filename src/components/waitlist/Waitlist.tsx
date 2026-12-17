@@ -1,28 +1,17 @@
 "use client";
 import { useState } from "react";
-import { Mark, Wordmark } from "@/brand/Logo";
 import { Icon } from "@/components/ui";
 import { flapName } from "@/lib/flap";
-import { LangSwitch, useLang } from "@/lib/i18n";
-import { GITHUB_URL, X_HANDLE, X_URL } from "@/lib/links";
+import { useLang } from "@/lib/i18n";
+import { X_HANDLE, X_URL } from "@/lib/links";
+import { WaitlistBar, WaitlistFoot, XGlyph } from "./Frame";
 import { WaitlistForm } from "./WaitlistForm";
-
-const EMAIL = "team@aurio.sh";
-
-function XGlyph() {
-  return (
-    <svg viewBox="0 0 24 24" className="wl-xg" fill="currentColor" aria-hidden="true">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
 
 /** aurio.sh while AURIO collects a waitlist: one page, in English and Chinese. */
 export function Waitlist() {
   const { t, lang } = useLang();
   const [joined, setJoined] = useState(false);
   const join = () => setJoined(true);
-  const built = `${flapName(t)}${t(".", "。")}`;
 
   const features: [icon: string, title: string, text: string, fine?: string][] = [
     [
@@ -62,14 +51,7 @@ export function Waitlist() {
 
   return (
     <div className="wl" data-lang={lang}>
-      <header className="wl-bar">
-        <div className="wl-brand">
-          <Mark className="wl-mark" />
-          <Wordmark className="wl-word" />
-          <span className="wl-status">{t("Launching soon", "即将上线")}</span>
-        </div>
-        <LangSwitch />
-      </header>
+      <WaitlistBar />
 
       <main>
         <section className="wl-hero">
@@ -90,10 +72,9 @@ export function Waitlist() {
                 "All-in-one launch infrastructure on BNB\u00a0Chain.",
                 "BNB\u00a0Chain 上的一站式发射基础设施。",
               )}{" "}
-              <span className="wl-built">{built}</span>
+              <span className="wl-built">{`${flapName(t)}${t(".", "。")}`}</span>
             </p>
             <WaitlistForm joined={joined} onJoined={join} />
-            <span className="wl-status wl-status-m">{t("Launching soon", "即将上线")}</span>
           </div>
         </section>
 
@@ -117,7 +98,7 @@ export function Waitlist() {
           <div className="wl-wrap wl-end-in">
             <h2 id="wl-end-h">{t("Join the waitlist", "加入等候名单")}</h2>
             <p className="wl-end-lead">
-              {t("We'll email you when AURIO launches.", "AURIO 上线时，我们会发邮件通知你。")}
+              {t("Get updates from the AURIO team.", "获取 AURIO 团队的最新动态。")}
             </p>
             <WaitlistForm joined={joined} onJoined={join} dark />
             <a className="wl-follow" href={X_URL} target="_blank" rel="noopener">
@@ -128,35 +109,7 @@ export function Waitlist() {
         </section>
       </main>
 
-      <footer className="wl-foot">
-        <div className="wl-wrap wl-foot-in">
-          <div className="wl-foot-brand">
-            <Wordmark className="wl-foot-word" />
-            <p>{built}</p>
-          </div>
-          <nav className="wl-foot-links" aria-label={t("Contact", "联系方式")}>
-            <a className="wl-foot-x" href={X_URL} target="_blank" rel="noopener">
-              <XGlyph />@{X_HANDLE}
-            </a>
-            <a href={GITHUB_URL} target="_blank" rel="noopener">
-              GitHub
-            </a>
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          </nav>
-          <section className="wl-privacy" id="privacy" aria-labelledby="wl-privacy-h">
-            <h2 id="wl-privacy-h">{t("Privacy", "隐私说明")}</h2>
-            <p>
-              {t(
-                "We only collect the email you enter and when you joined, to tell you when AURIO launches. No tracking cookies and no analytics. To stop spam, a one-way hash of your IP address is kept for 10 minutes. To be removed from the list, email ",
-                "我们只收集你填写的邮箱和加入时间，仅用于在 AURIO 上线时通知你。不使用跟踪 Cookie，也不做数据分析。为防止垃圾提交，你的 IP 地址的单向哈希值会保留 10 分钟。如需从名单中删除，请发邮件至 ",
-              )}
-              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              {t(".", "。")}
-            </p>
-          </section>
-          <p className="wl-copy">© 2026 AURIO</p>
-        </div>
-      </footer>
+      <WaitlistFoot />
     </div>
   );
 }

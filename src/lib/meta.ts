@@ -4,7 +4,7 @@ import { X_HANDLE } from "./links";
 export const SITE = "https://aurio.sh";
 export const SITE_TITLE = "AURIO | More than a launch.";
 export const SITE_DESCRIPTION =
-  "All-in-one launch infrastructure on BNB Chain. Built on Flap. Launching soon: join the waitlist.";
+  "All-in-one launch infrastructure on BNB Chain. Built on Flap. Join the waitlist.";
 
 /** the share image, so a page that sets its own Open Graph fields keeps it */
 const IMAGE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "AURIO. More than a launch." };
@@ -44,4 +44,10 @@ export const RISK_META = pageMeta(
   "/risk",
   "Risks",
   "What can go wrong with AURIO, in plain words: testnet software, contracts not audited yet, coins that go to zero, Maker, Points, fees, stock pairs and your own wallet.",
+);
+
+export const PRIVACY_META = pageMeta(
+  "/privacy",
+  "Privacy",
+  "What the AURIO waitlist collects and why: your email and when you joined, used only for AURIO updates. No tracking cookies, no analytics.",
 );
