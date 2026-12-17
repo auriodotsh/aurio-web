@@ -1,11 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/meta";
 
-/** The public pages. The app's own copy of the docs points at /docs, and coin pages come later. */
+/** Waitlist mode: the one page. The other pages redirect to it (see src/proxy.ts). */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/docs", "/risk", "/app", "/app/launch", "/app/points", "/app/burn", "/app/maker"].map(
-    (path) => ({
-      url: `${SITE}${path}`,
-    }),
-  );
+  return [{ url: SITE }];
 }

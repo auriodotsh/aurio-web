@@ -4,7 +4,7 @@ import { X_HANDLE } from "./links";
 export const SITE = "https://aurio.sh";
 export const SITE_TITLE = "AURIO | More than a launch.";
 export const SITE_DESCRIPTION =
-  "The fair, all-in-one launchpad on BNB Chain, built on Flap. Testnet phase: not live on mainnet yet.";
+  "All-in-one launch infrastructure on BNB Chain. Built on Flap. Launching soon: join the waitlist.";
 
 /** the share image, so a page that sets its own Open Graph fields keeps it */
 const IMAGE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "AURIO. More than a launch." };

@@ -2,6 +2,7 @@
 @import "./landing.css";
 @import "./app.css";
 @import "./launch.css";
+@import "./waitlist.css";
 
 :root {
   color-scheme: light;
