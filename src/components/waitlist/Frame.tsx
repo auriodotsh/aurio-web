@@ -6,11 +6,30 @@ import { LangSwitch, useLang } from "@/lib/i18n";
 import { GITHUB_URL, X_HANDLE, X_URL } from "@/lib/links";
 
 export const EMAIL = "team@aurio.sh";
+export const COMPANY = "TradeAscend LLC";
 
 export function XGlyph({ className = "wl-xg" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+function MailGlyph({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+      <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
     </svg>
   );
 }
@@ -23,7 +42,7 @@ function GitHubMark({ className = "" }: { className?: string }) {
   );
 }
 
-/** The top bar of the waitlist pages: the lockup, X, GitHub and the language switch. */
+/** The top bar of the waitlist pages: the lockup, the contact email, X, GitHub and the language switch. */
 export function WaitlistBar() {
   const { t } = useLang();
   return (
@@ -33,6 +52,14 @@ export function WaitlistBar() {
         <Wordmark className="wl-word" />
       </Link>
       <div className="wl-bar-end">
+        <a
+          className="wl-icon wl-mail"
+          href={`mailto:${EMAIL}`}
+          aria-label={t(`Email AURIO: ${EMAIL}`, `联系 AURIO：${EMAIL}`)}
+        >
+          <MailGlyph className="wl-icon-mail" />
+          <span className="wl-mail-text">{EMAIL}</span>
+        </a>
         <a
           className="wl-icon"
           href={X_URL}
@@ -77,7 +104,12 @@ export function WaitlistFoot() {
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <Link href="/privacy">{t("Privacy", "隐私政策")}</Link>
         </nav>
-        <p className="wl-copy">© 2026 AURIO</p>
+        <p className="wl-copy">
+          {t(
+            `© 2026 AURIO. AURIO is operated by ${COMPANY}, a Wyoming limited liability company.`,
+            `© 2026 AURIO。AURIO 由 ${COMPANY}（美国怀俄明州有限责任公司）运营。`,
+          )}
+        </p>
       </div>
     </footer>
   );

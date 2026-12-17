@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useLang } from "@/lib/i18n";
-import { EMAIL, WaitlistBar, WaitlistFoot } from "./Frame";
+import { COMPANY, EMAIL, WaitlistBar, WaitlistFoot } from "./Frame";
 
 /** aurio.sh/privacy: what the waitlist keeps, in plain words. Has to match src/lib/waitlist-store.ts. */
 export function Privacy() {
@@ -71,8 +71,12 @@ export function Privacy() {
       </p>,
     ],
     [
-      t("Contact", "联系我们"),
+      t("Who we are and contact", "运营方与联系方式"),
       <p key="contact">
+        {t(
+          `AURIO is operated by ${COMPANY}, a Wyoming limited liability company. `,
+          `AURIO 由 ${COMPANY}（美国怀俄明州有限责任公司）运营。`,
+        )}
         {t("Questions about this policy: ", "如对本政策有任何疑问，请联系 ")}
         {mail}
         {t(".", "。")}
