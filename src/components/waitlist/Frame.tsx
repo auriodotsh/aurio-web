@@ -105,10 +105,7 @@ export function WaitlistFoot() {
           <Link href="/privacy">{t("Privacy", "隐私政策")}</Link>
         </nav>
         <p className="wl-copy">
-          {t(
-            `© 2026 AURIO. AURIO is operated by ${COMPANY}, a Wyoming limited liability company.`,
-            `© 2026 AURIO。AURIO 由 ${COMPANY}（美国怀俄明州有限责任公司）运营。`,
-          )}
+          {t(`© 2026 AURIO. Operated by ${COMPANY}.`, `© 2026 AURIO。由 ${COMPANY} 运营。`)}
         </p>
       </div>
     </footer>
